@@ -1,0 +1,2552 @@
+{
+  "question": {
+    "title": "Who is God?",
+    "placeholder": "",
+    "submit": "Continue",
+    "ratherNotSay": "I'm not sure",
+    "hardDay": "I'm struggling right now"
+  },
+  "pause": {
+    "ratherNotSayEcho": "I'm not sure."
+  },
+  "sky": {
+    "label": "Sky",
+    "instructions": "Use the arrow keys to move color across the sky. Hold Shift to move further. Press Space to let more color out.",
+    "hint": "drag",
+    "line": "Most of these colors don't have names.",
+    "continue": "Continue"
+  },
+  "tree": {
+    "label": "Tree",
+    "instructions": "Press the right arrow or Space to move through the seasons.",
+    "hint": "swipe",
+    "seasons": [
+      "Green.",
+      "Gold.",
+      "Red.",
+      "Bare.",
+      "Green."
+    ],
+    "line": "It does this every year, whether anyone notices or not.",
+    "continue": "Continue"
+  },
+  "sunrise": {
+    "label": "A lake before sunrise",
+    "instructions": "Press and hold Space to bring up the light. When you let go, it stays where it is.",
+    "quietInstructions": "Press and hold Space to bring up the light, or just stay. Press Escape to go back.",
+    "hint": "hold",
+    "progressLabel": "Sunrise",
+    "line": "It has come up every morning you've been alive.",
+    "continue": "Continue",
+    "back": "Go back"
+  },
+  "questionAgain": {
+    "title": "Who is God?",
+    "note": "Change it, add to it, or leave it as it is.",
+    "submit": "Continue"
+  },
+  "choice": {
+    "label": "Where would you like to go from here?",
+    "bible": "Show me who the Bible says He is",
+    "hardTime": "I'm struggling, with God or with life",
+    "sit": "I just want to sit here"
+  },
+  "common": {
+    "skip": "Skip",
+    "continue": "Continue"
+  },
+  "godIs": {
+    "intro": "God is",
+    "label": "Who the Bible says God is",
+    "of": "of",
+    "reveal": "Show the verse",
+    "hint": "tap",
+    "readChapter": "Read all of",
+    "translation": "World English Bible",
+    "next": "Next",
+    "skip": "Skip to the end",
+    "continues": "The sentence continues in the next verse.",
+    "traits": [
+      {
+        "name": "Creator",
+        "reference": "Psalm 19:1",
+        "text": "The heavens declare the glory of God. The expanse shows his handiwork.",
+        "explanation": "For the person who wrote this, the sky itself was a message about the one who made it.",
+        "chapter": "Psalm 19",
+        "chapterUrl": "https://ebible.org/eng-web/PSA019.htm",
+        "background": "sky"
+      },
+      {
+        "name": "Love",
+        "reference": "1 John 4:8",
+        "text": "He who doesn’t love doesn’t know God, for God is love.",
+        "explanation": "It doesn't say God sometimes loves; it says love is who God is.",
+        "chapter": "1 John 4",
+        "chapterUrl": "https://ebible.org/eng-web/1JN04.htm"
+      },
+      {
+        "name": "Merciful",
+        "reference": "Exodus 34:6",
+        "text": "Yahweh passed by before him, and proclaimed, “Yahweh! Yahweh, a merciful and gracious God, slow to anger, and abundant in loving kindness and truth,",
+        "explanation": "When God tells Moses who he is, the first things he says are merciful, gracious and slow to anger.",
+        "chapter": "Exodus 34",
+        "chapterUrl": "https://ebible.org/eng-web/EXO34.htm",
+        "note": "Yahweh is God's personal name in the Hebrew Bible.",
+        "continues": true
+      },
+      {
+        "name": "Near",
+        "reference": "Psalm 34:18",
+        "text": "Yahweh is near to those who have a broken heart, and saves those who have a crushed spirit.",
+        "explanation": "This says God comes closest to people when they are hurting most.",
+        "chapter": "Psalm 34",
+        "chapterUrl": "https://ebible.org/eng-web/PSA034.htm"
+      },
+      {
+        "name": "The One who sees you",
+        "reference": "Genesis 16:13",
+        "text": "She called the name of Yahweh who spoke to her, “You are a God who sees,” for she said, “Have I even stayed alive after seeing him?”",
+        "explanation": "Hagar was a servant who had been mistreated and ran into the desert alone, and this is the name she gave God there.",
+        "chapter": "Genesis 16",
+        "chapterUrl": "https://ebible.org/eng-web/GEN16.htm"
+      },
+      {
+        "name": "Faithful",
+        "reference": "Lamentations 3:22-23",
+        "text": "It is because of Yahweh’s loving kindnesses that we are not consumed, because his mercies don’t fail. They are new every morning. Great is your faithfulness.",
+        "explanation": "This was written in the middle of a disaster, by someone who still noticed that every morning came.",
+        "chapter": "Lamentations 3",
+        "chapterUrl": "https://ebible.org/eng-web/LAM03.htm",
+        "background": "sunrise"
+      },
+      {
+        "name": "Holy",
+        "reference": "Isaiah 6:3",
+        "text": "One called to another, and said, “Holy, holy, holy, is Yahweh of Armies! The whole earth is full of his glory!”",
+        "explanation": "Holy means completely pure and unlike anything else, and here it is said three times to make the point.",
+        "chapter": "Isaiah 6",
+        "chapterUrl": "https://ebible.org/eng-web/ISA06.htm"
+      },
+      {
+        "name": "Just",
+        "reference": "Deuteronomy 32:4",
+        "text": "The Rock: his work is perfect, for all his ways are just. A God of faithfulness who does no wrong, just and right is he.",
+        "explanation": "God is completely fair and never the one doing wrong, even when the world is.",
+        "chapter": "Deuteronomy 32",
+        "chapterUrl": "https://ebible.org/eng-web/DEU32.htm"
+      },
+      {
+        "name": "Father",
+        "reference": "Luke 15:20",
+        "text": "“He arose and came to his father. But while he was still far off, his father saw him and was moved with compassion, and ran, fell on his neck, and kissed him.",
+        "explanation": "In a story Jesus told, a son who wasted everything comes home, and his father runs to meet him.",
+        "chapter": "Luke 15",
+        "chapterUrl": "https://ebible.org/eng-web/LUK15.htm"
+      },
+      {
+        "name": "Seen in Jesus",
+        "reference": "John 14:9",
+        "text": "Jesus said to him, “Have I been with you such a long time, and do you not know me, Philip? He who has seen me has seen the Father. How do you say, ‘Show us the Father’?",
+        "explanation": "Jesus said that if you want to know what God is like, look at him.",
+        "chapter": "John 14",
+        "chapterUrl": "https://ebible.org/eng-web/JHN14.htm",
+        "continues": true
+      }
+    ],
+    "end": {
+      "title": "Who is God?",
+      "again": "Start again",
+      "back": "Back to the choices",
+      "week": "Seven days of readings to grow your faith"
+    }
+  },
+  "hardTime": {
+    "title": "Wherever you are with God, you can start here.",
+    "paragraphs": [
+      "You don't have to believe anything, or feel anything, to be here. Doubt, distance and dry seasons run all through the Bible, in the lives of people God never gave up on.",
+      "Pick what's closest to where you are. There's a verse for right now, people who've been there, and a week of short readings to help you grow through it."
+    ],
+    "sit": "Sit with the sunrise for a while",
+    "back": "Back to the choices",
+    "feelings": {
+      "heading": "Where are you with God right now?",
+      "placeholder": "or say it in your own words",
+      "submit": "Show me something",
+      "suggestionsLabel": "Or choose one",
+      "another": "Try another feeling",
+      "readChapter": "Read all of",
+      "translation": "World English Bible",
+      "continues": "The sentence continues in the next verse.",
+      "list": [
+        {
+          "name": "far",
+          "label": "God feels far away",
+          "group": "faith",
+          "words": [
+            "far from god",
+            "god feels far",
+            "god is far",
+            "far away",
+            "distant",
+            "god is silent",
+            "silent",
+            "silence",
+            "absent",
+            "can't feel god",
+            "cant feel god",
+            "can't hear god",
+            "cant hear god",
+            "where are you god",
+            "abandoned by god",
+            "god left me",
+            "feels so far",
+            "feels far",
+            "so far from god",
+            "far from him"
+          ],
+          "reference": "Psalm 145:18",
+          "text": "Yahweh is near to all those who call on him, to all who call on him in truth.",
+          "explanation": "It doesn't say near to people who feel close. It says near to anyone who calls.",
+          "chapter": "Psalm 145",
+          "chapterUrl": "https://ebible.org/eng-web/PSA145.htm",
+          "encouragement": "Feeling far from God doesn't mean He's far from you. Some of the most honest people in the Bible spent whole seasons asking where He went, and they were still His.",
+          "plan": "far"
+        },
+        {
+          "name": "doubting",
+          "words": [
+            "doubting",
+            "doubt",
+            "doubts",
+            "confused",
+            "unsure",
+            "not sure",
+            "skeptical",
+            "sceptical",
+            "don't believe",
+            "dont believe",
+            "questioning",
+            "why god",
+            "god doesn't care",
+            "god doesnt care",
+            "is god real",
+            "where is god",
+            "losing my faith",
+            "lost my faith",
+            "feel lost",
+            "i'm lost",
+            "im lost",
+            "atheist",
+            "agnostic",
+            "skeptic",
+            "not sure he's real",
+            "not sure god is real",
+            "don't know if god",
+            "dont know if god",
+            "proof",
+            "evidence",
+            "god even real",
+            "god real",
+            "god exist",
+            "god exists",
+            "does god exist"
+          ],
+          "reference": "Mark 9:24",
+          "text": "Immediately the father of the child cried out with tears, “I believe. Help my unbelief!”",
+          "explanation": "A desperate father admitted he believed and doubted at the same time, and Jesus helped him anyway.",
+          "chapter": "Mark 9",
+          "chapterUrl": "https://ebible.org/eng-web/MRK09.htm",
+          "label": "I'm not sure He's real",
+          "group": "faith",
+          "encouragement": "Doubt doesn't disqualify you. Jesus never turned away anyone who was honest about what they couldn't believe yet.",
+          "plan": "doubting"
+        },
+        {
+          "name": "unanswered",
+          "label": "My prayers feel unanswered",
+          "group": "faith",
+          "words": [
+            "unanswered",
+            "prayers",
+            "prayer",
+            "praying",
+            "pray",
+            "god isn't listening",
+            "god isnt listening",
+            "not listening",
+            "no answer",
+            "waiting on god"
+          ],
+          "reference": "Luke 18:1",
+          "text": "He also spoke a parable to them that they must always pray and not give up,",
+          "explanation": "Jesus told a whole story just so people wouldn't give up praying when nothing seemed to happen.",
+          "chapter": "Luke 18",
+          "chapterUrl": "https://ebible.org/eng-web/LUK18.htm",
+          "encouragement": "Silence isn't the same as no. Even Jesus asked for something and heard a different answer, and he kept talking to his Father.",
+          "plan": "unanswered",
+          "continues": true
+        },
+        {
+          "name": "dry",
+          "label": "My faith feels dry",
+          "group": "faith",
+          "words": [
+            "dry",
+            "dried up",
+            "drought",
+            "going through the motions",
+            "lukewarm",
+            "spiritually dead",
+            "numb in worship",
+            "feel nothing in worship",
+            "bored",
+            "routine",
+            "stale",
+            "no passion",
+            "lost my fire"
+          ],
+          "reference": "Psalm 63:1",
+          "text": "God, you are my God. I will earnestly seek you. My soul thirsts for you. My flesh longs for you, in a dry and weary land, where there is no water.",
+          "explanation": "David wrote this in an actual desert. Being thirsty for God is already a way of reaching for Him.",
+          "chapter": "Psalm 63",
+          "chapterUrl": "https://ebible.org/eng-web/PSA063.htm",
+          "encouragement": "Dry seasons are normal, even for people with deep faith. Roots often grow most when there's little rain on the surface.",
+          "plan": "dry"
+        },
+        {
+          "name": "curious",
+          "label": "I'm curious, but not convinced",
+          "group": "faith",
+          "words": [
+            "curious",
+            "interested",
+            "wondering",
+            "want to know",
+            "seeking",
+            "searching",
+            "exploring",
+            "not religious",
+            "new to this",
+            "never been to church",
+            "who is jesus",
+            "what is christianity"
+          ],
+          "reference": "John 1:46",
+          "text": "Nathanael said to him, “Can any good thing come out of Nazareth?” Philip said to him, “Come and see.”",
+          "explanation": "A skeptic asked a skeptical question. The answer wasn't an argument. It was an invitation.",
+          "chapter": "John 1",
+          "chapterUrl": "https://ebible.org/eng-web/JHN01.htm",
+          "encouragement": "Curiosity is a good place to start. You don't have to believe anything to look, and “come and see” is an invitation, not a test.",
+          "plan": "curious"
+        },
+        {
+          "name": "angry-at-god",
+          "label": "I'm angry at God",
+          "group": "faith",
+          "words": [
+            "angry at god",
+            "mad at god",
+            "angry with god",
+            "blame god",
+            "god let",
+            "why did god",
+            "unfair",
+            "not fair",
+            "how could god",
+            "hate god",
+            "god is cruel"
+          ],
+          "reference": "Job 7:11",
+          "text": "“Therefore I will not keep silent. I will speak in the anguish of my spirit. I will complain in the bitterness of my soul.",
+          "explanation": "Job refused to pretend. In the end, God said Job had spoken more truly than the friends who defended Him.",
+          "chapter": "Job 7",
+          "chapterUrl": "https://ebible.org/eng-web/JOB07.htm",
+          "encouragement": "You can bring your anger straight to God. The Bible is full of people who did exactly that, and God kept listening.",
+          "plan": "angry-at-god",
+          "continues": true
+        },
+        {
+          "name": "too-far",
+          "label": "I feel too far gone",
+          "group": "faith",
+          "words": [
+            "too far gone",
+            "too far",
+            "unforgivable",
+            "can't be forgiven",
+            "cant be forgiven",
+            "god could never",
+            "god can't love me",
+            "god cant love me",
+            "too sinful",
+            "sinner",
+            "unworthy",
+            "not worthy",
+            "backslid",
+            "backslidden",
+            "done too much",
+            "done too many",
+            "god hates me"
+          ],
+          "reference": "Romans 5:8",
+          "text": "But God commends his own love toward us, in that while we were yet sinners, Christ died for us.",
+          "explanation": "Not after we got better. While we were still at our worst.",
+          "chapter": "Romans 5",
+          "chapterUrl": "https://ebible.org/eng-web/ROM05.htm",
+          "encouragement": "No one in the Bible was too far gone, and many of them had done worse than they'd like to admit. Again and again, God goes after people instead of waiting for them to clean up first.",
+          "plan": "ashamed"
+        },
+        {
+          "name": "start-again",
+          "label": "I want to start again",
+          "group": "faith",
+          "words": [
+            "start again",
+            "start over",
+            "come back",
+            "coming back",
+            "go back to god",
+            "return",
+            "returning",
+            "fresh start",
+            "new start",
+            "rededicate",
+            "believe again",
+            "back to church",
+            "try again"
+          ],
+          "reference": "Zechariah 1:3",
+          "text": "Therefore tell them, Yahweh of Armies says: ‘Return to me,’ says Yahweh of Armies, ‘and I will return to you,’ says Yahweh of Armies.",
+          "explanation": "Two simple steps: you turn back, and God turns toward you.",
+          "chapter": "Zechariah 1",
+          "chapterUrl": "https://ebible.org/eng-web/ZEC01.htm",
+          "encouragement": "You can start again today, without a speech prepared. The door you're looking at was never locked from the other side.",
+          "plan": "start-again"
+        },
+        {
+          "name": "anxious",
+          "words": [
+            "anxious",
+            "anxiety",
+            "worried",
+            "worry",
+            "worrying",
+            "nervous",
+            "stressed",
+            "stress",
+            "panic",
+            "on edge",
+            "restless",
+            "uneasy",
+            "panicking",
+            "panicky",
+            "panic attack",
+            "overthinking",
+            "can't sleep",
+            "cant sleep",
+            "insomnia",
+            "freaking out",
+            "tense"
+          ],
+          "reference": "Psalm 94:19",
+          "text": "In the multitude of my thoughts within me, your comforts delight my soul.",
+          "explanation": "The writer's thoughts were racing too, and they found comfort in the middle of them, not after.",
+          "chapter": "Psalm 94",
+          "chapterUrl": "https://ebible.org/eng-web/PSA094.htm",
+          "label": "anxious",
+          "group": "life",
+          "encouragement": "You don't have to have it all figured out tonight. One day at a time is enough.",
+          "plan": "anxious"
+        },
+        {
+          "name": "sad",
+          "words": [
+            "sad",
+            "down",
+            "depressed",
+            "blue",
+            "unhappy",
+            "crying",
+            "cry",
+            "low",
+            "miserable",
+            "upset",
+            "disappointed",
+            "gloomy",
+            "heavy",
+            "tearful"
+          ],
+          "reference": "Psalm 56:8",
+          "text": "You count my wanderings. You put my tears into your container. Aren’t they in your book?",
+          "explanation": "None of your tears go unnoticed; this pictures God keeping every one of them.",
+          "chapter": "Psalm 56",
+          "chapterUrl": "https://ebible.org/eng-web/PSA056.htm",
+          "label": "sad",
+          "group": "life",
+          "encouragement": "Sadness isn't a failure of faith. It's allowed, and you're not alone in it.",
+          "plan": "sad"
+        },
+        {
+          "name": "lonely",
+          "words": [
+            "lonely",
+            "alone",
+            "isolated",
+            "left out",
+            "abandoned",
+            "forgotten",
+            "invisible",
+            "unwanted",
+            "unloved",
+            "nobody cares",
+            "no one cares",
+            "no friends",
+            "homesick",
+            "left behind",
+            "ignored",
+            "no one understands",
+            "nobody understands"
+          ],
+          "reference": "Psalm 25:16",
+          "text": "Turn to me, and have mercy on me, for I am desolate and afflicted.",
+          "explanation": "Someone felt completely alone and said so to God, plainly, and that's allowed.",
+          "chapter": "Psalm 25",
+          "chapterUrl": "https://ebible.org/eng-web/PSA025.htm",
+          "label": "lonely",
+          "group": "life",
+          "encouragement": "You're more seen than you feel right now. Loneliness lies about how alone you are.",
+          "plan": "lonely"
+        },
+        {
+          "name": "afraid",
+          "words": [
+            "afraid",
+            "scared",
+            "fear",
+            "frightened",
+            "terrified",
+            "fearful"
+          ],
+          "reference": "Isaiah 41:10",
+          "text": "Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness.",
+          "explanation": "It doesn't say there's nothing to be afraid of; it says you aren't facing it alone.",
+          "chapter": "Isaiah 41",
+          "chapterUrl": "https://ebible.org/eng-web/ISA41.htm",
+          "label": "afraid",
+          "group": "life",
+          "encouragement": "Being afraid doesn't make you weak. It means something matters, and you don't have to face it alone.",
+          "plan": "afraid"
+        },
+        {
+          "name": "tired",
+          "words": [
+            "tired",
+            "exhausted",
+            "weary",
+            "drained",
+            "burnt out",
+            "burned out",
+            "worn out",
+            "sleepy",
+            "weak",
+            "done",
+            "sick",
+            "ill",
+            "in pain",
+            "chronic pain"
+          ],
+          "reference": "Isaiah 40:29",
+          "text": "He gives power to the weak. He increases the strength of him who has no might.",
+          "explanation": "This is for when you have nothing left, and it was written for exactly those people.",
+          "chapter": "Isaiah 40",
+          "chapterUrl": "https://ebible.org/eng-web/ISA40.htm",
+          "label": "tired",
+          "group": "life",
+          "encouragement": "Rest isn't laziness. Even the strongest people in the Bible needed food and sleep before anything else.",
+          "plan": "tired"
+        },
+        {
+          "name": "angry",
+          "words": [
+            "angry",
+            "anger",
+            "mad",
+            "furious",
+            "frustrated",
+            "bitter",
+            "resentful",
+            "annoyed",
+            "irritated",
+            "rage",
+            "pissed",
+            "jealous",
+            "envious",
+            "hate them",
+            "hate him",
+            "hate her",
+            "hate everyone",
+            "hate everything"
+          ],
+          "reference": "Ephesians 4:26",
+          "text": "“Be angry, and don’t sin.” Don’t let the sun go down on your wrath,",
+          "explanation": "It doesn't tell you not to be angry; it says anger is real, just don't let it turn into something that hurts you or anyone else.",
+          "chapter": "Ephesians 4",
+          "chapterUrl": "https://ebible.org/eng-web/EPH04.htm",
+          "continues": true,
+          "label": "angry",
+          "group": "life",
+          "encouragement": "Anger usually means something you care about got hurt. You can feel it without letting it run you.",
+          "plan": "angry"
+        },
+        {
+          "name": "ashamed",
+          "words": [
+            "ashamed",
+            "shame",
+            "guilty",
+            "guilt",
+            "regret",
+            "embarrassed",
+            "worthless",
+            "failure",
+            "disgusted with myself",
+            "insecure",
+            "ugly",
+            "not good enough",
+            "humiliated",
+            "failed",
+            "hate myself",
+            "stupid",
+            "disgusting",
+            "messed up",
+            "screwed up"
+          ],
+          "reference": "Psalm 103:12",
+          "text": "As far as the east is from the west, so far has he removed our transgressions from us.",
+          "explanation": "East and west never meet, and that's how far this says God puts away what you've done wrong.",
+          "chapter": "Psalm 103",
+          "chapterUrl": "https://ebible.org/eng-web/PSA103.htm",
+          "label": "ashamed",
+          "group": "life",
+          "encouragement": "What you did is not who you are. When people hid, God's first words to them were a question, not a punishment.",
+          "plan": "ashamed"
+        },
+        {
+          "name": "heartbroken",
+          "words": [
+            "heartbroken",
+            "broken",
+            "betrayed",
+            "hurt",
+            "rejected",
+            "dumped",
+            "crushed",
+            "wounded",
+            "breakup",
+            "break up",
+            "broke up",
+            "divorce",
+            "divorced",
+            "cheated",
+            "cheated on",
+            "devastated",
+            "left me"
+          ],
+          "reference": "Psalm 147:3",
+          "text": "He heals the broken in heart, and binds up their wounds.",
+          "explanation": "This describes God tending to a broken heart the way you would carefully bandage a wound.",
+          "chapter": "Psalm 147",
+          "chapterUrl": "https://ebible.org/eng-web/PSA147.htm",
+          "label": "heartbroken",
+          "group": "life",
+          "encouragement": "A broken heart isn't a hopeless one. It heals slowly, and that's okay.",
+          "plan": "heartbroken"
+        },
+        {
+          "name": "overwhelmed",
+          "words": [
+            "overwhelmed",
+            "too much",
+            "drowning",
+            "buried",
+            "swamped",
+            "can't cope",
+            "cant cope",
+            "everything at once",
+            "pressure",
+            "falling apart",
+            "can't keep up",
+            "cant keep up",
+            "behind on everything"
+          ],
+          "reference": "Psalm 61:2",
+          "text": "From the end of the earth, I will call to you when my heart is overwhelmed. Lead me to the rock that is higher than I.",
+          "explanation": "When it's all too much, the writer asks to be lifted onto something higher and steadier than they are.",
+          "chapter": "Psalm 61",
+          "chapterUrl": "https://ebible.org/eng-web/PSA061.htm",
+          "label": "overwhelmed",
+          "group": "life",
+          "encouragement": "You don't have to carry all of it at once. Put down what you can, even for an hour.",
+          "plan": "overwhelmed"
+        },
+        {
+          "name": "numb",
+          "words": [
+            "numb",
+            "empty",
+            "nothing",
+            "hollow",
+            "flat",
+            "apathetic",
+            "dead inside",
+            "don't care",
+            "dont care",
+            "meh",
+            "blah",
+            "unmotivated",
+            "don't feel anything",
+            "dont feel anything",
+            "can't feel",
+            "cant feel",
+            "disconnected"
+          ],
+          "reference": "Psalm 73:26",
+          "text": "My flesh and my heart fails, but God is the strength of my heart and my portion forever.",
+          "explanation": "When the writer had nothing left inside, they said God was the strength they didn't have.",
+          "chapter": "Psalm 73",
+          "chapterUrl": "https://ebible.org/eng-web/PSA073.htm",
+          "label": "numb",
+          "group": "life",
+          "encouragement": "Not feeling much is still worth naming. Small sparks count.",
+          "plan": "numb"
+        },
+        {
+          "name": "hopeless",
+          "words": [
+            "hopeless",
+            "despair",
+            "stuck",
+            "pointless",
+            "give up",
+            "giving up",
+            "defeated",
+            "no hope",
+            "trapped",
+            "nothing will change",
+            "never get better",
+            "what's the point",
+            "whats the point"
+          ],
+          "reference": "Psalm 42:11",
+          "text": "Why are you in despair, my soul? Why are you disturbed within me? Hope in God! For I shall still praise him, the saving help of my countenance, and my God.",
+          "explanation": "The writer argues with their own sadness here, and doesn't pretend it isn't there.",
+          "chapter": "Psalm 42",
+          "chapterUrl": "https://ebible.org/eng-web/PSA042.htm",
+          "label": "hopeless",
+          "group": "life",
+          "encouragement": "Hope can start very small. You don't have to feel it yet to take one step toward it.",
+          "plan": "hopeless"
+        },
+        {
+          "name": "grieving",
+          "words": [
+            "grieving",
+            "grief",
+            "loss",
+            "lost someone",
+            "mourning",
+            "miss",
+            "died",
+            "death",
+            "passed away",
+            "funeral",
+            "lost my",
+            "passed",
+            "miss my"
+          ],
+          "reference": "John 11:35",
+          "text": "Jesus wept.",
+          "explanation": "When his friend died, Jesus cried, even though he knew what he was about to do next.",
+          "chapter": "John 11",
+          "chapterUrl": "https://ebible.org/eng-web/JHN11.htm",
+          "label": "grieving",
+          "group": "life",
+          "encouragement": "Grief is what love feels like after a loss, and there's no schedule for it. Take as long as you need.",
+          "plan": "grieving"
+        }
+      ],
+      "fallback": {
+        "reference": "Psalm 139:7",
+        "text": "Where could I go from your Spirit? Or where could I flee from your presence?",
+        "explanation": "Whatever you're feeling, there's nowhere it can take you that God isn't already.",
+        "chapter": "Psalm 139",
+        "chapterUrl": "https://ebible.org/eng-web/PSA139.htm"
+      },
+      "crisis": {
+        "words": [
+          "suicide",
+          "suicidal",
+          "kill myself",
+          "killing myself",
+          "end it",
+          "end it all",
+          "end my life",
+          "want to die",
+          "wanna die",
+          "don't want to live",
+          "dont want to live",
+          "don't want to be here",
+          "dont want to be here",
+          "no reason to live",
+          "better off dead",
+          "hurt myself",
+          "hurting myself",
+          "self harm",
+          "self-harm",
+          "cut myself",
+          "cutting myself",
+          "not safe",
+          "can't go on",
+          "cant go on",
+          "overdose",
+          "nobody would miss me",
+          "no one would miss me",
+          "wouldn't miss me",
+          "wouldnt miss me",
+          "better off without me",
+          "a burden",
+          "i'm a burden",
+          "im a burden",
+          "burden to everyone",
+          "take my life",
+          "take my own life",
+          "unalive",
+          "kms",
+          "nothing to live for",
+          "no point living",
+          "no point in living",
+          "tired of living",
+          "done with life",
+          "wish i was dead",
+          "wish i were dead",
+          "want to disappear",
+          "don't want to wake up",
+          "dont want to wake up",
+          "not wake up",
+          "no way out",
+          "hang myself",
+          "jump off"
+        ],
+        "message": "I'm really glad you said that, and I'm sorry it's this heavy. Please don't sit with it alone tonight. Talk to someone now.",
+        "us": "In the US, call or text 988 any time. If you're in immediate danger, call 911.",
+        "call988": "Call 988",
+        "text988": "Text 988",
+        "call911": "Call 911",
+        "elsewhere": "Somewhere else? Find a Helpline lists free support in your country.",
+        "elsewhereLink": "findahelpline.com",
+        "reference": "Psalm 34:18",
+        "text": "Yahweh is near to those who have a broken heart, and saves those who have a crushed spirit.",
+        "chapter": "Psalm 34",
+        "chapterUrl": "https://ebible.org/eng-web/PSA034.htm"
+      },
+      "lifeHeading": "Or something else you're carrying"
+    },
+    "safety": {
+      "lead": "If you're ever not safe: in the US, call or text",
+      "or": ", or call",
+      "elsewhere": ". Elsewhere,",
+      "end": "."
+    },
+    "stories": {
+      "heading": "People in the Bible who went through it",
+      "intro": "Not tidy stories. People who were scared, angry, worn out, or done, and what happened next.",
+      "related": "Someone who felt this too",
+      "readStory": "Read the whole story",
+      "list": [
+        {
+          "id": "storm",
+          "person": "The disciples",
+          "title": "A storm on the lake",
+          "feelings": [
+            "anxious",
+            "afraid",
+            "overwhelmed",
+            "far"
+          ],
+          "story": "Jesus' friends were crossing a lake at night when a storm hit and the boat began filling with water. They woke him up and asked if he even cared that they were going under. He calmed the water first, and talked with them about their fear after.",
+          "reference": "Mark 4:39",
+          "text": "He awoke and rebuked the wind, and said to the sea, “Peace! Be still!” The wind ceased and there was a great calm.",
+          "passage": "Mark 4:35–41",
+          "url": "https://ebible.org/eng-web/MRK04.htm"
+        },
+        {
+          "id": "hannah",
+          "person": "Hannah",
+          "title": "Crying at the temple",
+          "feelings": [
+            "sad",
+            "heartbroken",
+            "unanswered"
+          ],
+          "story": "Hannah wanted a child for years and didn't have one, and someone close to her kept reminding her of it, until she cried so much she stopped eating. She went to the temple and poured it all out, so openly that the priest thought she was drunk. Nothing had changed yet when she left. But she ate, and she wasn't sad anymore.",
+          "reference": "1 Samuel 1:18",
+          "text": "She said, “Let your servant find favor in your sight.” So the woman went her way and ate; and her facial expression wasn’t sad any more.",
+          "passage": "1 Samuel 1",
+          "url": "https://ebible.org/eng-web/1SA01.htm"
+        },
+        {
+          "id": "well",
+          "person": "A woman at a well",
+          "title": "A conversation at noon",
+          "feelings": [
+            "lonely",
+            "ashamed",
+            "dry",
+            "curious"
+          ],
+          "story": "A woman came by herself to draw water in the heat of the day. Jesus was sitting at the well, tired from walking, and asked her for a drink, which surprised her, because Jews and Samaritans didn't mix. He knew her whole complicated story and talked with her anyway. She went back and told her whole town about him.",
+          "reference": "John 4:7",
+          "text": "A woman of Samaria came to draw water. Jesus said to her, “Give me a drink.”",
+          "passage": "John 4:1–42",
+          "url": "https://ebible.org/eng-web/JHN04.htm"
+        },
+        {
+          "id": "gideon",
+          "person": "Gideon",
+          "title": "Hiding in a winepress",
+          "feelings": [
+            "afraid",
+            "doubting"
+          ],
+          "story": "Gideon was threshing wheat down in a winepress, hidden, so raiders wouldn't take it. That's where God's messenger found him, and the first thing he called him was brave. Gideon pushed back, and asked for a sign more than once. Each time, he got one.",
+          "reference": "Judges 6:12",
+          "text": "Yahweh’s angel appeared to him, and said to him, “Yahweh is with you, you mighty man of valor!”",
+          "passage": "Judges 6",
+          "url": "https://ebible.org/eng-web/JDG06.htm"
+        },
+        {
+          "id": "elijah",
+          "person": "Elijah",
+          "title": "Asleep under a tree",
+          "feelings": [
+            "tired",
+            "hopeless",
+            "dry",
+            "far"
+          ],
+          "story": "Elijah was so worn out and afraid that he walked into the desert, sat under a tree, and told God he'd had enough. He fell asleep. An angel woke him with warm bread and water, let him sleep again, then fed him a second time. No lecture came first. Just food and rest.",
+          "reference": "1 Kings 19:5",
+          "text": "He lay down and slept under a juniper tree; and behold, an angel touched him, and said to him, “Arise and eat!”",
+          "passage": "1 Kings 19:1–8",
+          "url": "https://ebible.org/eng-web/1KI19.htm"
+        },
+        {
+          "id": "jonah",
+          "person": "Jonah",
+          "title": "Angry at God",
+          "feelings": [
+            "angry",
+            "angry-at-god"
+          ],
+          "story": "Jonah was angry at God, out loud, for being kinder to people than Jonah thought they deserved. He went and sat outside the city to see what would happen. God didn't strike him down. He asked him a question, grew a plant to give him shade, and kept talking with him.",
+          "reference": "Jonah 4:4",
+          "text": "Yahweh said, “Is it right for you to be angry?”",
+          "passage": "Jonah 4",
+          "url": "https://ebible.org/eng-web/JON04.htm"
+        },
+        {
+          "id": "peter",
+          "person": "Peter",
+          "title": "Breakfast on the beach",
+          "feelings": [
+            "ashamed",
+            "too-far",
+            "start-again"
+          ],
+          "story": "Peter swore he would never abandon Jesus. Hours later he said three times that he didn't even know him, then went outside and cried hard. After Jesus rose, he made Peter breakfast on a beach, asked him three times whether he loved him, and gave him work to do.",
+          "reference": "John 21:15",
+          "text": "So when they had eaten their breakfast, Jesus said to Simon Peter, “Simon, son of Jonah, do you love me more than these?” He said to him, “Yes, Lord; you know that I have affection for you.” He said to him, “Feed my lambs.”",
+          "passage": "John 21:1–19",
+          "url": "https://ebible.org/eng-web/JHN21.htm"
+        },
+        {
+          "id": "joseph",
+          "person": "Joseph",
+          "title": "Sold by his brothers",
+          "feelings": [
+            "heartbroken",
+            "angry"
+          ],
+          "story": "Joseph's own brothers hated him, threw him into a pit, and sold him to traders. He spent years as a slave, and then in prison for something he didn't do. Long after, when he finally had the power to pay them back, he wept and forgave them instead, and said this.",
+          "reference": "Genesis 50:20",
+          "text": "As for you, you meant evil against me, but God meant it for good, to save many people alive, as is happening today.",
+          "passage": "Genesis 37–50",
+          "url": "https://ebible.org/eng-web/GEN37.htm"
+        },
+        {
+          "id": "moses",
+          "person": "Moses",
+          "title": "Too heavy to carry alone",
+          "feelings": [
+            "overwhelmed",
+            "tired"
+          ],
+          "story": "Moses was leading a whole people through the desert, and all of them were complaining to him at once. He told God plainly that he couldn't carry it by himself. God didn't tell him to try harder. He gave him seventy people to carry it with him.",
+          "reference": "Numbers 11:14",
+          "text": "I am not able to bear all this people alone, because it is too heavy for me.",
+          "passage": "Numbers 11:10–17",
+          "url": "https://ebible.org/eng-web/NUM11.htm"
+        },
+        {
+          "id": "job",
+          "person": "Job",
+          "title": "A week of silence",
+          "feelings": [
+            "numb",
+            "grieving",
+            "doubting",
+            "angry-at-god",
+            "unanswered",
+            "far"
+          ],
+          "story": "Job lost his children, his livelihood, and his health, nearly all at once. When his friends arrived, they sat on the ground with him for a week without saying a word. Later they started explaining his pain to him, and God said they had it wrong. Job spent most of the book telling God exactly how he felt.",
+          "reference": "Job 2:13",
+          "text": "So they sat down with him on the ground seven days and seven nights, and no one spoke a word to him, for they saw that his grief was very great.",
+          "passage": "Job 1–2",
+          "url": "https://ebible.org/eng-web/JOB01.htm"
+        },
+        {
+          "id": "thomas",
+          "person": "Thomas",
+          "title": "I won't believe it unless I see",
+          "feelings": [
+            "doubting"
+          ],
+          "story": "Thomas wasn't there when the others said they had seen Jesus alive, and he said he wouldn't believe it unless he could see and touch the wounds himself. A week later, Jesus came back and offered him exactly that. He met the doubt where it was.",
+          "reference": "John 20:27",
+          "text": "Then he said to Thomas, “Reach here your finger, and see my hands. Reach here your hand, and put it into my side. Don’t be unbelieving, but believing.”",
+          "passage": "John 20:24–29",
+          "url": "https://ebible.org/eng-web/JHN20.htm"
+        },
+        {
+          "id": "emmaus",
+          "person": "Two friends on a road",
+          "title": "We were hoping",
+          "feelings": [
+            "hopeless",
+            "sad",
+            "grieving",
+            "far"
+          ],
+          "story": "Two of Jesus' followers were walking home after he died, talking it over. “We were hoping,” they said, in the past tense. A stranger fell into step with them and let them tell him everything. Only later, at dinner, did they realize who had been walking with them.",
+          "reference": "Luke 24:32",
+          "text": "They said to one another, “Weren’t our hearts burning within us while he spoke to us along the way, and while he opened the Scriptures to us?”",
+          "passage": "Luke 24:13–35",
+          "url": "https://ebible.org/eng-web/LUK24.htm"
+        },
+        {
+          "id": "naomi",
+          "person": "Naomi",
+          "title": "Call me bitter",
+          "feelings": [
+            "grieving",
+            "numb",
+            "lonely",
+            "angry-at-god"
+          ],
+          "story": "Naomi lost her husband and both of her sons far from home. When she came back, she told people to stop using her name and call her Mara, which means bitter. She didn't pretend. Her daughter-in-law Ruth refused to leave her, and said this.",
+          "reference": "Ruth 1:16",
+          "text": "Ruth said, “Don’t urge me to leave you, and to return from following you, for where you go, I will go; and where you stay, I will stay. Your people will be my people, and your God my God.",
+          "passage": "Ruth 1",
+          "url": "https://ebible.org/eng-web/RUT01.htm",
+          "continues": true
+        },
+        {
+          "id": "jacob",
+          "person": "Jacob",
+          "title": "A stone for a pillow",
+          "feelings": [
+            "far",
+            "start-again"
+          ],
+          "story": "Jacob had cheated his brother and was running for his life. He slept outside with a stone for a pillow, about as alone as anyone could be. That night he dreamed of a stairway to heaven and heard God promise to stay with him. He woke up and said this.",
+          "reference": "Genesis 28:16",
+          "text": "Jacob awakened out of his sleep, and he said, “Surely Yahweh is in this place, and I didn’t know it.”",
+          "passage": "Genesis 28:10–22",
+          "url": "https://ebible.org/eng-web/GEN28.htm"
+        },
+        {
+          "id": "nicodemus",
+          "person": "Nicodemus",
+          "title": "Questions at night",
+          "feelings": [
+            "curious",
+            "doubting"
+          ],
+          "story": "Nicodemus was a respected religious teacher, and he came to Jesus at night with questions he didn't want to be seen asking. Jesus took him seriously. The Bible doesn't say he believed that night. But after Jesus died, Nicodemus showed up openly to help bury him.",
+          "reference": "John 19:39",
+          "text": "Nicodemus, who at first came to Jesus by night, also came bringing a mixture of myrrh and aloes, about a hundred Roman pounds.",
+          "passage": "John 3:1–21; 19:38–42",
+          "url": "https://ebible.org/eng-web/JHN03.htm"
+        },
+        {
+          "id": "zacchaeus",
+          "person": "Zacchaeus",
+          "title": "Up a tree",
+          "feelings": [
+            "too-far",
+            "curious",
+            "start-again"
+          ],
+          "story": "Zacchaeus collected taxes for Rome and got rich cheating his own people, and everyone knew it. He was curious about Jesus, so he climbed a tree to see over the crowd. Jesus stopped under that tree, called him by name, and went to his house. Zacchaeus started paying people back that same day.",
+          "reference": "Luke 19:5",
+          "text": "When Jesus came to the place, he looked up and saw him, and said to him, “Zacchaeus, hurry and come down, for today I must stay at your house.”",
+          "passage": "Luke 19:1–10",
+          "url": "https://ebible.org/eng-web/LUK19.htm"
+        },
+        {
+          "id": "prodigal",
+          "person": "The son who left",
+          "title": "The long way home",
+          "feelings": [
+            "start-again",
+            "too-far",
+            "ashamed"
+          ],
+          "story": "In a story Jesus told, a son took his share of the family money, left, and wasted all of it. Broke and hungry, he practiced a speech and headed home, hoping to be hired as a servant. His father saw him coming from far off, ran to him, and threw a party.",
+          "reference": "Luke 15:22",
+          "text": "“But the father said to his servants, ‘Bring out the best robe and put it on him. Put a ring on his hand and sandals on his feet.",
+          "passage": "Luke 15:11–32",
+          "url": "https://ebible.org/eng-web/LUK15.htm",
+          "continues": true
+        },
+        {
+          "id": "martha",
+          "person": "Martha",
+          "title": "If you had been here",
+          "feelings": [
+            "angry-at-god",
+            "grieving"
+          ],
+          "story": "When her brother Lazarus was dying, Martha sent for Jesus, and he arrived days late. She went out and told him to his face that her brother would have lived if he'd come sooner. Jesus didn't scold her. He talked with her, cried at the tomb, and then raised Lazarus.",
+          "reference": "John 11:21",
+          "text": "Therefore Martha said to Jesus, “Lord, if you would have been here, my brother wouldn’t have died.",
+          "passage": "John 11:1–44",
+          "url": "https://ebible.org/eng-web/JHN11.htm",
+          "continues": true
+        }
+      ],
+      "back": "Back"
+    },
+    "noMatch": "Or pick the word that's closest:",
+    "links": {
+      "stories": "Stories of people who went through it",
+      "weeks": "A week of readings"
+    },
+    "feelingScreen": {
+      "youSaid": "You said",
+      "label": "What would help right now?",
+      "verse": "A verse for right now",
+      "people": "People who've been through it",
+      "week": "A week to grow through it",
+      "different": "Choose again",
+      "anotherVerse": "Another verse",
+      "of": "of",
+      "peopleIntro": "You're not the first. These people felt it too, and the Bible doesn't hide it.",
+      "also": "Or"
+    }
+  },
+  "plans": {
+    "title": "A week to grow through it",
+    "intro": "Seven short readings for wherever you are. One a day, about five minutes. Go at your own pace.",
+    "privacy": "Nothing here is saved. To come back to a day, bookmark the page.",
+    "choose": "Choose one",
+    "day": "Day",
+    "of": "of",
+    "toSitWith": "To sit with",
+    "read": "Read",
+    "prev": "Previous day",
+    "next": "Next day",
+    "days": "Days",
+    "done": "That's the week. You can start it again, or go through another.",
+    "all": "All the weeks",
+    "back": "Back",
+    "fromFeeling": "Spend a week with this",
+    "open": "Readings for a hard week",
+    "list": [
+      {
+        "id": "far",
+        "name": "When God feels far",
+        "blurb": "For when you pray and it feels like no one's there.",
+        "days": [
+          {
+            "title": "Why so far?",
+            "reading": "Psalm 10",
+            "url": "https://ebible.org/eng-web/PSA010.htm",
+            "reference": "Psalm 10:1",
+            "text": "Why do you stand far off, Yahweh? Why do you hide yourself in times of trouble?",
+            "thought": "The psalm starts by asking God why He's hiding, and ends trusting that He sees and hears. The question is allowed to come first.",
+            "question": "When did God start to feel far away?"
+          },
+          {
+            "title": "Not far from each one",
+            "reading": "Acts 17:22–28",
+            "url": "https://ebible.org/eng-web/ACT17.htm",
+            "reference": "Acts 17:27",
+            "text": "that they should seek the Lord, if perhaps they might reach out for him and find him, though he is not far from each one of us.",
+            "thought": "Paul said this to a crowd of philosophers who didn't believe in his God at all. Even to them: He's not far.",
+            "question": "What would change if He were closer than He feels?"
+          },
+          {
+            "title": "A still small voice",
+            "reading": "1 Kings 19:9–13",
+            "url": "https://ebible.org/eng-web/1KI19.htm",
+            "reference": "1 Kings 19:11–12",
+            "text": "He said, “Go out and stand on the mountain before Yahweh.” Behold, Yahweh passed by, and a great and strong wind tore the mountains and broke in pieces the rocks before Yahweh; but Yahweh was not in the wind. After the wind there was an earthquake; but Yahweh was not in the earthquake. After the earthquake a fire passed; but Yahweh was not in the fire. After the fire, there was a still small voice.",
+            "thought": "Elijah looked for God in the wind, the earthquake and the fire. He came as a quiet whisper instead. He may be closer than the loud places you're looking.",
+            "question": "Where might God be speaking quietly?"
+          },
+          {
+            "title": "Nevertheless",
+            "reading": "Psalm 73:21–28",
+            "url": "https://ebible.org/eng-web/PSA073.htm",
+            "reference": "Psalm 73:23",
+            "text": "Nevertheless, I am continually with you. You have held my right hand.",
+            "thought": "The writer had just admitted being bitter and confused. The very next word is nevertheless: I'm still with you.",
+            "question": "What's one “nevertheless” you could say today?"
+          },
+          {
+            "title": "And I didn't know it",
+            "reading": "Genesis 28:10–17",
+            "url": "https://ebible.org/eng-web/GEN28.htm",
+            "reference": "Genesis 28:16",
+            "text": "Jacob awakened out of his sleep, and he said, “Surely Yahweh is in this place, and I didn’t know it.”",
+            "thought": "Jacob was running from a mess he'd made, sleeping on the ground. He woke up realizing God had been there the whole time.",
+            "question": "Looking back, was God somewhere you didn't notice?"
+          },
+          {
+            "title": "Near to all who call",
+            "reading": "Psalm 145:13–21",
+            "url": "https://ebible.org/eng-web/PSA145.htm",
+            "reference": "Psalm 145:18",
+            "text": "Yahweh is near to all those who call on him, to all who call on him in truth.",
+            "thought": "Not near to the good ones, or the confident ones. Near to anyone who calls, honestly.",
+            "question": "What would you say if you called on Him right now, honestly?"
+          },
+          {
+            "title": "Not orphans",
+            "reading": "John 14:15–21",
+            "url": "https://ebible.org/eng-web/JHN14.htm",
+            "reference": "John 14:18",
+            "text": "I will not leave you orphans. I will come to you.",
+            "thought": "Jesus said this the night before he left his friends. He knew they'd feel abandoned, and he promised they wouldn't be.",
+            "question": "What would it feel like to not be on your own in this?"
+          }
+        ],
+        "group": "faith"
+      },
+      {
+        "id": "doubting",
+        "name": "When you doubt",
+        "blurb": "For when you're not sure any of it is true.",
+        "days": [
+          {
+            "title": "Help my unbelief",
+            "reading": "Mark 9:14–29",
+            "url": "https://ebible.org/eng-web/MRK09.htm",
+            "reference": "Mark 9:24",
+            "text": "Immediately the father of the child cried out with tears, “I believe. Help my unbelief!”",
+            "thought": "A father admitted he believed and doubted at the same time. Jesus didn't send him away. He helped his son.",
+            "question": "What do you believe right now, and what do you doubt? Both can be true at once."
+          },
+          {
+            "title": "Some doubted",
+            "reading": "Matthew 28:16–20",
+            "url": "https://ebible.org/eng-web/MAT28.htm",
+            "reference": "Matthew 28:17",
+            "text": "When they saw him, they bowed down to him; but some doubted.",
+            "thought": "Even standing in front of Jesus after he rose, some of his own followers doubted. He didn't wait for them to sort it out before he spoke to all of them.",
+            "question": "Does it change anything that doubt was there from the very start?"
+          },
+          {
+            "title": "Are you the one?",
+            "reading": "Matthew 11:1–11",
+            "url": "https://ebible.org/eng-web/MAT11.htm",
+            "reference": "Matthew 11:2–3",
+            "text": "Now when John heard in the prison the works of Christ, he sent two of his disciples and said to him, “Are you he who comes, or should we look for another?”",
+            "thought": "John the Baptist had pointed people to Jesus with total confidence. Later, in prison, he sent someone to ask if he'd gotten it wrong. Jesus answered, and then spoke highly of him.",
+            "question": "If you could ask one question directly, what would it be?"
+          },
+          {
+            "title": "Why?",
+            "reading": "Psalm 22:1–11",
+            "url": "https://ebible.org/eng-web/PSA022.htm",
+            "reference": "Psalm 22:1",
+            "text": "My God, my God, why have you forsaken me? Why are you so far from helping me, and from the words of my groaning?",
+            "thought": "Jesus prayed these exact words from the cross. Feeling abandoned by God, and saying so, isn't outside of faith.",
+            "question": "Is there a “why” you've been afraid to ask out loud?"
+          },
+          {
+            "title": "How long?",
+            "reading": "Habakkuk 1:1–4",
+            "url": "https://ebible.org/eng-web/HAB01.htm",
+            "reference": "Habakkuk 1:2",
+            "text": "Yahweh, how long will I cry, and you will not hear? I cry out to you “Violence!” and will you not save?",
+            "thought": "A whole book of the Bible begins with a prophet complaining that God isn't listening. God answers him, and he argues back.",
+            "question": "What would you say to God if you knew you were allowed to argue?"
+          },
+          {
+            "title": "Without seeing",
+            "reading": "John 20:24–29",
+            "url": "https://ebible.org/eng-web/JHN20.htm",
+            "reference": "John 20:29",
+            "text": "Jesus said to him, “Because you have seen me, you have believed. Blessed are those who have not seen and have believed.”",
+            "thought": "Thomas got to see for himself. Jesus also thought about everyone after him who wouldn't, and spoke well of them.",
+            "question": "What would it take for you to trust something you can't see?"
+          },
+          {
+            "title": "New every morning",
+            "reading": "Lamentations 3:19–26",
+            "url": "https://ebible.org/eng-web/LAM03.htm",
+            "reference": "Lamentations 3:22–23",
+            "text": "It is because of Yahweh’s loving kindnesses that we are not consumed, because his mercies don’t fail. They are new every morning. Great is your faithfulness.",
+            "thought": "This was written in the ruins of a city, by someone in real grief. In the middle of it, they remember one thing that keeps them going.",
+            "question": "What is still here this morning that you didn't make?"
+          }
+        ],
+        "group": "faith"
+      },
+      {
+        "id": "unanswered",
+        "name": "When prayers feel unanswered",
+        "blurb": "For when you've asked, and heard nothing back.",
+        "days": [
+          {
+            "title": "Has God forgotten?",
+            "reading": "Psalm 77",
+            "url": "https://ebible.org/eng-web/PSA077.htm",
+            "reference": "Psalm 77:7–9",
+            "text": "“Will the Lord reject us forever? Will he be favorable no more? Has his loving kindness vanished forever? Does his promise fail for generations? Has God forgotten to be gracious? Has he, in anger, withheld his compassion?” Selah.",
+            "thought": "Six questions in a row, the kind you're not supposed to ask out loud. They're in the Bible anyway. A few lines later, the writer starts remembering.",
+            "question": "What have you been asking for?"
+          },
+          {
+            "title": "Don't give up",
+            "reading": "Luke 18:1–8",
+            "url": "https://ebible.org/eng-web/LUK18.htm",
+            "reference": "Luke 18:1",
+            "text": "He also spoke a parable to them that they must always pray and not give up,",
+            "thought": "Jesus told a story about a widow who kept knocking on a judge's door, so that people wouldn't quit praying.",
+            "question": "What would it look like to keep asking, without forcing it?",
+            "continues": true
+          },
+          {
+            "title": "For this child",
+            "reading": "1 Samuel 1:9–28",
+            "url": "https://ebible.org/eng-web/1SA01.htm",
+            "reference": "1 Samuel 1:27",
+            "text": "I prayed for this child, and Yahweh has given me my petition which I asked of him.",
+            "thought": "Hannah prayed for years. When the answer finally came, she said this. The waiting was real, and so was the yes.",
+            "question": "What does waiting feel like for you right now?"
+          },
+          {
+            "title": "Not what I want",
+            "reading": "Matthew 26:36–46",
+            "url": "https://ebible.org/eng-web/MAT26.htm",
+            "reference": "Matthew 26:39",
+            "text": "He went forward a little, fell on his face, and prayed, saying, “My Father, if it is possible, let this cup pass away from me; nevertheless, not what I desire, but what you desire.”",
+            "thought": "Jesus asked for the suffering to pass, and it didn't. He kept praying anyway, honestly and with trust. Unanswered doesn't mean unheard.",
+            "question": "Can you be honest about what you want, and still leave room?"
+          },
+          {
+            "title": "From the first day",
+            "reading": "Daniel 10:1–14",
+            "url": "https://ebible.org/eng-web/DAN10.htm",
+            "reference": "Daniel 10:12",
+            "text": "Then he said to me, “Don’t be afraid, Daniel; for from the first day that you set your heart to understand, and to humble yourself before your God, your words were heard. I have come for your words’ sake.",
+            "thought": "Daniel waited three weeks with no answer. Then he learned he'd been heard from the very first day.",
+            "question": "What if you've already been heard?",
+            "continues": true
+          },
+          {
+            "title": "When you don't have words",
+            "reading": "Romans 8:22–28",
+            "url": "https://ebible.org/eng-web/ROM08.htm",
+            "reference": "Romans 8:26",
+            "text": "In the same way, the Spirit also helps our weaknesses, for we don’t know how to pray as we ought. But the Spirit himself makes intercession for us with groanings which can’t be uttered.",
+            "thought": "When you don't know what to pray, you're not on your own. Even groans count.",
+            "question": "Could you sit with God for a minute, without words?"
+          },
+          {
+            "title": "Higher than mine",
+            "reading": "Isaiah 55:6–11",
+            "url": "https://ebible.org/eng-web/ISA55.htm",
+            "reference": "Isaiah 55:8–9",
+            "text": "“For my thoughts are not your thoughts, and your ways are not my ways,” says Yahweh. “For as the heavens are higher than the earth, so are my ways higher than your ways, and my thoughts than your thoughts.",
+            "thought": "God's way of answering may not look like what we asked for. That can be frustrating, and it can also be a relief.",
+            "question": "Has anything turned out better than what you asked for?",
+            "continues": true
+          }
+        ],
+        "group": "faith"
+      },
+      {
+        "id": "dry",
+        "name": "When your faith feels dry",
+        "blurb": "For when you're going through the motions and feel nothing.",
+        "days": [
+          {
+            "title": "A dry and weary land",
+            "reading": "Psalm 63:1–8",
+            "url": "https://ebible.org/eng-web/PSA063.htm",
+            "reference": "Psalm 63:1",
+            "text": "God, you are my God. I will earnestly seek you. My soul thirsts for you. My flesh longs for you, in a dry and weary land, where there is no water.",
+            "thought": "David wrote this in the desert, literally. Thirst isn't the opposite of faith. Sometimes it's where faith starts.",
+            "question": "What are you thirsty for?"
+          },
+          {
+            "title": "As the deer pants",
+            "reading": "Psalm 42",
+            "url": "https://ebible.org/eng-web/PSA042.htm",
+            "reference": "Psalm 42:1–2",
+            "text": "As the deer pants for the water brooks, so my soul pants after you, God. My soul thirsts for God, for the living God. When shall I come and appear before God?",
+            "thought": "Longing for God is a kind of closeness too. You can't miss someone who doesn't matter to you.",
+            "question": "When did faith last feel alive to you?"
+          },
+          {
+            "title": "Water on dry ground",
+            "reading": "Isaiah 44:1–5",
+            "url": "https://ebible.org/eng-web/ISA44.htm",
+            "reference": "Isaiah 44:3",
+            "text": "For I will pour water on him who is thirsty, and streams on the dry ground. I will pour my Spirit on your descendants, and my blessing on your offspring;",
+            "thought": "The promise isn't to people who are already overflowing. It's to the thirsty, and to dry ground.",
+            "question": "What part of you feels like dry ground?",
+            "continues": true
+          },
+          {
+            "title": "Never thirst again",
+            "reading": "John 4:5–15",
+            "url": "https://ebible.org/eng-web/JHN04.htm",
+            "reference": "John 4:13–14",
+            "text": "Jesus answered her, “Everyone who drinks of this water will thirst again, but whoever drinks of the water that I will give him will never thirst again; but the water that I will give him will become in him a well of water springing up to eternal life.”",
+            "thought": "Jesus offered living water to a woman who had tried a lot of things that didn't satisfy. It wasn't more effort. It was a gift.",
+            "question": "What have you tried to fill the dryness with?"
+          },
+          {
+            "title": "Restore the joy",
+            "reading": "Psalm 51:1–12",
+            "url": "https://ebible.org/eng-web/PSA051.htm",
+            "reference": "Psalm 51:10–12",
+            "text": "Create in me a clean heart, O God. Renew a right spirit within me. Don’t throw me from your presence, and don’t take your Holy Spirit from me. Restore to me the joy of your salvation. Uphold me with a willing spirit.",
+            "thought": "You can ask for the joy back. It's one of the oldest prayers there is.",
+            "question": "What would joy in your faith look like again?"
+          },
+          {
+            "title": "In the year of drought",
+            "reading": "Jeremiah 17:5–8",
+            "url": "https://ebible.org/eng-web/JER17.htm",
+            "reference": "Jeremiah 17:7–8",
+            "text": "“Blessed is the man who trusts in Yahweh, and whose confidence is in Yahweh. For he will be as a tree planted by the waters, who spreads out its roots by the river, and will not fear when heat comes, but its leaf will be green, and will not be concerned in the year of drought. It won’t cease from yielding fruit.",
+            "thought": "A tree by the water still goes through drought. It keeps its leaves because its roots go deep, not because the weather is kind.",
+            "question": "What keeps your roots near water?",
+            "continues": true
+          },
+          {
+            "title": "Sow in tears",
+            "reading": "Psalm 126",
+            "url": "https://ebible.org/eng-web/PSA126.htm",
+            "reference": "Psalm 126:5–6",
+            "text": "Those who sow in tears will reap in joy. He who goes out weeping, carrying seed for sowing, will certainly come again with joy, carrying his sheaves.",
+            "thought": "Sowing in tears still counts as sowing. What you keep doing in a dry season isn't wasted.",
+            "question": "What small habit could you keep, even if it feels empty for now?"
+          }
+        ],
+        "group": "faith"
+      },
+      {
+        "id": "curious",
+        "name": "If you're curious",
+        "blurb": "For when you're not convinced, but you want to know more.",
+        "days": [
+          {
+            "title": "Come and see",
+            "reading": "John 1:35–51",
+            "url": "https://ebible.org/eng-web/JHN01.htm",
+            "reference": "John 1:46",
+            "text": "Nathanael said to him, “Can any good thing come out of Nazareth?” Philip said to him, “Come and see.”",
+            "thought": "Nathanael was skeptical, and said so. Philip didn't argue. He just said come and see.",
+            "question": "What would you want to see for yourself?"
+          },
+          {
+            "title": "Questions at night",
+            "reading": "John 3:1–21",
+            "url": "https://ebible.org/eng-web/JHN03.htm",
+            "reference": "John 3:16",
+            "text": "For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.",
+            "thought": "Nicodemus came to Jesus at night, with real questions. Jesus took them seriously, and said this.",
+            "question": "What's your biggest question?"
+          },
+          {
+            "title": "Ask, seek, knock",
+            "reading": "Matthew 7:7–11",
+            "url": "https://ebible.org/eng-web/MAT07.htm",
+            "reference": "Matthew 7:7",
+            "text": "“Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you.",
+            "thought": "It's an invitation to ask, search and knock. Questions aren't a problem here. They're the point.",
+            "question": "What could you ask God, even if you're not sure He's there?",
+            "continues": true
+          },
+          {
+            "title": "We want to hear more",
+            "reading": "Acts 17:22–34",
+            "url": "https://ebible.org/eng-web/ACT17.htm",
+            "reference": "Acts 17:32",
+            "text": "Now when they heard of the resurrection of the dead, some mocked; but others said, “We want to hear you again concerning this.”",
+            "thought": "When Paul spoke, some people laughed and some said, tell us more. Both were honest reactions. Neither was the end.",
+            "question": "Which group are you in, today?"
+          },
+          {
+            "title": "Up a tree",
+            "reading": "Luke 19:1–10",
+            "url": "https://ebible.org/eng-web/LUK19.htm",
+            "reference": "Luke 19:3–4",
+            "text": "He was trying to see who Jesus was, and couldn’t because of the crowd, because he was short. He ran on ahead and climbed up into a sycamore tree to see him, for he was going to pass that way.",
+            "thought": "Zacchaeus just wanted a look, so he climbed a tree. Jesus stopped, called him by name, and invited himself over.",
+            "question": "What would it mean if God already knew your name?"
+          },
+          {
+            "title": "Seen in what's made",
+            "reading": "Romans 1:18–23",
+            "url": "https://ebible.org/eng-web/ROM01.htm",
+            "reference": "Romans 1:20",
+            "text": "For the invisible things of him since the creation of the world are clearly seen, being perceived through the things that are made, even his everlasting power and divinity, that they may be without excuse.",
+            "thought": "Paul says creation itself points to someone behind it. That's what the sky, the tree and the sunrise were about.",
+            "question": "What in the world around you makes you wonder?"
+          },
+          {
+            "title": "With all your heart",
+            "reading": "Jeremiah 29:10–14",
+            "url": "https://ebible.org/eng-web/JER29.htm",
+            "reference": "Jeremiah 29:13",
+            "text": "You shall seek me and find me, when you search for me with all your heart.",
+            "thought": "The promise isn't for people who have it figured out. It's for people who actually look.",
+            "question": "What would looking with your whole heart mean for you?"
+          }
+        ],
+        "group": "faith"
+      },
+      {
+        "id": "angry-at-god",
+        "name": "When you're angry at God",
+        "blurb": "For when you blame Him, and aren't sure you're allowed to.",
+        "days": [
+          {
+            "title": "I will not keep silent",
+            "reading": "Job 7:11–21",
+            "url": "https://ebible.org/eng-web/JOB07.htm",
+            "reference": "Job 7:11",
+            "text": "“Therefore I will not keep silent. I will speak in the anguish of my spirit. I will complain in the bitterness of my soul.",
+            "thought": "Job lost almost everything and refused to pretend he was fine. He complained, out loud, to God.",
+            "question": "What do you need to say to God, without softening it?",
+            "continues": true
+          },
+          {
+            "title": "Wake up!",
+            "reading": "Psalm 44:17–26",
+            "url": "https://ebible.org/eng-web/PSA044.htm",
+            "reference": "Psalm 44:23–24",
+            "text": "Wake up! Why do you sleep, Lord? Arise! Don’t reject us forever. Why do you hide your face, and forget our affliction and our oppression?",
+            "thought": "This prayer tells God to wake up. It's in the Bible, which means God can take it.",
+            "question": "Where does it feel like God is asleep?"
+          },
+          {
+            "title": "You persuaded me",
+            "reading": "Jeremiah 20:7–13",
+            "url": "https://ebible.org/eng-web/JER20.htm",
+            "reference": "Jeremiah 20:7",
+            "text": "Yahweh, you have persuaded me, and I was persuaded. You are stronger than I, and have prevailed. I have become a laughingstock all day. Everyone mocks me.",
+            "thought": "Jeremiah felt tricked by God, and said so. A few verses later, he's still talking to Him.",
+            "question": "Do you feel let down by God? About what?"
+          },
+          {
+            "title": "Why do you allow it?",
+            "reading": "Habakkuk 1:12–2:1",
+            "url": "https://ebible.org/eng-web/HAB01.htm",
+            "reference": "Habakkuk 1:13",
+            "text": "You who have purer eyes than to see evil, and who cannot look on perversity, why do you tolerate those who deal treacherously and keep silent when the wicked swallows up the man who is more righteous than he,",
+            "thought": "Habakkuk was angry that God seemed to let evil win. Then he went and stood watch, waiting for an answer.",
+            "question": "What injustice makes you angriest?",
+            "continues": true
+          },
+          {
+            "title": "If you had been here",
+            "reading": "John 11:17–27",
+            "url": "https://ebible.org/eng-web/JHN11.htm",
+            "reference": "John 11:21",
+            "text": "Therefore Martha said to Jesus, “Lord, if you would have been here, my brother wouldn’t have died.",
+            "thought": "Martha told Jesus, to his face, that her brother would still be alive if he'd come sooner. He didn't scold her. He stayed and talked.",
+            "question": "What do you wish God had done?",
+            "continues": true
+          },
+          {
+            "title": "Out of the whirlwind",
+            "reading": "Job 38:1–11",
+            "url": "https://ebible.org/eng-web/JOB38.htm",
+            "reference": "Job 38:1",
+            "text": "Then Yahweh answered Job out of the whirlwind,",
+            "thought": "After all of Job's complaints, God showed up. He didn't explain everything, but He answered.",
+            "question": "Would you rather have an explanation, or have God show up?",
+            "continues": true
+          },
+          {
+            "title": "Now my eye sees you",
+            "reading": "Job 42:1–9",
+            "url": "https://ebible.org/eng-web/JOB42.htm",
+            "reference": "Job 42:5",
+            "text": "I had heard of you by the hearing of the ear, but now my eye sees you.",
+            "thought": "At the end, God said Job had spoken rightly about Him, more than the friends who defended God. Honest anger ended in knowing God better.",
+            "question": "What would it take to trust Him again?"
+          }
+        ],
+        "group": "faith"
+      },
+      {
+        "id": "start-again",
+        "name": "If you want to start again",
+        "blurb": "For when you drifted away and want to come back.",
+        "days": [
+          {
+            "title": "The best robe",
+            "reading": "Luke 15:11–24",
+            "url": "https://ebible.org/eng-web/LUK15.htm",
+            "reference": "Luke 15:22",
+            "text": "“But the father said to his servants, ‘Bring out the best robe and put it on him. Put a ring on his hand and sandals on his feet.",
+            "thought": "The son came home expecting to be a servant. His father dressed him as a son before he'd even finished apologizing.",
+            "question": "What do you expect God to say when you come back?",
+            "continues": true
+          },
+          {
+            "title": "Return to me",
+            "reading": "Zechariah 1:1–6",
+            "url": "https://ebible.org/eng-web/ZEC01.htm",
+            "reference": "Zechariah 1:3",
+            "text": "Therefore tell them, Yahweh of Armies says: ‘Return to me,’ says Yahweh of Armies, ‘and I will return to you,’ says Yahweh of Armies.",
+            "thought": "It's a simple offer: come back, and God comes back too. No waiting period.",
+            "question": "What's one small way you could turn back today?"
+          },
+          {
+            "title": "When you have turned again",
+            "reading": "Luke 22:31–34",
+            "url": "https://ebible.org/eng-web/LUK22.htm",
+            "reference": "Luke 22:31–32",
+            "text": "The Lord said, “Simon, Simon, behold, Satan asked to have all of you, that he might sift you as wheat, but I prayed for you, that your faith wouldn’t fail. You, when once you have turned again, establish your brothers.”",
+            "thought": "Jesus knew Peter would fail him, and told him ahead of time that he'd come back and help others. The failure was expected, and so was the return.",
+            "question": "Could your story of coming back help someone else someday?"
+          },
+          {
+            "title": "A new thing",
+            "reading": "Isaiah 43:16–21",
+            "url": "https://ebible.org/eng-web/ISA43.htm",
+            "reference": "Isaiah 43:18–19",
+            "text": "“Don’t remember the former things, and don’t consider the things of old. Behold, I will do a new thing. It springs out now. Don’t you know it? I will even make a way in the wilderness, and rivers in the desert.",
+            "thought": "You don't have to keep looking backward. God talks about making roads in the desert.",
+            "question": "What do you need to stop replaying from the past?",
+            "continues": true
+          },
+          {
+            "title": "A new creation",
+            "reading": "2 Corinthians 5:14–21",
+            "url": "https://ebible.org/eng-web/2CO05.htm",
+            "reference": "2 Corinthians 5:17",
+            "text": "Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new.",
+            "thought": "Not a patched-up old version. Something new.",
+            "question": "What would you want to be new?"
+          },
+          {
+            "title": "Press on",
+            "reading": "Philippians 3:7–14",
+            "url": "https://ebible.org/eng-web/PHP03.htm",
+            "reference": "Philippians 3:13–14",
+            "text": "Brothers, I don’t regard myself as yet having taken hold, but one thing I do: forgetting the things which are behind and stretching forward to the things which are before, I press on toward the goal for the prize of the high calling of God in Christ Jesus.",
+            "thought": "Paul, who had plenty to regret, says he isn't there yet either. He just keeps moving forward.",
+            "question": "What's the next step forward, not the whole road?"
+          },
+          {
+            "title": "Loved freely",
+            "reading": "Hosea 14:1–9",
+            "url": "https://ebible.org/eng-web/HOS14.htm",
+            "reference": "Hosea 14:4",
+            "text": "“I will heal their waywardness. I will love them freely; for my anger is turned away from them.",
+            "thought": "This was said to people who had wandered off again and again. God's answer was healing, and love without conditions.",
+            "question": "Can you let yourself be loved freely?",
+            "continues": true
+          }
+        ],
+        "group": "faith"
+      },
+      {
+        "id": "anxious",
+        "name": "Anxiety",
+        "blurb": "For when your mind won't stop running ahead.",
+        "days": [
+          {
+            "title": "Just today",
+            "reading": "Matthew 6:25–34",
+            "url": "https://ebible.org/eng-web/MAT06.htm",
+            "reference": "Matthew 6:34",
+            "text": "Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient.",
+            "thought": "Jesus doesn't tell people their worries are silly. He tells them to carry one day at a time, because one day is all anyone is given.",
+            "question": "What belongs to tomorrow that you could set down for tonight?"
+          },
+          {
+            "title": "Say it plainly",
+            "reading": "Philippians 4:4–9",
+            "url": "https://ebible.org/eng-web/PHP04.htm",
+            "reference": "Philippians 4:6–7",
+            "text": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.",
+            "thought": "The advice isn't to stop feeling anxious. It's to put it into words and hand it over. The peace that follows doesn't have to make sense to be real.",
+            "question": "If you wrote down everything you're worried about, what would be at the top?"
+          },
+          {
+            "title": "Be still",
+            "reading": "Psalm 46",
+            "url": "https://ebible.org/eng-web/PSA046.htm",
+            "reference": "Psalm 46:10",
+            "text": "“Be still, and know that I am God. I will be exalted among the nations. I will be exalted on the earth.”",
+            "thought": "This psalm talks about mountains falling into the sea. The stillness it asks for isn't calm circumstances. It's stopping long enough to remember you aren't holding everything up.",
+            "question": "Can you sit for one full minute without trying to fix anything?"
+          },
+          {
+            "title": "Because he cares",
+            "reading": "1 Peter 5:6–11",
+            "url": "https://ebible.org/eng-web/1PE05.htm",
+            "reference": "1 Peter 5:6–7",
+            "text": "Humble yourselves therefore under the mighty hand of God, that he may exalt you in due time, casting all your worries on him, because he cares for you.",
+            "thought": "The reason given for handing over your worries isn't that they're small. It's that someone cares about you.",
+            "question": "What have you been carrying by yourself?"
+          },
+          {
+            "title": "Many things",
+            "reading": "Luke 10:38–42",
+            "url": "https://ebible.org/eng-web/LUK10.htm",
+            "reference": "Luke 10:41–42",
+            "text": "Jesus answered her, “Martha, Martha, you are anxious and troubled about many things, but one thing is needed. Mary has chosen the good part, which will not be taken away from her.”",
+            "thought": "Martha was busy doing good things for Jesus, and he still noticed she was pulled in too many directions. He said her name twice, gently.",
+            "question": "What are the many things right now? Which one actually needs you today?"
+          },
+          {
+            "title": "Like a child",
+            "reading": "Psalm 131",
+            "url": "https://ebible.org/eng-web/PSA131.htm",
+            "reference": "Psalm 131:2",
+            "text": "Surely I have stilled and quieted my soul, like a weaned child with his mother, like a weaned child is my soul within me.",
+            "thought": "One of the shortest psalms. A small child resting against their mother: not understanding everything, just settled.",
+            "question": "What would it feel like to not need to understand it all today?"
+          },
+          {
+            "title": "Peace that's given",
+            "reading": "John 14:25–31",
+            "url": "https://ebible.org/eng-web/JHN14.htm",
+            "reference": "John 14:27",
+            "text": "Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don’t let your heart be troubled, neither let it be fearful.",
+            "thought": "Jesus said this the night before he died, to friends who were about to be very afraid. The peace isn't something you have to produce. It's given.",
+            "question": "Looking back on this week, was there a moment you felt even a little lighter?"
+          }
+        ],
+        "group": "life"
+      },
+      {
+        "id": "sad",
+        "name": "Sadness",
+        "blurb": "For when everything feels heavy, and you can't always say why.",
+        "days": [
+          {
+            "title": "Tears for food",
+            "reading": "Psalm 42:1–5",
+            "url": "https://ebible.org/eng-web/PSA042.htm",
+            "reference": "Psalm 42:3",
+            "text": "My tears have been my food day and night, while they continually ask me, “Where is your God?”",
+            "thought": "The writer had cried so much it felt like the only thing they'd eaten. Then people asked them where their God was. The psalm doesn't skip that part.",
+            "question": "What has your sadness been like lately, by day and by night?"
+          },
+          {
+            "title": "Until morning",
+            "reading": "Psalm 30",
+            "url": "https://ebible.org/eng-web/PSA030.htm",
+            "reference": "Psalm 30:5",
+            "text": "For his anger is but for a moment. His favor is for a lifetime. Weeping may stay for the night, but joy comes in the morning.",
+            "thought": "Weeping may stay the night. It doesn't say the night will be short. It says the night isn't the end.",
+            "question": "What would a morning look like for you, even a small one?"
+          },
+          {
+            "title": "Acquainted with it",
+            "reading": "Isaiah 53:1–6",
+            "url": "https://ebible.org/eng-web/ISA53.htm",
+            "reference": "Isaiah 53:3",
+            "text": "He was despised and rejected by men, a man of suffering and acquainted with disease. He was despised as one from whom men hide their face; and we didn’t respect him.",
+            "thought": "Christians have long read this as a picture of Jesus: someone who knew suffering from the inside. Sadness isn't foreign to God.",
+            "question": "Does it help at all to think God knows what this feels like?"
+          },
+          {
+            "title": "Kept",
+            "reading": "Psalm 56",
+            "url": "https://ebible.org/eng-web/PSA056.htm",
+            "reference": "Psalm 56:8",
+            "text": "You count my wanderings. You put my tears into your container. Aren’t they in your book?",
+            "thought": "No tear goes unnoticed. The writer pictures them being saved in a container and written down, as if each one matters.",
+            "question": "Who has noticed your sadness? Who hasn't?"
+          },
+          {
+            "title": "Weep with those who weep",
+            "reading": "Romans 12:9–16",
+            "url": "https://ebible.org/eng-web/ROM12.htm",
+            "reference": "Romans 12:15",
+            "text": "Rejoice with those who rejoice. Weep with those who weep.",
+            "thought": "This is an instruction to other people: sit with someone who's crying, and don't try to fix it. You're allowed to need that.",
+            "question": "Is there someone who could simply be with you, without fixing anything?"
+          },
+          {
+            "title": "Not the last word",
+            "reading": "John 16:16–22",
+            "url": "https://ebible.org/eng-web/JHN16.htm",
+            "reference": "John 16:22",
+            "text": "Therefore you now have sorrow, but I will see you again, and your heart will rejoice, and no one will take your joy away from you.",
+            "thought": "Jesus said this to his friends the night before he died. He didn't tell them not to be sad. He told them sadness wouldn't have the last word.",
+            "question": "What would you want the last word to be?"
+          },
+          {
+            "title": "In the morning",
+            "reading": "Psalm 143:1–8",
+            "url": "https://ebible.org/eng-web/PSA143.htm",
+            "reference": "Psalm 143:8",
+            "text": "Cause me to hear your loving kindness in the morning, for I trust in you. Cause me to know the way in which I should walk, for I lift up my soul to you.",
+            "thought": "A simple prayer for a new day: let me hear something kind in the morning, and show me where to walk.",
+            "question": "What do you need to hear tomorrow morning?"
+          }
+        ],
+        "group": "life"
+      },
+      {
+        "id": "lonely",
+        "name": "Loneliness",
+        "blurb": "For when it feels like no one is really there.",
+        "days": [
+          {
+            "title": "Even there",
+            "reading": "Psalm 139:1–12",
+            "url": "https://ebible.org/eng-web/PSA139.htm",
+            "reference": "Psalm 139:9–10",
+            "text": "If I take the wings of the dawn, and settle in the uttermost parts of the sea, even there your hand will lead me, and your right hand will hold me.",
+            "thought": "The writer imagines going as far away as possible, to the far edge of the sea, and finds they still aren't alone.",
+            "question": "Where do you feel most alone right now?"
+          },
+          {
+            "title": "The God who sees",
+            "reading": "Genesis 16:1–13",
+            "url": "https://ebible.org/eng-web/GEN16.htm",
+            "reference": "Genesis 16:13",
+            "text": "She called the name of Yahweh who spoke to her, “You are a God who sees,” for she said, “Have I even stayed alive after seeing him?”",
+            "thought": "Hagar was a servant who had been used and mistreated, and she ran into the desert alone. She's the first person in the Bible to give God a name: the God who sees.",
+            "question": "What would it mean to you to be really seen?"
+          },
+          {
+            "title": "Stay with me",
+            "reading": "Matthew 26:36–46",
+            "url": "https://ebible.org/eng-web/MAT26.htm",
+            "reference": "Matthew 26:38",
+            "text": "Then Jesus said to them, “My soul is exceedingly sorrowful, even to death. Stay here and watch with me.”",
+            "thought": "The night before he died, Jesus asked his closest friends to stay awake with him, and they fell asleep. He knows what it is to be lonely with people around.",
+            "question": "Who has stayed with you through a hard night?"
+          },
+          {
+            "title": "Not forgotten",
+            "reading": "Isaiah 49:13–16",
+            "url": "https://ebible.org/eng-web/ISA49.htm",
+            "reference": "Isaiah 49:15",
+            "text": "“Can a woman forget her nursing child, that she should not have compassion on the son of her womb? Yes, these may forget, yet I will not forget you!",
+            "thought": "The picture is a mother and her baby. Even if that bond could fail, God says, this one won't.",
+            "question": "When have you felt forgotten?",
+            "continues": true
+          },
+          {
+            "title": "In families",
+            "reading": "Psalm 68:4–10",
+            "url": "https://ebible.org/eng-web/PSA068.htm",
+            "reference": "Psalm 68:6",
+            "text": "God sets the lonely in families. He brings out the prisoners with singing, but the rebellious dwell in a sun-scorched land.",
+            "thought": "Often the answer to loneliness comes through other people. A family here can mean more than the one you were born into.",
+            "question": "Is there a person or a group you could take one small step toward this week?"
+          },
+          {
+            "title": "Two are better than one",
+            "reading": "Ecclesiastes 4:9–12",
+            "url": "https://ebible.org/eng-web/ECC04.htm",
+            "reference": "Ecclesiastes 4:9–10",
+            "text": "Two are better than one, because they have a good reward for their labor. For if they fall, the one will lift up his fellow; but woe to him who is alone when he falls, and doesn’t have another to lift him up.",
+            "thought": "This is plain and honest: falling when you're alone is hard. Needing people isn't weakness. It's how we're made.",
+            "question": "Who could you reach out to today, even with a short message?"
+          },
+          {
+            "title": "You are with me",
+            "reading": "Psalm 23",
+            "url": "https://ebible.org/eng-web/PSA023.htm",
+            "reference": "Psalm 23:4",
+            "text": "Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me.",
+            "thought": "The best-known psalm starts by talking about God, and halfway through it starts talking to him. That turn happens in the dark valley.",
+            "question": "What's ahead that you don't want to walk through by yourself?"
+          }
+        ],
+        "group": "life"
+      },
+      {
+        "id": "afraid",
+        "name": "Fear",
+        "blurb": "For when something is coming, and you can't stop it.",
+        "days": [
+          {
+            "title": "Holding your hand",
+            "reading": "Isaiah 41:8–13",
+            "url": "https://ebible.org/eng-web/ISA41.htm",
+            "reference": "Isaiah 41:13",
+            "text": "For I, Yahweh your God, will hold your right hand, saying to you, ‘Don’t be afraid. I will help you.’",
+            "thought": "The picture is someone holding your right hand, the way you'd walk a child across a busy street.",
+            "question": "What are you most afraid of right now?"
+          },
+          {
+            "title": "All my fears",
+            "reading": "Psalm 34:1–7",
+            "url": "https://ebible.org/eng-web/PSA034.htm",
+            "reference": "Psalm 34:4",
+            "text": "I sought Yahweh, and he answered me, and delivered me from all my fears.",
+            "thought": "The writer doesn't claim they were never afraid. They looked for God while they were afraid, and they were answered.",
+            "question": "Where could you look for help today?"
+          },
+          {
+            "title": "On the water",
+            "reading": "Matthew 14:22–33",
+            "url": "https://ebible.org/eng-web/MAT14.htm",
+            "reference": "Matthew 14:27",
+            "text": "But immediately Jesus spoke to them, saying, “Cheer up! It is I! Don’t be afraid.”",
+            "thought": "His friends were in a boat, in the wind and the dark, and saw something coming toward them. The first thing Jesus said was who he was, and not to be afraid.",
+            "question": "What would change if you knew who was coming toward you?"
+          },
+          {
+            "title": "Light",
+            "reading": "Psalm 27:1–6",
+            "url": "https://ebible.org/eng-web/PSA027.htm",
+            "reference": "Psalm 27:1",
+            "text": "Yahweh is my light and my salvation. Whom shall I fear? Yahweh is the strength of my life. Of whom shall I be afraid?",
+            "thought": "Fear tends to grow in the dark. The writer calls God their light, and then asks the question out loud: so who is left to be afraid of?",
+            "question": "What does your fear look like when you say it in daylight?"
+          },
+          {
+            "title": "Not a spirit of fear",
+            "reading": "2 Timothy 1:3–7",
+            "url": "https://ebible.org/eng-web/2TI01.htm",
+            "reference": "2 Timothy 1:7",
+            "text": "For God didn’t give us a spirit of fear, but of power, love, and self-control.",
+            "thought": "Paul wrote this from prison, to a younger friend he remembered in tears. Fear isn't who you were made to be.",
+            "question": "What would you do this week if you were a little less afraid?"
+          },
+          {
+            "title": "On my side",
+            "reading": "Psalm 118:1–9",
+            "url": "https://ebible.org/eng-web/PSA118.htm",
+            "reference": "Psalm 118:6",
+            "text": "Yahweh is on my side. I will not be afraid. What can man do to me?",
+            "thought": "A lot of fear is about people: what they'll think, what they'll do. The writer remembers who is on their side.",
+            "question": "Whose opinion are you most afraid of?"
+          },
+          {
+            "title": "Love casts out fear",
+            "reading": "1 John 4:16–19",
+            "url": "https://ebible.org/eng-web/1JN04.htm",
+            "reference": "1 John 4:18",
+            "text": "There is no fear in love; but perfect love casts out fear, because fear has punishment. He who fears is not made perfect in love.",
+            "thought": "Fear says you're about to be punished. Love says you're safe. This says love wins that argument.",
+            "question": "Where do you feel safest? What is it about that place?"
+          }
+        ],
+        "group": "life"
+      },
+      {
+        "id": "tired",
+        "name": "Exhaustion",
+        "blurb": "For when you've got nothing left.",
+        "days": [
+          {
+            "title": "Come and rest",
+            "reading": "Matthew 11:25–30",
+            "url": "https://ebible.org/eng-web/MAT11.htm",
+            "reference": "Matthew 11:28–30",
+            "text": "“Come to me, all you who labor and are heavily burdened, and I will give you rest. Take my yoke upon you and learn from me, for I am gentle and humble in heart; and you will find rest for your souls. For my yoke is easy, and my burden is light.”",
+            "thought": "This isn't a call to do more. It's an invitation to tired people, and the first thing offered is rest.",
+            "question": "What's the heaviest thing you're carrying?"
+          },
+          {
+            "title": "Too great for you",
+            "reading": "1 Kings 19:1–8",
+            "url": "https://ebible.org/eng-web/1KI19.htm",
+            "reference": "1 Kings 19:7",
+            "text": "Yahweh’s angel came again the second time, and touched him, and said, “Arise and eat, because the journey is too great for you.”",
+            "thought": "Elijah had had enough. What he got was food, sleep, more food, and someone admitting that what he faced really was too much.",
+            "question": "When did you last eat well and sleep enough?"
+          },
+          {
+            "title": "Sleep",
+            "reading": "Psalm 127",
+            "url": "https://ebible.org/eng-web/PSA127.htm",
+            "reference": "Psalm 127:2",
+            "text": "It is vain for you to rise up early, to stay up late, eating the bread of toil, for he gives sleep to his loved ones.",
+            "thought": "Staying up late and getting up early to hold everything together doesn't work. Sleep is called a gift here, not laziness.",
+            "question": "What would you have to let go of to rest tonight?"
+          },
+          {
+            "title": "Come away",
+            "reading": "Mark 6:30–32",
+            "url": "https://ebible.org/eng-web/MRK06.htm",
+            "reference": "Mark 6:31",
+            "text": "He said to them, “Come away into a deserted place, and rest awhile.” For there were many coming and going, and they had no leisure so much as to eat.",
+            "thought": "Jesus' friends were so busy they didn't have time to eat, and he told them to stop and come away somewhere quiet with him.",
+            "question": "Where is your quiet place?"
+          },
+          {
+            "title": "Even the young",
+            "reading": "Isaiah 40:27–31",
+            "url": "https://ebible.org/eng-web/ISA40.htm",
+            "reference": "Isaiah 40:30–31",
+            "text": "Even the youths faint and get weary, and the young men utterly fall; but those who wait for Yahweh will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint.",
+            "thought": "It starts by admitting that everyone runs out, even the strongest. Strength here is something you receive, not something you have to produce.",
+            "question": "Where do you go when you're empty?"
+          },
+          {
+            "title": "Still waters",
+            "reading": "Psalm 23",
+            "url": "https://ebible.org/eng-web/PSA023.htm",
+            "reference": "Psalm 23:2–3",
+            "text": "He makes me lie down in green pastures. He leads me beside still waters. He restores my soul. He guides me in the paths of righteousness for his name’s sake.",
+            "thought": "The shepherd makes the sheep lie down. Sometimes rest has to be given to us before we'll take it.",
+            "question": "What restores you?"
+          },
+          {
+            "title": "Day by day",
+            "reading": "2 Corinthians 4:7–18",
+            "url": "https://ebible.org/eng-web/2CO04.htm",
+            "reference": "2 Corinthians 4:16",
+            "text": "Therefore we don’t faint, but though our outward person is decaying, yet our inward person is renewed day by day.",
+            "thought": "Paul admits he's wearing out. Something inside him is being renewed anyway, one day at a time.",
+            "question": "What's one small thing that renewed you this week?"
+          }
+        ],
+        "group": "life"
+      },
+      {
+        "id": "angry",
+        "name": "Anger",
+        "blurb": "For when something isn't right and you can't let it go.",
+        "days": [
+          {
+            "title": "Anger isn't the problem",
+            "reading": "Mark 3:1–6",
+            "url": "https://ebible.org/eng-web/MRK03.htm",
+            "reference": "Mark 3:5",
+            "text": "When he had looked around at them with anger, being grieved at the hardening of their hearts, he said to the man, “Stretch out your hand.” He stretched it out, and his hand was restored as healthy as the other.",
+            "thought": "Jesus was angry here, at people who cared more about a rule than about a man who needed help. Anger often means you care about something.",
+            "question": "What is your anger trying to protect?"
+          },
+          {
+            "title": "Say it to God",
+            "reading": "Psalm 13",
+            "url": "https://ebible.org/eng-web/PSA013.htm",
+            "reference": "Psalm 13:1–2",
+            "text": "How long, Yahweh? Will you forget me forever? How long will you hide your face from me? How long shall I take counsel in my soul, having sorrow in my heart every day? How long shall my enemy triumph over me?",
+            "thought": "The writer asks “how long?” four times and doesn't soften it. Being honest with God about your frustration is part of the Bible, not a break from it.",
+            "question": "If you said exactly what you're angry about, without cleaning it up, what would you say?"
+          },
+          {
+            "title": "Sleep on it",
+            "reading": "Psalm 4",
+            "url": "https://ebible.org/eng-web/PSA004.htm",
+            "reference": "Psalm 4:4",
+            "text": "Stand in awe, and don’t sin. Search your own heart on your bed, and be still. Selah.",
+            "thought": "Search your heart on your bed, and be still. Sometimes the wisest thing to do with anger is to not act on it tonight.",
+            "question": "Is there something you want to say or send that could wait until morning?"
+          },
+          {
+            "title": "Slow",
+            "reading": "James 1:19–21",
+            "url": "https://ebible.org/eng-web/JAS01.htm",
+            "reference": "James 1:19–20",
+            "text": "So, then, my beloved brothers, let every man be swift to hear, slow to speak, and slow to anger; for the anger of man doesn’t produce the righteousness of God.",
+            "thought": "Not never angry. Slow. There's room between feeling it and acting on it, and listening happens in that room.",
+            "question": "What might you hear if you listened first?"
+          },
+          {
+            "title": "A gentle answer",
+            "reading": "Proverbs 15:1–4",
+            "url": "https://ebible.org/eng-web/PRO15.htm",
+            "reference": "Proverbs 15:1",
+            "text": "A gentle answer turns away wrath, but a harsh word stirs up anger.",
+            "thought": "This is practical, almost like a grandparent's advice. The softer reply usually lowers the temperature. The sharp one almost never does.",
+            "question": "Is there a conversation where a gentler word could change things?"
+          },
+          {
+            "title": "Put it down",
+            "reading": "Ephesians 4:25–32",
+            "url": "https://ebible.org/eng-web/EPH04.htm",
+            "reference": "Ephesians 4:31–32",
+            "text": "Let all bitterness, wrath, anger, outcry, and slander be put away from you, with all malice. And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.",
+            "thought": "Bitterness that's held onto tends to grow. The other way isn't pretending nothing happened. It's choosing kindness, and forgiving the way you've been forgiven.",
+            "question": "Is there someone you're not ready to forgive yet? That's honest. What would one small step look like?"
+          },
+          {
+            "title": "Overcome with good",
+            "reading": "Romans 12:14–21",
+            "url": "https://ebible.org/eng-web/ROM12.htm",
+            "reference": "Romans 12:21",
+            "text": "Don’t be overcome by evil, but overcome evil with good.",
+            "thought": "Paying people back is left to God, so you don't have to carry it. What's left for you is doing good, which turns out to be stronger.",
+            "question": "What's one good thing you could do this week, even for someone who hurt you?"
+          }
+        ],
+        "group": "life"
+      },
+      {
+        "id": "ashamed",
+        "name": "Shame",
+        "blurb": "For when you can't stop thinking about what you did, or who you are.",
+        "days": [
+          {
+            "title": "Where are you?",
+            "reading": "Genesis 3:1–21",
+            "url": "https://ebible.org/eng-web/GEN03.htm",
+            "reference": "Genesis 3:9",
+            "text": "Yahweh God called to the man, and said to him, “Where are you?”",
+            "thought": "After the first wrong choice, people hid. God's first words were a question, calling them out of hiding. Before they left, he made them clothes.",
+            "question": "What are you hiding from right now?"
+          },
+          {
+            "title": "Not hiding it",
+            "reading": "Psalm 32:1–7",
+            "url": "https://ebible.org/eng-web/PSA032.htm",
+            "reference": "Psalm 32:5",
+            "text": "I acknowledged my sin to you. I didn’t hide my iniquity. I said, I will confess my transgressions to Yahweh, and you forgave the iniquity of my sin. Selah.",
+            "thought": "The writer describes being worn down while they kept it secret, and the relief when they finally said it.",
+            "question": "What would it feel like to stop carrying it in secret?"
+          },
+          {
+            "title": "While he was far off",
+            "reading": "Luke 15:11–32",
+            "url": "https://ebible.org/eng-web/LUK15.htm",
+            "reference": "Luke 15:20",
+            "text": "“He arose and came to his father. But while he was still far off, his father saw him and was moved with compassion, and ran, fell on his neck, and kissed him.",
+            "thought": "The son practiced a speech about how unworthy he was. His father ran to him before he could finish it.",
+            "question": "What speech have you been practicing?",
+            "continues": true
+          },
+          {
+            "title": "Neither do I",
+            "reading": "John 8:1–11",
+            "url": "https://ebible.org/eng-web/JHN08.htm",
+            "reference": "John 8:10–11",
+            "text": "Jesus, standing up, saw her and said, “Woman, where are your accusers? Did no one condemn you?” She said, “No one, Lord.” Jesus said, “Neither do I condemn you. Go your way. From now on, sin no more.”",
+            "thought": "Everyone in the crowd was ready to condemn her. Jesus didn't, and sent her off to start again.",
+            "question": "Whose voice is condemning you, in your head?"
+          },
+          {
+            "title": "The next line",
+            "reading": "1 John 1:5–10",
+            "url": "https://ebible.org/eng-web/1JN01.htm",
+            "reference": "1 John 1:9",
+            "text": "If we confess our sins, he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness.",
+            "thought": "Being honest about what you've done isn't the end of the story. Forgiveness is the next line.",
+            "question": "Is there something you need to say out loud, to God or to someone?"
+          },
+          {
+            "title": "No condemnation",
+            "reading": "Romans 8:1–4",
+            "url": "https://ebible.org/eng-web/ROM08.htm",
+            "reference": "Romans 8:1",
+            "text": "There is therefore now no condemnation to those who are in Christ Jesus, who don’t walk according to the flesh, but according to the Spirit.",
+            "thought": "Paul spent the chapter before this describing his own failures. Then he wrote this.",
+            "question": "What would change if you believed this about yourself?"
+          },
+          {
+            "title": "You are mine",
+            "reading": "Isaiah 43:1–4",
+            "url": "https://ebible.org/eng-web/ISA43.htm",
+            "reference": "Isaiah 43:1",
+            "text": "But now Yahweh who created you, Jacob, and he who formed you, Israel, says: “Don’t be afraid, for I have redeemed you. I have called you by your name. You are mine.",
+            "thought": "This was said to people who had failed badly. The first thing God says is that he knows their name.",
+            "question": "What do you call yourself? What might God call you?",
+            "continues": true
+          }
+        ],
+        "group": "life"
+      },
+      {
+        "id": "heartbroken",
+        "name": "Heartbreak",
+        "blurb": "For when someone you loved hurt you, or left.",
+        "days": [
+          {
+            "title": "He heals",
+            "reading": "Psalm 147:1–6",
+            "url": "https://ebible.org/eng-web/PSA147.htm",
+            "reference": "Psalm 147:3",
+            "text": "He heals the broken in heart, and binds up their wounds.",
+            "thought": "The next verse says God counts the stars and calls each one by name. The one who names every star also stops to bandage a broken heart.",
+            "question": "Where does it hurt most?"
+          },
+          {
+            "title": "It was you",
+            "reading": "Psalm 55:12–23",
+            "url": "https://ebible.org/eng-web/PSA055.htm",
+            "reference": "Psalm 55:12–14",
+            "text": "For it was not an enemy who insulted me, then I could have endured it. Neither was it he who hated me who raised himself up against me, then I would have hidden myself from him. But it was you, a man like me, my companion, and my familiar friend. We took sweet fellowship together. We walked in God’s house with company.",
+            "thought": "Some of the worst pain comes from people who were close. The writer says it plainly: an enemy I could have handled. But it was you.",
+            "question": "Who hurt you? You don't have to tell anyone but yourself."
+          },
+          {
+            "title": "This time",
+            "reading": "Genesis 29:31–35",
+            "url": "https://ebible.org/eng-web/GEN29.htm",
+            "reference": "Genesis 29:35",
+            "text": "She conceived again, and bore a son. She said, “This time I will praise Yahweh.” Therefore she named him Judah. Then she stopped bearing.",
+            "thought": "Leah wanted her husband to love her, and hoped each new child would change that. With her fourth son, she said something different.",
+            "question": "What have you been hoping would finally change how someone sees you?"
+          },
+          {
+            "title": "With a kiss",
+            "reading": "Luke 22:47–53",
+            "url": "https://ebible.org/eng-web/LUK22.htm",
+            "reference": "Luke 22:48",
+            "text": "But Jesus said to him, “Judas, do you betray the Son of Man with a kiss?”",
+            "thought": "Jesus was betrayed by a friend, with a kiss. He knows what it is when love is used against you.",
+            "question": "Is it harder because of who it was?"
+          },
+          {
+            "title": "Ties of love",
+            "reading": "Hosea 11:1–9",
+            "url": "https://ebible.org/eng-web/HOS11.htm",
+            "reference": "Hosea 11:4",
+            "text": "I drew them with cords of a man, with ties of love; and I was to them like those who lift up the yoke on their necks; and I bent down to him and I fed him.",
+            "thought": "Here God speaks like a parent whose child has turned away. God knows what it is to love and not be loved back.",
+            "question": "Is there anything about them you still love?"
+          },
+          {
+            "title": "Bind up",
+            "reading": "Isaiah 61:1–3",
+            "url": "https://ebible.org/eng-web/ISA61.htm",
+            "reference": "Isaiah 61:1",
+            "text": "The Lord Yahweh’s Spirit is on me, because Yahweh has anointed me to preach good news to the humble. He has sent me to bind up the broken hearted, to proclaim liberty to the captives and release to those who are bound,",
+            "thought": "Jesus read this passage aloud when he began his work, and said it was about him. Mending broken hearts was on the list from the first day.",
+            "question": "What would it look like for this to start healing?",
+            "continues": true
+          },
+          {
+            "title": "A new heart",
+            "reading": "Ezekiel 36:24–28",
+            "url": "https://ebible.org/eng-web/EZK36.htm",
+            "reference": "Ezekiel 36:26",
+            "text": "I will also give you a new heart, and I will put a new spirit within you. I will take away the stony heart out of your flesh, and I will give you a heart of flesh.",
+            "thought": "A heart of stone is what we grow so we stop feeling the pain. The promise is a heart that can feel again.",
+            "question": "What would it take to trust someone again, someday?"
+          }
+        ],
+        "group": "life"
+      },
+      {
+        "id": "overwhelmed",
+        "name": "Overwhelm",
+        "blurb": "For when it's all too much at once.",
+        "days": [
+          {
+            "title": "Higher than I",
+            "reading": "Psalm 61",
+            "url": "https://ebible.org/eng-web/PSA061.htm",
+            "reference": "Psalm 61:2",
+            "text": "From the end of the earth, I will call to you when my heart is overwhelmed. Lead me to the rock that is higher than I.",
+            "thought": "When you're overwhelmed, everything feels as tall as you are. The prayer is to be led somewhere higher, where you can see.",
+            "question": "What might you see from higher up?"
+          },
+          {
+            "title": "Too heavy for you",
+            "reading": "Exodus 18:13–24",
+            "url": "https://ebible.org/eng-web/EXO18.htm",
+            "reference": "Exodus 18:18",
+            "text": "You will surely wear away, both you, and this people that is with you; for the thing is too heavy for you. You are not able to perform it yourself alone.",
+            "thought": "Moses was handling everything himself from morning to evening. His father-in-law saw it and told him the truth: you'll wear out.",
+            "question": "What are you doing alone that someone could help with?"
+          },
+          {
+            "title": "You knew my path",
+            "reading": "Psalm 142",
+            "url": "https://ebible.org/eng-web/PSA142.htm",
+            "reference": "Psalm 142:3",
+            "text": "When my spirit was overwhelmed within me, you knew my route. On the path in which I walk, they have hidden a snare for me.",
+            "thought": "Even when the writer couldn't see a way through, they trusted that God already knew the path.",
+            "question": "What's the next single step? Just one."
+          },
+          {
+            "title": "Through the waters",
+            "reading": "Isaiah 43:1–3",
+            "url": "https://ebible.org/eng-web/ISA43.htm",
+            "reference": "Isaiah 43:2",
+            "text": "When you pass through the waters, I will be with you, and through the rivers, they will not overflow you. When you walk through the fire, you will not be burned, and flame will not scorch you.",
+            "thought": "It doesn't say you won't go through deep water. It says you won't go through it alone, and it won't sweep you away.",
+            "question": "What feels like deep water right now?"
+          },
+          {
+            "title": "Enough",
+            "reading": "2 Corinthians 12:7–10",
+            "url": "https://ebible.org/eng-web/2CO12.htm",
+            "reference": "2 Corinthians 12:9",
+            "text": "He has said to me, “My grace is sufficient for you, for my power is made perfect in weakness.” Most gladly therefore I will rather glory in my weaknesses, that the power of Christ may rest on me.",
+            "thought": "Paul asked three times for something to be taken away, and it wasn't. What he got instead was enough, in the middle of it.",
+            "question": "What would “enough for today” look like?"
+          },
+          {
+            "title": "Carry it together",
+            "reading": "Galatians 6:1–5",
+            "url": "https://ebible.org/eng-web/GAL06.htm",
+            "reference": "Galatians 6:2",
+            "text": "Bear one another’s burdens, and so fulfill the law of Christ.",
+            "thought": "You weren't meant to carry everything yourself. Letting people help is part of how it's supposed to work.",
+            "question": "Who could you let carry part of it?"
+          },
+          {
+            "title": "Pour it out",
+            "reading": "Psalm 62:1–8",
+            "url": "https://ebible.org/eng-web/PSA062.htm",
+            "reference": "Psalm 62:8",
+            "text": "Trust in him at all times, you people. Pour out your heart before him. God is a refuge for us. Selah.",
+            "thought": "The advice isn't to sort out your heart first. It's to pour it out, all of it, to someone who can take it.",
+            "question": "If you poured it all out, what would come first?"
+          }
+        ],
+        "group": "life"
+      },
+      {
+        "id": "numb",
+        "name": "Numbness",
+        "blurb": "For when you can't feel much of anything.",
+        "days": [
+          {
+            "title": "My heart fails",
+            "reading": "Psalm 73:21–26",
+            "url": "https://ebible.org/eng-web/PSA073.htm",
+            "reference": "Psalm 73:26",
+            "text": "My flesh and my heart fails, but God is the strength of my heart and my portion forever.",
+            "thought": "The writer admits their body and heart are giving out. They don't pretend to feel strong. They borrow strength.",
+            "question": "How long have you felt this way?"
+          },
+          {
+            "title": "No words",
+            "reading": "Job 2:11–13",
+            "url": "https://ebible.org/eng-web/JOB02.htm",
+            "reference": "Job 2:13",
+            "text": "So they sat down with him on the ground seven days and seven nights, and no one spoke a word to him, for they saw that his grief was very great.",
+            "thought": "Job's friends didn't try to make him feel anything. They sat on the ground with him, for a week.",
+            "question": "Who could you just sit with, without talking?"
+          },
+          {
+            "title": "Into darkness",
+            "reading": "Psalm 88",
+            "url": "https://ebible.org/eng-web/PSA088.htm",
+            "reference": "Psalm 88:18",
+            "text": "You have put lover and friend far from me, and my friends into darkness.",
+            "thought": "This psalm ends in darkness: no turnaround, no happy ending. It's in the Bible anyway, which means you're allowed to pray from there.",
+            "question": "Could you say one honest sentence to God, even a flat one?"
+          },
+          {
+            "title": "Can these bones live?",
+            "reading": "Ezekiel 37:1–14",
+            "url": "https://ebible.org/eng-web/EZK37.htm",
+            "reference": "Ezekiel 37:3",
+            "text": "He said to me, “Son of man, can these bones live?” I answered, “Lord Yahweh, you know.”",
+            "thought": "A valley of dry bones, about as lifeless as anything gets. Ezekiel's honest answer was: only you know. Then breath came back.",
+            "question": "What part of you feels the most dry?"
+          },
+          {
+            "title": "Far from peace",
+            "reading": "Lamentations 3:1–21",
+            "url": "https://ebible.org/eng-web/LAM03.htm",
+            "reference": "Lamentations 3:17",
+            "text": "You have removed my soul far away from peace. I forgot prosperity.",
+            "thought": "The writer had forgotten what good even felt like, and said so plainly. A few lines later, something turns.",
+            "question": "What do you miss feeling?"
+          },
+          {
+            "title": "In stages",
+            "reading": "Mark 8:22–26",
+            "url": "https://ebible.org/eng-web/MRK08.htm",
+            "reference": "Mark 8:24",
+            "text": "He looked up, and said, “I see men, but I see them like walking trees.”",
+            "thought": "Jesus healed this man in two steps. At first everything was blurry, and then it came clear. Feeling can come back slowly too.",
+            "question": "Is there anything, even small, you've felt a little more lately?"
+          },
+          {
+            "title": "A dim wick",
+            "reading": "Isaiah 42:1–4",
+            "url": "https://ebible.org/eng-web/ISA42.htm",
+            "reference": "Isaiah 42:3",
+            "text": "He won’t break a bruised reed. He won’t quench a dimly burning wick. He will faithfully bring justice.",
+            "thought": "A wick that's barely glowing. A reed that's already bent. This says neither will be snuffed out or snapped.",
+            "question": "What's still burning in you, even dimly?"
+          }
+        ],
+        "group": "life"
+      },
+      {
+        "id": "hopeless",
+        "name": "Hopelessness",
+        "blurb": "For when it feels like nothing will ever change.",
+        "days": [
+          {
+            "title": "Why, my soul?",
+            "reading": "Psalm 42",
+            "url": "https://ebible.org/eng-web/PSA042.htm",
+            "reference": "Psalm 42:11",
+            "text": "Why are you in despair, my soul? Why are you disturbed within me? Hope in God! For I shall still praise him, the saving help of my countenance, and my God.",
+            "thought": "The writer argues with their own despair, out loud, and hasn't won yet. They decide to hope before they feel it.",
+            "question": "What does your despair keep telling you?"
+          },
+          {
+            "title": "We were hoping",
+            "reading": "Luke 24:13–35",
+            "url": "https://ebible.org/eng-web/LUK24.htm",
+            "reference": "Luke 24:32",
+            "text": "They said to one another, “Weren’t our hearts burning within us while he spoke to us along the way, and while he opened the Scriptures to us?”",
+            "thought": "Two friends walked away from everything they'd hoped for. Someone walked the whole way with them before they recognized him.",
+            "question": "Who has walked with you lately, even if you didn't notice?"
+          },
+          {
+            "title": "Out of the pit",
+            "reading": "Psalm 40:1–3",
+            "url": "https://ebible.org/eng-web/PSA040.htm",
+            "reference": "Psalm 40:1–2",
+            "text": "I waited patiently for Yahweh. He turned to me, and heard my cry. He brought me up also out of a horrible pit, out of the miry clay. He set my feet on a rock, and gave me a firm place to stand.",
+            "thought": "Waited patiently. Not quickly. But the writer remembers being pulled out, and their feet on solid ground.",
+            "question": "What would solid ground feel like for you?"
+          },
+          {
+            "title": "Hope for a tree",
+            "reading": "Job 14:7–9",
+            "url": "https://ebible.org/eng-web/JOB14.htm",
+            "reference": "Job 14:7",
+            "text": "“For there is hope for a tree if it is cut down, that it will sprout again, that the tender branch of it will not cease.",
+            "thought": "Job, at his lowest, said a cut-down tree has more hope than a person does. But he noticed something true: stumps sprout.",
+            "question": "Is there something in your life that looks cut down but might still grow?",
+            "continues": true
+          },
+          {
+            "title": "I recall",
+            "reading": "Lamentations 3:19–24",
+            "url": "https://ebible.org/eng-web/LAM03.htm",
+            "reference": "Lamentations 3:21",
+            "text": "This I recall to my mind; therefore I have hope.",
+            "thought": "Hope here isn't a feeling that shows up. It's something the writer chooses to remember.",
+            "question": "What do you want to remember tonight?"
+          },
+          {
+            "title": "Nothing can separate",
+            "reading": "Romans 8:31–39",
+            "url": "https://ebible.org/eng-web/ROM08.htm",
+            "reference": "Romans 8:38–39",
+            "text": "For I am persuaded that neither death, nor life, nor angels, nor principalities, nor things present, nor things to come, nor powers, nor height, nor depth, nor any other created thing will be able to separate us from God’s love which is in Christ Jesus our Lord.",
+            "thought": "Paul lists everything he can think of, death, life, the future, and says none of it can cut you off from God's love.",
+            "question": "What feels like it has cut you off?"
+          },
+          {
+            "title": "The God of hope",
+            "reading": "Romans 15:7–13",
+            "url": "https://ebible.org/eng-web/ROM15.htm",
+            "reference": "Romans 15:13",
+            "text": "Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope in the power of the Holy Spirit.",
+            "thought": "Hope here isn't something you have to work up. It's something you're filled with, like a cup.",
+            "question": "If you had a little hope tomorrow, what would you do with it?"
+          }
+        ],
+        "group": "life"
+      },
+      {
+        "id": "grieving",
+        "name": "Grief",
+        "blurb": "For when you've lost someone, or something.",
+        "days": [
+          {
+            "title": "He wept too",
+            "reading": "John 11:17–44",
+            "url": "https://ebible.org/eng-web/JHN11.htm",
+            "reference": "John 11:33",
+            "text": "When Jesus therefore saw her weeping, and the Jews weeping who came with her, he groaned in the spirit and was troubled,",
+            "thought": "Jesus knew he was about to raise his friend Lazarus, and he was still deeply moved, and cried with the people who were grieving.",
+            "question": "Who or what are you missing?",
+            "continues": true
+          },
+          {
+            "title": "Close",
+            "reading": "Psalm 34:15–22",
+            "url": "https://ebible.org/eng-web/PSA034.htm",
+            "reference": "Psalm 34:18",
+            "text": "Yahweh is near to those who have a broken heart, and saves those who have a crushed spirit.",
+            "thought": "This doesn't promise the heartbreak will be skipped. It says where God is when it happens: near.",
+            "question": "When during the day do you feel the loss most?"
+          },
+          {
+            "title": "A time to mourn",
+            "reading": "Ecclesiastes 3:1–8",
+            "url": "https://ebible.org/eng-web/ECC03.htm",
+            "reference": "Ecclesiastes 3:4",
+            "text": "a time to weep, and a time to laugh; a time to mourn, and a time to dance;",
+            "thought": "Grief has its own time. You don't have to rush through it, or apologize for it.",
+            "question": "Is anyone telling you, or are you telling yourself, to be over it already?",
+            "continues": true
+          },
+          {
+            "title": "My son",
+            "reading": "2 Samuel 18:24–33",
+            "url": "https://ebible.org/eng-web/2SA18.htm",
+            "reference": "2 Samuel 18:33",
+            "text": "The king was much moved, and went up to the room over the gate and wept. As he went, he said, “My son Absalom! My son, my son Absalom! I wish I had died instead of you, Absalom, my son, my son!”",
+            "thought": "David was a king, and he fell apart when his son died, a son who had turned against him. Grief is often complicated.",
+            "question": "Is there anything complicated about what you're grieving?"
+          },
+          {
+            "title": "Those who mourn",
+            "reading": "Matthew 5:1–12",
+            "url": "https://ebible.org/eng-web/MAT05.htm",
+            "reference": "Matthew 5:4",
+            "text": "Blessed are those who mourn, for they shall be comforted.",
+            "thought": "Jesus' most famous teaching names grieving people near the very start. Mourning doesn't mean something is wrong with you.",
+            "question": "What has comforted you, even a little, so far?"
+          },
+          {
+            "title": "Grief with hope",
+            "reading": "1 Thessalonians 4:13–18",
+            "url": "https://ebible.org/eng-web/1TH04.htm",
+            "reference": "1 Thessalonians 4:13",
+            "text": "But we don’t want you to be ignorant, brothers, concerning those who have fallen asleep, so that you don’t grieve like the rest, who have no hope.",
+            "thought": "Paul doesn't say don't grieve. He says grief can have hope in it at the same time.",
+            "question": "What hope do you have right now? It's okay if it's small."
+          },
+          {
+            "title": "Every tear",
+            "reading": "Revelation 21:1–5",
+            "url": "https://ebible.org/eng-web/REV21.htm",
+            "reference": "Revelation 21:3–4",
+            "text": "I heard a loud voice out of heaven saying, “Behold, God’s dwelling is with people; and he will dwell with them, and they will be his people, and God himself will be with them as their God. He will wipe away every tear from their eyes. Death will be no more; neither will there be mourning, nor crying, nor pain any more. The first things have passed away.”",
+            "thought": "The Bible ends with a picture of God wiping tears from people's faces. Not telling them to stop crying. Wiping their tears himself.",
+            "question": "What would you want to say to the one you've lost?"
+          }
+        ],
+        "group": "life"
+      }
+    ],
+    "groups": {
+      "faith": "Where you are with God",
+      "life": "What you're carrying"
+    }
+  }
+}

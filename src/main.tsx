@@ -1,0 +1,20 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500.css';
+import './styles.css';
+import App from './App';
+
+// Show focus rings on the full-screen scenes only for keyboard users.
+const root = document.documentElement;
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab' || e.key.startsWith('Arrow') || e.key === ' ') root.classList.add('using-keyboard');
+});
+window.addEventListener('pointerdown', () => root.classList.remove('using-keyboard'));
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
