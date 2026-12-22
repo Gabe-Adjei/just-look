@@ -1,6 +1,11 @@
 // Builds the tree once: a broad, rounded crown on a thick trunk, lit from behind.
 // Coordinates are in a 600 x 640 SVG viewBox; the trunk stands at (300, 616).
 //
+// A real crown isn't one oval: it's a cluster of billowing masses, one where
+// each big limb ends, each lit on top and shadowed underneath. So leaves are
+// grown in masses around the ends of the limbs, which also gives the outline
+// its lumps and gaps.
+//
 // For density without thousands of DOM nodes, leaves come in clumps: each clump
 // is ONE path made of many small leaf shapes. Back clumps (darker) sit behind
 // the branches and front clumps in front, so branches weave through the foliage.
@@ -26,6 +31,18 @@ export type Clump = {
   early: boolean;
 };
 
+/** One billowing mass of foliage: a dark solid core under its leaves. */
+export type Mass = {
+  tone: 0 | 1 | 2 | 3;
+  cx: number;
+  cy: number;
+  r: number;
+  delay: number;
+  dx: number;
+  dy: number;
+  early: boolean;
+};
+
 export type GroundLeaf = { x: number; y: number; r: number; tone: 0 | 1 | 2 | 3; delay: number };
 
 export type TreeShape = {
@@ -36,7 +53,10 @@ export type TreeShape = {
   bark: string;
   /** small bright leaves where the sun shines through */
   glints: string;
+  /** the fine haze of twigs at every branch end, seen when the tree is bare */
+  fine: string;
   clumps: Clump[];
+  masses: Mass[];
   ground: GroundLeaf[];
 };
 
@@ -45,7 +65,7 @@ export const GROUND_Y = 616;
 export const SUN = { x: 330, y: 430 };
 
 // The crown grows inside this oval, which gives it its rounded shape.
-const CROWN = { cx: 300, cy: 270, rx: 292, ry: 250 };
+const CROWN = { cx: 300, cy: 262, rx: 222, ry: 205 };
 const MAX_DEPTH = 6;
 
 const f = (n: number) => n.toFixed(1);
@@ -105,9 +125,11 @@ export function buildTree(seed = 8): TreeShape {
       y2 = y + Math.sin(angle) * len;
     }
     const w2 = Math.max(0.8, w * (depth === 0 ? 0.55 : 0.58));
-    branches.push({ d: limbPath(x, y, x2, y2, w, w2, (rand() - 0.5) * 0.2), w, depth });
+    // older, thicker limbs bend more; nothing in a real tree grows quite straight
+    const bend = (rand() - 0.5) * (depth === 0 ? 0.08 : depth < 3 ? 0.38 : 0.26);
+    branches.push({ d: limbPath(x, y, x2, y2, w, w2, bend), w, depth });
 
-    if (depth >= MAX_DEPTH - 1) anchors.push({ x: x2, y: y2, depth });
+    if ((depth >= 1 && depth <= 3) || depth >= MAX_DEPTH - 1) anchors.push({ x: x2, y: y2, depth });
     if (depth === MAX_DEPTH) return;
 
     if (depth === 0) {
@@ -124,55 +146,91 @@ export function buildTree(seed = 8): TreeShape {
     if (depth < 4 && rand() < 0.22) grow(x2, y2, up(angle + (rand() - 0.5) * 0.3), next() * 0.85, w2 * 0.8, depth + 1);
   };
 
-  grow(300, GROUND_Y, -Math.PI / 2, 150, 48, 0);
+  grow(300, GROUND_Y, -Math.PI / 2, 158, 58, 0);
 
-  // Leaves: brighter near the light, deeper away from it; back clumps darker still.
-  const tone = (x: number, y: number, back: boolean) => {
-    const near = 1 - Math.min(1, Math.hypot(x - SUN.x, (y - SUN.y) * 1.2) / 320);
-    const skyLit = Math.max(0, 1 - (y - 40) / 160) * 0.9; // the top of the crown catches the sky
-    const v = near * 3.2 + skyLit + (rand() - 0.5) * 1.4 - (back ? 1.1 : 0);
+  // A clump's shade: the top of each mass catches the sky, its underside falls
+  // into shadow, and leaves near the sun glow. Back clumps are darker still.
+  const tone = (x: number, y: number, m: { cy: number; r: number }, back: boolean) => {
+    const near = 1 - Math.min(1, Math.hypot(x - SUN.x, (y - SUN.y) * 1.2) / 300);
+    const top = (m.cy - y) / m.r; // +1 at the top of its mass, -1 underneath
+    const skyLit = Math.max(0, 1 - (y - 50) / 180) * 0.6;
+    const v = 1.1 + top * 1.35 + near * 2.2 + skyLit + (rand() - 0.5) * 0.9 - (back ? 0.9 : 0);
     return Math.max(0, Math.min(3, Math.round(v))) as Clump['tone'];
   };
-  const clump = (x: number, y: number, R: number, count: number, layer: Clump['layer']): Clump => ({
-    d: clumpPath(x, y, R, count),
-    cx: x,
-    cy: y,
-    r: R,
-    layer,
-    tone: tone(x, y, layer === 'back'),
+  const falling = (x: number) => ({
     delay: Math.round(rand() * 1100 + Math.abs(x - 300) * 0.8),
     dx: (rand() - 0.5) * 60,
     dy: 50 + rand() * 90,
     early: rand() < 0.25,
   });
+  const clump = (x: number, y: number, R: number, count: number, layer: Clump['layer'], m: { cy: number; r: number }): Clump => ({
+    d: clumpPath(x, y, R, count),
+    cx: x,
+    cy: y,
+    r: R,
+    layer,
+    tone: tone(x, y, m, layer === 'back'),
+    ...falling(x),
+  });
 
   const clumps: Clump[] = [];
-
-  // Fill the whole crown with foliage, on a jittered grid inside a lobed oval.
-  // A second noise carves a few gaps, so branches and sky show through.
   const { noise2 } = makeNoise(seed * 7 + 1);
-  const FILL = { cx: 300, cy: 262, rx: 286, ry: 228 };
-  for (let gy = FILL.cy - FILL.ry; gy <= FILL.cy + FILL.ry; gy += 25) {
-    for (let gx = FILL.cx - FILL.rx; gx <= FILL.cx + FILL.rx; gx += 29) {
-      const x = gx + (rand() - 0.5) * 22;
-      const y = gy + (rand() - 0.5) * 20;
-      const ang = Math.atan2(y - FILL.cy, x - FILL.cx);
-      const lobe = 0.86 + 0.2 * noise2(Math.cos(ang) * 2.2 + 5, Math.sin(ang) * 2.2 + 5);
-      const dist = Math.hypot((x - FILL.cx) / FILL.rx, (y - FILL.cy) / FILL.ry);
-      if (dist > lobe) continue;
-      if (noise2(x * 0.018, y * 0.018) < 0.2) continue; // a gap
+
+  // Masses where the limbs end, high and low, so the whole crown is full.
+  const centres = anchors
+    .filter((a) => a.depth >= 1 && a.depth <= 3)
+    .map((a) => ({
+      x: a.x + (a.depth === 1 ? Math.sign(a.x - 300) * 26 : 0),
+      y: a.y - (a.depth === 3 ? 22 : a.depth === 2 ? 30 : 8),
+      r: a.depth === 3 ? 78 + rand() * 22 : a.depth === 2 ? 72 + rand() * 18 : 74 + rand() * 14,
+    }))
+    .map((m) => ({ ...m, x: Math.max(26 + m.r * 0.8, Math.min(574 - m.r * 0.8, m.x)), y: Math.max(16 + m.r * 0.7, m.y) }));
+
+  /** Which mass a point belongs to (the one it's deepest inside), and how deep. */
+  const massAt = (x: number, y: number) => {
+    let best: (typeof centres)[number] | null = null;
+    let depthIn = -Infinity;
+    centres.forEach((m, i) => {
+      const ang = Math.atan2(y - m.y, x - m.x);
+      // each mass has a lumpy edge, a little flatter underneath
+      const edge = m.r * (0.84 + 0.28 * noise2(Math.cos(ang) * 1.7 + i * 3.3, Math.sin(ang) * 1.7 + i * 1.9));
+      const d = 1 - Math.hypot(x - m.x, (y - m.y) * (y > m.y ? 1.2 : 1)) / edge;
+      if (d > depthIn) {
+        depthIn = d;
+        best = m;
+      }
+    });
+    return { m: best as unknown as (typeof centres)[number], depthIn };
+  };
+
+  // Fill the union of the masses on a jittered grid; a second noise carves gaps.
+  for (let gy = 10; gy <= 500; gy += 24) {
+    for (let gx = 10; gx <= 590; gx += 27) {
+      const x = gx + (rand() - 0.5) * 20;
+      const y = gy + (rand() - 0.5) * 18;
+      const { m, depthIn } = massAt(x, y);
+      if (depthIn < 0) continue;
+      if (noise2(x * 0.018 + 4, y * 0.018) < 0.16) continue; // a gap of sky
       // thinner low in the middle, where the great limbs leave the trunk
-      if (y > FILL.cy + FILL.ry * 0.55 && Math.abs(x - 300) < 120 && rand() < 0.7) continue;
-      const front = rand() < 0.42;
-      clumps.push(clump(x, y, 22 + rand() * 8, front ? 14 : 12, front ? 'front' : 'back'));
+      if (y > 400 && Math.abs(x - 300) < 110 && rand() < 0.75) continue;
+      const low = y > m.y + m.r * 0.3;
+      const front = !low && rand() < 0.62;
+      clumps.push(clump(x, y, 21 + rand() * 8, front ? 13 : 11, front ? 'front' : 'back', { cy: m.y, r: m.r }));
     }
   }
-  // and a lighter clump at each twig end, so the outline stays ragged and leafy
+  // a few loose sprays at the twig ends, for a ragged outline
   for (const a of anchors) {
-    if (a.depth === MAX_DEPTH) clumps.push(clump(a.x, a.y, 17 + rand() * 7, 9, 'front'));
+    if (a.depth !== MAX_DEPTH || rand() < 0.6) continue;
+    if (massAt(a.x, a.y).depthIn > 0.15) continue;
+    clumps.push(clump(a.x, a.y, 14 + rand() * 6, 7, 'front', { cy: a.y + 30, r: 60 }));
   }
   // back to front within each layer
   clumps.sort((a, b) => (a.layer === b.layer ? 0 : a.layer === 'back' ? -1 : 1));
+
+  // under each clump, a small solid core one shade deeper, so the crown reads as dense
+  const masses: Mass[] = clumps
+    .filter((c) => c.r > 18)
+    .map((c) => ({ cx: c.cx, cy: c.cy, r: c.r * 0.82, delay: c.delay, dx: c.dx, dy: c.dy, early: c.early, tone: Math.max(0, c.tone - 1) as Clump['tone'] }));
 
   // Fallen leaves on the grass around the trunk (seen in autumn).
   const ground: GroundLeaf[] = Array.from({ length: 140 }, () => {
@@ -189,7 +247,7 @@ export function buildTree(seed = 8): TreeShape {
   });
 
   // Root flare: the trunk widens into the ground in a few soft buttresses.
-  const T = 24; // half the trunk's width at the base
+  const T = 29; // half the trunk's width at the base
   const roots =
     `M${300 - T + 3} ${GROUND_Y - 40}` +
     `C${300 - T + 1} ${GROUND_Y - 14} ${300 - T - 14} ${GROUND_Y - 4} ${300 - T - 42} ${GROUND_Y + 3}` +
@@ -208,6 +266,22 @@ export function buildTree(seed = 8): TreeShape {
     bark += `M${f(x0)} ${f(y0)}C${f(x0 + (rand() - 0.5) * 3)} ${f(y0 - h * 0.35)} ${f(x0 + (rand() - 0.5) * 3)} ${f(y0 - h * 0.7)} ${f(x0 + (rand() - 0.5) * 2)} ${f(y0 - h)}`;
   }
 
+  // Fine twigs: a few short, thin, slightly crooked strokes from each branch end,
+  // reaching up and out, so a bare tree ends in a haze rather than neat forks.
+  let fine = '';
+  for (const a of anchors) {
+    if (a.depth < MAX_DEPTH - 1) continue;
+    const out = Math.atan2(a.y - 330, a.x - 300); // roughly away from the crown's heart
+    const n = 2 + Math.floor(rand() * 2);
+    for (let i = 0; i < n; i++) {
+      const ang = out * 0.6 + (-Math.PI / 2) * 0.4 + (rand() - 0.5) * 1.1;
+      const len = 6 + rand() * 10;
+      const mx = a.x + Math.cos(ang) * len * 0.5 + (rand() - 0.5) * 4;
+      const my = a.y + Math.sin(ang) * len * 0.5 + (rand() - 0.5) * 4;
+      fine += `M${f(a.x)} ${f(a.y)}Q${f(mx)} ${f(my)} ${f(a.x + Math.cos(ang) * len)} ${f(a.y + Math.sin(ang) * len)}`;
+    }
+  }
+
   // Glints: bright little leaves where the sun comes through the lower crown.
   let glints = '';
   for (let i = 0; i < 110; i++) {
@@ -223,5 +297,5 @@ export function buildTree(seed = 8): TreeShape {
     glints += `M${f(x - ux)} ${f(y - uy)}Q${f(x - uy * 0.7)} ${f(y + ux * 0.7)} ${f(x + ux)} ${f(y + uy)}Q${f(x + uy * 0.7)} ${f(y - ux * 0.7)} ${f(x - ux)} ${f(y - uy)}Z`;
   }
 
-  return { branches, clumps, ground, roots, bark, glints };
+  return { branches, clumps, masses, ground, roots, bark, glints, fine };
 }

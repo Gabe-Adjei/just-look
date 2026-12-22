@@ -26,7 +26,6 @@ export default function Feeling({ name, onVerse, onPeople, onWeek, onBack }: Pro
   return (
     <article className="hard-screen feeling-screen fade-in-slow">
       <BackLink label={c.different} onBack={onBack} />
-      <p className="plan-kicker">{c.youSaid}</p>
       <ScreenHeading>{titleFor(feeling)}</ScreenHeading>
       <p className="encouragement">{feeling.encouragement}</p>
       <p id="feeling-options" className="feeling-question">

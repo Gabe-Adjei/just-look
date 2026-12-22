@@ -104,6 +104,7 @@ export class SunriseScene {
   private tintedAt = -1;
   private stars: { x: number; y: number; r: number; tw: number }[] = [];
   private reeds: { x: number; h: number; lean: number; phase: number; w: number }[] = [];
+  private grass: { x: number; h: number; lean: number }[] = [];
   private ridges: { pts: Float32Array; depth: number }[] = [];
 
   constructor(canvas: HTMLCanvasElement) {
@@ -117,6 +118,7 @@ export class SunriseScene {
       return s - Math.floor(s);
     };
     this.stars = Array.from({ length: 140 }, (_, i) => ({ x: r(i, 1), y: Math.pow(r(i, 2), 1.4), r: 0.4 + r(i, 3) * 1.1, tw: r(i, 4) * 6.28 }));
+    this.grass = Array.from({ length: 420 }, (_, i) => ({ x: r(i, 21), h: 0.006 + Math.pow(r(i, 22), 2) * 0.026, lean: (r(i, 23) - 0.5) * 0.9 }));
     this.reeds = Array.from({ length: 90 }, (_, i) => ({
       x: r(i, 5),
       h: 0.03 + Math.pow(r(i, 6), 2) * 0.09,
@@ -229,40 +231,23 @@ export class SunriseScene {
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, water);
 
-    // Light rays, faint and slowly turning, once the sun is up
-    const rayA = smooth(0.5, 0.9, p) * 0.07;
-    if (rayA > 0.002) {
-      ctx.save();
-      ctx.translate(sx, sy);
-      ctx.rotate(time * 0.01);
-      ctx.globalCompositeOperation = 'screen';
-      for (let i = 0; i < 14; i++) {
-        ctx.rotate((Math.PI * 2) / 14);
-        const g = ctx.createLinearGradient(0, 0, glowR, 0);
-        g.addColorStop(0, rgb(SUN_HIGH, rayA));
-        g.addColorStop(1, rgb(SUN_HIGH, 0));
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(glowR, -glowR * 0.06);
-        ctx.lineTo(glowR, glowR * 0.06);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    // Sun disc, with a soft bright core
-    ctx.fillStyle = rgb(sunC);
+    // Sun disc: a real sun is too bright to show colour in the middle; it
+    // reads as a near-white core that warms toward its edge and blooms past it
+    const hot = mix(sunC, hex('#fffdf5'), 0.35 + 0.55 * smooth(0.3, 1, p));
+    const disc = ctx.createRadialGradient(sx, sy, 0, sx, sy, r);
+    disc.addColorStop(0, rgb(hot));
+    disc.addColorStop(0.7, rgb(mix(hot, sunC, 0.4)));
+    disc.addColorStop(1, rgb(sunC));
+    ctx.fillStyle = disc;
     ctx.beginPath();
     ctx.arc(sx, sy, r, 0, Math.PI * 2);
     ctx.fill();
-    const core = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 1.6);
-    core.addColorStop(0, rgb(SUN_HIGH, 0.5 * sunP));
-    core.addColorStop(1, rgb(SUN_HIGH, 0));
-    ctx.fillStyle = core;
+    const bloom = ctx.createRadialGradient(sx, sy, r * 0.9, sx, sy, r * 2.6);
+    bloom.addColorStop(0, rgb(mix(sunC, SUN_HIGH, 0.5), 0.55 * smooth(0.1, 0.6, p)));
+    bloom.addColorStop(1, rgb(sunC, 0));
+    ctx.fillStyle = bloom;
     ctx.beginPath();
-    ctx.arc(sx, sy, r * 1.6, 0, Math.PI * 2);
+    ctx.arc(sx, sy, r * 2.6, 0, Math.PI * 2);
     ctx.fill();
 
     // Clouds, drifting
@@ -286,7 +271,13 @@ export class SunriseScene {
       const night = mix(hex('#1b2036'), NIGHT_LAND, ridge.depth);
       let land = mix(night, day, lift);
       land = mix(land, low, (1 - ridge.depth) * 0.4 * dawn);
-      ctx.fillStyle = rgb(land);
+      // aerial haze: every ridge fades toward the sky's colour at its foot
+      let peak = water;
+      for (let i = 0; i < ridge.pts.length; i++) peak = Math.min(peak, ridge.pts[i]);
+      const haze = ctx.createLinearGradient(0, peak, 0, water);
+      haze.addColorStop(0, rgb(land));
+      haze.addColorStop(1, rgb(mix(land, low, (0.18 + (1 - ridge.depth) * 0.22) * (0.3 + 0.7 * lift))));
+      ctx.fillStyle = haze;
       ctx.beginPath();
       ctx.moveTo(0, water + 1);
       for (let i = 0; i < ridge.pts.length; i++) ctx.lineTo(i * 4, ridge.pts[i]);
@@ -357,8 +348,30 @@ export class SunriseScene {
     ctx.closePath();
     ctx.fill();
 
+    // where the water meets the shore, a thin line of reflected sky
+    ctx.strokeStyle = rgb(mix(low, SUN_HIGH, 0.2), 0.18 + 0.22 * lift);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 12) {
+      const y = shore + Math.sin(x * 0.01) * h * 0.006 + Math.sin(x * 0.037) * h * 0.003 - 0.5;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // a fringe of short grass all along the shore, so its edge isn't a clean cut
     ctx.strokeStyle = rgb(shoreC);
     ctx.lineCap = 'round';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    for (const g of this.grass) {
+      const x = g.x * w;
+      const base = shore + Math.sin(x * 0.01) * h * 0.006 + Math.sin(x * 0.037) * h * 0.003 + 3;
+      ctx.moveTo(x, base);
+      ctx.lineTo(x + g.lean * g.h * h, base - g.h * h);
+    }
+    ctx.stroke();
+
     for (const reed of this.reeds) {
       const x = reed.x * w;
       const rh = reed.h * h;

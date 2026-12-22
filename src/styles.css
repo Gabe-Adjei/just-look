@@ -608,12 +608,21 @@ body {
 .tree-scene[data-season='3'] .sun-through { opacity: 0.2; }
 
 .branches path { fill: url(#bark); transition: opacity 2400ms var(--ease); }
-/* fine twigs mostly hide behind the leaves; in winter the whole structure shows */
-.branches .twig { opacity: 0.28; }
-.branches .limb-small { opacity: 0.7; }
+/* in leaf, the small branches are hidden inside the foliage; in winter they all show */
+.branches .twig { opacity: 0; }
+.branches .limb-small { opacity: 0.35; }
 .tree-scene[data-season='3'] .branches .twig,
 .tree-scene[data-season='3'] .branches .limb-small { opacity: 1; }
 .branches .roots { fill: url(#bark); }
+.branches .fine-twigs {
+  fill: none;
+  stroke: #241a12;
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 1600ms var(--ease);
+}
+.tree-scene[data-season='3'] .branches .fine-twigs { opacity: 0.5; }
 .branches .bark-lines {
   fill: none;
   stroke: rgba(0, 0, 0, 0.35);
@@ -651,16 +660,8 @@ body {
 .clump.t2 { fill: var(--t2); }
 .clump.t3 { fill: var(--t3); }
 .clump.back { --o: 0.94; opacity: var(--o); }
-.clump.mass { --o: 1; }
-.mass.mt0 { fill: url(#mass-t0); }
-.mass.mt1 { fill: url(#mass-t1); }
-.mass.mt2 { fill: url(#mass-t2); }
-.mass.mt3 { fill: url(#mass-t3); }
-.mass-stop.t0 { stop-color: var(--t0); }
-.mass-stop.t1 { stop-color: var(--t1); }
-.mass-stop.t2 { stop-color: var(--t2); }
-.mass-stop.t3 { stop-color: var(--t3); }
-.mass-stop { transition: stop-color var(--color-time) var(--ease); }
+/* each mass's core: solid, in the season's deepest shade, hidden at the edges by leaves */
+.clump.mass { --o: 0.95; }
 
 /* late autumn: some clumps already letting go; winter: all of them */
 .tree-scene[data-season='2'] .clump.early,
@@ -1495,19 +1496,11 @@ body {
   margin-top: 1rem;
 }
 
-.inline-link,
-.safety-line a {
+.inline-link {
   color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-}
-
-.safety-line {
-  margin-top: 3rem !important;
-  color: var(--ink-quiet);
-  font-size: 0.95rem;
-  line-height: 1.5;
 }
 
 /* ---------- Ambient backdrop for the word screens ---------- */
@@ -1886,9 +1879,6 @@ body {
 .feeling-result + .feeling-chips,
 .feeling-result ~ .feeling-chips {
   margin-top: 0.75rem;
-}
-.hard-screen .safety-line {
-  margin-top: 3rem;
 }
 /* sits with "I'm not sure" as a pair, not as a third separate step */
 .hard-day-link {

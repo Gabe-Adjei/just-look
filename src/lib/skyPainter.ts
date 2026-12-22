@@ -12,6 +12,33 @@
 
 import { makeCanvas, makeNoise } from './noise';
 
+type RGB = [number, number, number];
+/**
+ * Colours a real evening sky actually goes through, in the order they sit next
+ * to each other: soft, never neon. The painter moves around this loop.
+ */
+const TWILIGHT: RGB[] = [
+  [214, 112, 128], // dusky rose
+  [236, 140, 108], // coral
+  [242, 182, 104], // amber
+  [246, 206, 160], // peach
+  [196, 160, 206], // lilac
+  [140, 132, 196], // lavender
+  [104, 136, 196], // dusk blue
+  [96, 164, 178], // last-light teal
+  [164, 120, 182], // violet
+];
+const WARM_WHITE: RGB = [255, 244, 228];
+function twilight(u: number): RGB {
+  const n = TWILIGHT.length;
+  const x = (u - Math.floor(u)) * n;
+  const i = Math.floor(x);
+  const k = x - i;
+  const a = TWILIGHT[i % n];
+  const b = TWILIGHT[(i + 1) % n];
+  return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+}
+
 type Point = { x: number; y: number };
 
 const PAINT_SCALE = 0.5;
@@ -212,49 +239,44 @@ export class SkyPainter {
     this.dirty = true;
   }
 
-  private color(x: number, y: number): [number, number, number] {
+  /**
+   * Where along the twilight palette this mark falls (0..1, wrapping). It still
+   * drifts with time, distance dragged and position, so no two skies match.
+   */
+  private shade(x: number, y: number) {
     const t = (performance.now() - this.start) / 1000;
     const s = this.seed;
-    const hue =
-      this.hue0 +
-      t * 7 +
-      this.travelled * 0.09 +
-      Math.sin(x * 0.004 + s) * 40 +
-      Math.cos(y * 0.0035 + s * 2) * 30;
-    const sat = 70 + 20 * Math.sin(t * 0.6 + s);
-    const light = 52 + 10 * Math.sin(t * 0.4 + x * 0.002 + s);
-    return [((hue % 360) + 360) % 360, sat, light];
+    const u =
+      this.hue0 / 360 + t * 0.018 + this.travelled * 0.00022 + Math.sin(x * 0.004 + s) * 0.1 + Math.cos(y * 0.0035 + s * 2) * 0.08;
+    return u - Math.floor(u);
   }
 
   private stamp(x: number, y: number, r: number, dir: number) {
     const n = this.stamps++;
-    let [h, s, l] = this.color(x, y);
     // color wanders within a single stroke too
     const wander = this.noise.noise2(this.travelled * 0.004, this.seed);
-    h += (wander - 0.5) * 70;
-    l += (this.noise.noise2(this.travelled * 0.01, 7) - 0.5) * 14;
+    let c = twilight(this.shade(x, y) + (wander - 0.5) * 0.18);
+    const lift = (this.noise.noise2(this.travelled * 0.01, 7) - 0.5) * 0.16;
+    c = c.map((v) => v + (lift > 0 ? (255 - v) * lift : v * lift)) as RGB;
     // Most marks lay color down; every few, a lighter one glows over it,
-    // which keeps overlaps luminous instead of muddy.
+    // which keeps overlaps luminous instead of muddy, as lit cloud is.
     const glowMark = n % 5 === 0;
-    if (glowMark) {
-      h += 25;
-      l = Math.min(78, l + 14);
-    }
+    if (glowMark) c = c.map((v, i) => v + (WARM_WHITE[i] - v) * 0.45) as RGB;
 
     const t = this.tctx;
     t.globalCompositeOperation = 'copy';
     t.drawImage(this.brushes[n % BRUSH_COUNT], 0, 0);
     t.globalCompositeOperation = 'source-in';
-    t.fillStyle = `hsl(${h} ${s}% ${l}%)`;
+    t.fillStyle = `rgb(${c[0] | 0} ${c[1] | 0} ${c[2] | 0})`;
     t.fillRect(0, 0, BRUSH_SIZE, BRUSH_SIZE);
 
     const p = this.pctx;
     // stretched along the stroke, so marks streak like brushwork or cirrus
-    const along = r * 2.6 * PAINT_SCALE;
-    const across = r * 1.15 * PAINT_SCALE;
+    const along = r * 2.8 * PAINT_SCALE;
+    const across = r * 1.5 * PAINT_SCALE;
     p.save();
     p.globalCompositeOperation = glowMark ? 'screen' : 'source-over';
-    p.globalAlpha = glowMark ? 0.12 : 0.2;
+    p.globalAlpha = glowMark ? 0.1 : 0.17;
     p.translate(x * PAINT_SCALE, y * PAINT_SCALE);
     p.rotate(dir + Math.sin(n * 2.399) * 0.06);
     p.drawImage(this.tint, -along / 2, -across / 2, along, across);
@@ -301,7 +323,7 @@ export class SkyPainter {
     // Bloom: a tiny copy stretched over the top, screened in.
     this.gctx.drawImage(this.paint, 0, 0, this.glow.width, this.glow.height);
     d.globalCompositeOperation = 'screen';
-    d.globalAlpha = 0.38;
+    d.globalAlpha = 0.3;
     d.drawImage(this.glow, 0, 0, w, h);
     d.globalAlpha = 1;
     d.globalCompositeOperation = 'source-over';

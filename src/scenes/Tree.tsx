@@ -108,14 +108,6 @@ const TreeArt = memo(function TreeArt({ shape }: { shape: TreeShape }) {
           <stop offset="0.5" className="sun-stop" stopOpacity="0.12" />
           <stop offset="1" className="sun-stop" stopOpacity="0" />
         </radialGradient>
-        {/* soft foliage volume, one per shade, colored by the season */}
-        {[0, 1, 2, 3].map((t) => (
-          <radialGradient key={t} id={`mass-t${t}`}>
-            <stop offset="0" className={`mass-stop t${t}`} stopOpacity="0.9" />
-            <stop offset="0.55" className={`mass-stop t${t}`} stopOpacity="0.6" />
-            <stop offset="1" className={`mass-stop t${t}`} stopOpacity="0" />
-          </radialGradient>
-        ))}
         <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#5a4636" />
           <stop offset="0.12" stopColor="#22190f" />
@@ -153,14 +145,16 @@ const TreeArt = memo(function TreeArt({ shape }: { shape: TreeShape }) {
       </g>
 
       <g className="crown">
-        {shape.clumps.map((c, i) => (
-          <circle
+        {/* the dense, shadowed core of each mass, under its leaves */}
+        {shape.masses.map((m, i) => (
+          <ellipse
             key={`m${i}`}
-            className={`clump mass mt${Math.max(0, c.tone - 1)} ${c.early ? 'early' : ''}`}
-            cx={c.cx}
-            cy={c.cy}
-            r={c.r * 1.15}
-            style={clumpStyle(c)}
+            className={`clump mass t${m.tone} ${m.early ? 'early' : ''}`}
+            cx={m.cx}
+            cy={m.cy}
+            rx={m.r}
+            ry={m.r * 0.85}
+            style={{ '--d': `${m.delay}ms`, '--dx': `${m.dx}px`, '--dy': `${m.dy}px` } as CSSProperties}
           />
         ))}
         {shape.clumps
@@ -175,6 +169,7 @@ const TreeArt = memo(function TreeArt({ shape }: { shape: TreeShape }) {
             <path key={i} d={b.d} className={b.depth >= 4 ? 'twig' : b.depth >= 3 ? 'limb-small' : undefined} />
           ))}
           <path className="bark-lines" d={shape.bark} />
+          <path className="fine-twigs" d={shape.fine} />
         </g>
         {shape.clumps
           .filter((c) => c.layer === 'front')
