@@ -4,7 +4,7 @@
 
 /* ---------- God is ---------- */
 .godis {
-  position: fixed;
+  position: absolute;
   inset: 0;
   overflow: hidden;
 }
@@ -207,7 +207,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 20dvh;
+  bottom: 20svh;
   text-align: center;
   pointer-events: none;
   animation: fade-in var(--fade-slow) var(--ease) both;

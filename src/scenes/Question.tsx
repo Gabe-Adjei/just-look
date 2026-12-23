@@ -1,9 +1,10 @@
 // Scene 1: "Who is God?" They can answer in their own words, say they're not
 // sure, or go straight to the hard-time area if they're struggling.
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import content from '../content';
 import { useIdleHint } from '../hooks/useIdleHint';
+import { useAnswerField } from '../hooks/useAnswerField';
 
 type Props = {
   onAnswer: (answer: string | null) => void;
@@ -11,26 +12,12 @@ type Props = {
   onHardDay: () => void;
 };
 
-/** How long after the title starts fading in before the input appears (ms). */
-const INPUT_DELAY = 1800;
-
 export default function Question({ onAnswer, onHardDay }: Props) {
   const c = content.question;
   const [text, setText] = useState('');
-  const [inputShown, setInputShown] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const inputShown = useAnswerField(inputRef);
   const idle = useIdleHint(inputShown && text === '');
-
-  // Let the title arrive on its own first, then bring in the input and focus it.
-  useEffect(() => {
-    const t = window.setTimeout(() => setInputShown(true), INPUT_DELAY);
-    return () => window.clearTimeout(t);
-  }, []);
-
-  // Focus only once the input is visible; a hidden input can't take focus.
-  useEffect(() => {
-    if (inputShown) inputRef.current?.focus({ preventScroll: true });
-  }, [inputShown]);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();

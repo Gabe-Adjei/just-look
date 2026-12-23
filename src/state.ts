@@ -11,7 +11,6 @@ export type Scene =
   | 'choice'
   | 'god-is'
   | 'hard-time'
-  | 'plans'
   | 'feeling'
   | 'feeling-verse'
   | 'feeling-people'
@@ -54,8 +53,9 @@ export function reducer(state: State, action: Action): State {
       return { ...state, scene: 'choice', revised: clean(action.answer) };
     case 'NEXT': {
       const i = ORDER.indexOf(state.scene);
-      const next = ORDER[Math.min(i + 1, ORDER.length - 1)];
-      return { ...state, scene: next };
+      // Late events from a timed scene must never restart a branch.
+      if (i === -1 || i === ORDER.length - 1) return state;
+      return { ...state, scene: ORDER[i + 1] };
     }
     case 'GO':
       return {
@@ -75,7 +75,6 @@ export const BRANCH: Scene[] = [
   'god-is',
   'hard-time',
   'sit',
-  'plans',
   'feeling',
   'feeling-verse',
   'feeling-people',
@@ -83,10 +82,10 @@ export const BRANCH: Scene[] = [
 ];
 
 /** The hard-time screens: short pages with a lighter fade between them. */
-export const QUICK: Scene[] = ['hard-time', 'plans', 'feeling', 'feeling-verse', 'feeling-people', 'stories'];
+export const QUICK: Scene[] = ['hard-time', 'feeling', 'feeling-verse', 'feeling-people', 'stories'];
 
 /** Where "Back" goes when there's no earlier screen to return to (a bookmark, say). */
-export function parentOf(scene: Scene, feeling: string | null): Scene {
+export function parentOf(scene: Scene): Scene {
   switch (scene) {
     case 'feeling-verse':
     case 'feeling-people':
@@ -94,8 +93,6 @@ export function parentOf(scene: Scene, feeling: string | null): Scene {
     case 'feeling':
     case 'stories':
       return 'hard-time';
-    case 'plans':
-      return feeling ? 'feeling' : 'hard-time';
     default:
       return 'choice';
   }

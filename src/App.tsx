@@ -23,22 +23,21 @@ import Feeling from './scenes/Feeling';
 import FeelingVerse from './scenes/FeelingVerse';
 import FeelingPeople from './scenes/FeelingPeople';
 import Stories from './scenes/Stories';
-import Plans from './scenes/Plans';
-import { WEEK_HASH, weekHash } from './lib/week';
+import ReadingPlans, { type ReadingPlansHandle } from './sections/ReadingPlans';
 import { feelingByName } from './lib/feelings';
 import { forgetAll, saveSunrise } from './memory';
 import Ambient from './components/Ambient';
+import BeforeCreation from './components/BeforeCreation';
 
 /** Screens that are mostly words get the quiet ambient backdrop. */
-const WORD_SCENES: Scene[] = ['question', 'pause', 'question-again', 'choice', 'god-is', ...QUICK];
+const WORD_SCENES: Scene[] = ['pause', 'choice', 'god-is', ...QUICK];
 
 /**
- * A bookmarked reading week (#week/anxious/3) opens straight to that day.
  * In development, ?scene=tree&feeling=lonely (etc.) opens a scene directly;
- * that part is stripped from the production build.
+ * that part is stripped from the production build. (A bookmarked reading week,
+ * #week/anxious/3, is opened by the reading plans section below the journey.)
  */
 function start(init: State): State {
-  if (window.location.hash.startsWith(WEEK_HASH)) return { ...init, scene: 'plans' };
   if (!import.meta.env.DEV) return init;
   const params = new URLSearchParams(window.location.search);
   const scene = params.get('scene') as Scene | null;
@@ -52,58 +51,41 @@ const LEAVE_MS = 1400;
 const LEAVE_QUICK_MS = 700;
 
 /** What each history entry remembers: only which screen, never what they typed. */
-type Entry = { jl: true; scene: Scene; feeling: string | null; week?: string; depth: number };
+type Entry = { jl: true; scene: Scene; feeling: string | null; depth: number };
 const current = (): Entry | null => (history.state?.jl ? (history.state as Entry) : null);
-const urlFor = (scene: Scene, week: string) =>
-  `${window.location.pathname}${window.location.search}${scene === 'plans' ? week : ''}`;
+/** The address stays as it is: the reading week below may have put its day after the #. */
+const here = () => `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
 export default function App() {
   const [state, dispatch] = useReducer(reducer, initialState, start);
   const reduced = useReducedMotion();
 
-  // `shown` lags behind `state` so the old scene can fade out first.
-  const [lagging, setLagging] = useState<State>(state);
-  // With reduced motion there is no fade, so show the new scene at once.
-  const shown = reduced ? state : lagging;
-  const [leaving, setLeaving] = useState(false);
+  // Keep the outgoing scene mounted for its fade. When motion is disabled,
+  // keep this snapshot current so re-enabling motion cannot revive an old scene.
+  const [shown, setShown] = useState(state);
+  if (reduced && shown !== state) setShown(state);
+  const leaving = !reduced && shown !== state;
   const [message, setMessage] = useState('');
-  // where the reading-weeks screen opens, as a #week/... address
-  const [week, setWeek] = useState(() => (state.scene === 'plans' ? window.location.hash : WEEK_HASH));
+  const journeyRef = useRef<HTMLDivElement>(null);
+  const plansRef = useRef<ReadingPlansHandle>(null);
 
-  const quick = QUICK.includes(state.scene) && QUICK.includes(lagging.scene);
+  const quick = QUICK.includes(state.scene) && QUICK.includes(shown.scene);
 
   useEffect(() => {
-    if (state === lagging || reduced) return;
-    // Fade the old scene out first; the new one mounts afterwards.
-    const begin = window.setTimeout(() => setLeaving(true), 0);
-    const swap = window.setTimeout(
-      () => {
-        setLagging(state);
-        setLeaving(false);
-      },
-      quick ? LEAVE_QUICK_MS : LEAVE_MS,
-    );
-    return () => {
-      window.clearTimeout(begin);
-      window.clearTimeout(swap);
-    };
-  }, [state, lagging, reduced, quick]);
+    if (!leaving) return;
+    const timer = window.setTimeout(() => setShown(state), quick ? LEAVE_QUICK_MS : LEAVE_MS);
+    return () => window.clearTimeout(timer);
+  }, [state, leaving, quick]);
 
   // ---- history, so the phone's back button steps back one screen ----
   const replacing = useRef(false); // a "Back" with nowhere earlier to go
 
   useEffect(() => {
-    const plans = state.scene === 'plans';
-    const entry: Omit<Entry, 'depth'> = {
-      jl: true,
-      scene: state.scene,
-      feeling: state.feeling,
-      ...(plans ? { week } : {}),
-    };
-    const url = urlFor(state.scene, week);
+    const entry: Omit<Entry, 'depth'> = { jl: true, scene: state.scene, feeling: state.feeling };
+    const url = here();
     const now = current();
     // already here: the back or forward button brought us, or nothing changed
-    if (now && now.scene === state.scene && now.feeling === state.feeling && (!plans || now.week === week)) return;
+    if (now && now.scene === state.scene && now.feeling === state.feeling) return;
     // Screens after the choice each get their own entry. The opening
     // sequence never does, so back can't land in the middle of a timed scene.
     const stepping = BRANCH.includes(state.scene) && now && (BRANCH.includes(now.scene) || now.scene === 'choice');
@@ -113,29 +95,29 @@ export default function App() {
       history.replaceState({ ...entry, depth: replacing.current ? (now?.depth ?? 0) : 0 }, '', url);
     }
     replacing.current = false;
-  }, [state.scene, state.feeling, week]);
+  }, [state.scene, state.feeling]);
 
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
       const entry = e.state?.jl ? (e.state as Entry) : null;
-      if (entry) {
-        if (entry.scene === 'plans') setWeek(entry.week ?? WEEK_HASH);
-        dispatch({ type: 'RESTORE', scene: entry.scene, feeling: entry.feeling });
-      } else if (window.location.hash.startsWith(WEEK_HASH)) {
-        // someone typed or pasted a week address: give it a proper entry
-        const hash = window.location.hash;
-        history.replaceState({ jl: true, scene: 'plans', feeling: null, week: hash, depth: 0 }, '', window.location.href);
-        setWeek(hash);
-        dispatch({ type: 'RESTORE', scene: 'plans', feeling: null });
-      }
+      // (an address typed with a new #week/... is the reading plans' to open)
+      if (entry) dispatch({ type: 'RESTORE', scene: entry.scene, feeling: entry.feeling });
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // each new screen starts at the top
+  // Each new screen starts at the top of the page, if they're looking at the
+  // journey. Someone down in the reading plans stays where they are, even when
+  // a timed scene above moves on by itself.
+  const arrived = useRef(false);
   useEffect(() => {
-    window.scrollTo({ top: 0 });
+    if (!arrived.current) {
+      arrived.current = true;
+      return;
+    }
+    const journey = journeyRef.current;
+    if (journey && journey.getBoundingClientRect().bottom > 0) window.scrollTo({ top: 0 });
   }, [shown.scene, shown.feeling]);
 
   // Screen reader announcements. Clearing first makes repeats announce again.
@@ -155,13 +137,11 @@ export default function App() {
       return;
     }
     replacing.current = true;
-    dispatch({ type: 'GO', scene: parentOf(state.scene, state.feeling) });
-  }, [state.scene, state.feeling]);
+    dispatch({ type: 'GO', scene: parentOf(state.scene) });
+  }, [state.scene]);
 
-  const openWeek = useCallback((planId?: string, day?: number) => {
-    setWeek(weekHash(planId, day));
-    dispatch({ type: 'GO', scene: 'plans' });
-  }, []);
+  /** Down to the reading plans below; with a feeling, its week opens at day 1. */
+  const openWeek = useCallback((feeling?: string | null) => plansRef.current?.open(feeling), []);
 
   const restart = useCallback(() => {
     forgetAll();
@@ -232,7 +212,7 @@ export default function App() {
           name={shown.feeling}
           onVerse={() => go('feeling-verse')}
           onPeople={() => go('feeling-people')}
-          onWeek={() => openWeek(shown.feeling ?? undefined, 1)}
+          onWeek={() => openWeek(shown.feeling)}
           onBack={goBack}
         />
       );
@@ -242,7 +222,7 @@ export default function App() {
         <FeelingVerse
           name={shown.feeling}
           onPeople={() => go('feeling-people')}
-          onWeek={() => openWeek(shown.feeling ?? undefined, 1)}
+          onWeek={() => openWeek(shown.feeling)}
           onBack={goBack}
         />
       );
@@ -252,7 +232,7 @@ export default function App() {
         <FeelingPeople
           name={shown.feeling}
           onVerse={() => go('feeling-verse')}
-          onWeek={() => openWeek(shown.feeling ?? undefined, 1)}
+          onWeek={() => openWeek(shown.feeling)}
           onBack={goBack}
         />
       );
@@ -260,20 +240,27 @@ export default function App() {
     case 'stories':
       scene = <Stories onBack={goBack} />;
       break;
-    case 'plans':
-      scene = <Plans key={week} start={week} onOpen={(id) => openWeek(id)} onBack={goBack} announce={announce} />;
-      break;
   }
 
   return (
     <>
-      <Ambient on={WORD_SCENES.includes(state.scene)} />
-      <main
-        key={`${shown.scene}-${shown.feeling ?? ''}-${shown.scene === 'plans' ? week : ''}`}
-        className={`scene scene-${shown.scene} ${quick ? 'scene-quick' : ''} ${leaving ? 'is-leaving' : ''}`}
-        inert={leaving}
-      >
-        {scene}
+      <main>
+        {/* The journey: one scene at a time, filling the first screen of the page. */}
+        <div ref={journeyRef} className="journey">
+          <Ambient on={WORD_SCENES.includes(state.scene)} />
+          <div
+            key={`${shown.scene}-${shown.feeling ?? ''}`}
+            className={`scene scene-${shown.scene} ${quick ? 'scene-quick' : ''} ${leaving ? 'is-leaving' : ''}`}
+            inert={leaving}
+          >
+            {shown.scene === 'question' || shown.scene === 'question-again' ? (
+              <BeforeCreation opening={shown.scene === 'question'}>{scene}</BeforeCreation>
+            ) : scene}
+          </div>
+        </div>
+
+        {/* Below it, the reading weeks: scroll down, say how you feel, and a week opens. */}
+        <ReadingPlans ref={plansRef} announce={announce} />
       </main>
       {/* a fine, still film grain over everything, for texture */}
       <div className="grain" aria-hidden="true" />

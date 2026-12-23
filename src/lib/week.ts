@@ -10,11 +10,22 @@ export function weekHash(planId?: string, day?: number) {
   return `${WEEK_HASH}/${planId}${day ? `/${day}` : ''}`;
 }
 
+/** The current address's #week part, or '' when it has none. */
+export function currentWeekHash(hash = window.location.hash) {
+  return hash === WEEK_HASH || hash.startsWith(`${WEEK_HASH}/`) ? hash : '';
+}
+
+/** Malformed or out-of-range days open the first reading. */
+export function readWeek(hash: string) {
+  const [, id, day] = currentWeekHash(hash).split('/');
+  return { id, day: /^[1-7]$/.test(day) ? Number(day) : 1 };
+}
+
 /**
- * Move to another day of the week on the same history entry, remembering it
- * there too, so back and forward return to the day they were last on.
+ * Put a reading week in the address (or take it out, with '') on the current
+ * history entry. The journey above keeps its own place in that entry, so this
+ * never adds a step to the back button.
  */
 export function setHash(hash: string) {
-  const state = history.state?.jl ? { ...history.state, week: hash } : history.state;
-  history.replaceState(state, '', `${window.location.pathname}${window.location.search}${hash}`);
+  history.replaceState(history.state, '', `${window.location.pathname}${window.location.search}${hash}`);
 }

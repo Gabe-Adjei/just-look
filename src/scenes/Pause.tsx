@@ -8,6 +8,7 @@ import SkipButton from '../components/SkipButton';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { warmUpSky } from '../lib/skyPainter';
 import { warmUpSunrise } from '../lib/sunrise';
+import { focusQuietly } from '../lib/focus';
 
 type Props = {
   answer: string | null;
@@ -36,7 +37,7 @@ export default function Pause({ answer, onDone, announce }: Props) {
   useEffect(() => {
     announce(text);
     // Keyboard and screen reader users land somewhere useful.
-    skipRef.current?.focus({ preventScroll: true });
+    focusQuietly(skipRef.current);
 
     // Use the stillness to prepare the textures the next scenes need, so they open smoothly.
     const idle = (fn: () => void, wait: number) =>

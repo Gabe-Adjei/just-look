@@ -4,11 +4,30 @@ A quiet, interactive site around one question: *Who is God?*
 
 ## Run it
 
+Use Node.js 22.13+ or 24 LTS. The tests run TypeScript directly with Node's built-in test runner.
+
 ```sh
-npm install
+npm ci
 npm run dev          # http://localhost:5173
 npm run dev -- --host   # also reachable from a phone on the same Wi-Fi
 ```
+
+## Check a change
+
+`npm run check` runs lint, the regression tests, strict TypeScript checks, and the production build. Use `npm test` for the tests alone.
+
+The tests cover navigation, bookmarks, content links and playback with simulated visibility and audio events. For visual checks, open the site on a wide screen and a phone in both orientations.
+
+1. Watch the white light expand to all four corners. The question should appear after the stars settle, even if sound is blocked.
+2. Skip, type a few words, then replay the opening. The answer should still be there. Switch tabs during playback and confirm it resumes where it paused.
+3. Check reduced motion and a direct reading bookmark such as `#week/anxious/3`. Both should bypass autoplay.
+
+## Before Creation
+
+- [BeforeCreation.tsx](src/components/BeforeCreation.tsx) controls which parts of the question and opening are visible. The first question supports autoplay, skip and replay. The second question goes directly to the star field.
+- [creationPlayback.ts](src/lib/creationPlayback.ts) owns canvas sizing, playback time, the animation loop and audio. It pauses offscreen and reuses the same artwork across replays.
+- [creation.ts](src/lib/creation.ts) draws the light and stars. Edit `CROSSING` and `INTRO_SECONDS` here to change the timing. The clouds follow the same clock. Match the length of [first-light.wav](src/assets/first-light.wav) if you change the duration.
+- [BeforeCreation.css](src/components/BeforeCreation.css) controls the cloud layers, readability and playback buttons. The cloud textures and soundtrack ship locally in `src/assets`.
 
 ## Build and publish
 
@@ -31,6 +50,9 @@ All text lives in [`src/content.json`](src/content.json). That includes every li
 
 For a fuller guide to working on the code (where things live, and how to add a feeling, a reading week or a story), see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+- The page scrolls and has two parts:
+  - **The journey** fills the first screen. It shows one scene at a time, as before: the question, the sky, the tree, the sunrise, the choices, and everything after them.
+  - **The reading plans** ([`src/sections/ReadingPlans.tsx`](src/sections/ReadingPlans.tsx)) sit below it. Someone types how they feel or taps a feeling, and that feeling's 7-day plan opens right there in the section. The "week of readings" links in the journey scroll down to it, with the feeling already chosen when there is one.
 - [`src/state.ts`](src/state.ts) is a small state machine with one scene at a time, plus the answers. Everything is kept in memory only.
 - [`src/scenes/`](src/scenes/) holds one component per scene.
 - After the three choices, each screen gets its own browser history entry, so the phone's back button steps back one screen. The opening sequence (question to choices) never adds entries, so back can't land in the middle of a timed scene.
@@ -39,8 +61,10 @@ For a fuller guide to working on the code (where things live, and how to add a f
   - the hub: choosing where you are, or typing it
   - a feeling's three paths: a verse for right now, people who've been through it, a week of readings
   - all the stories
-  - the reading weeks
-- [`src/lib/feelings.ts`](src/lib/feelings.ts) matches what someone types to a feeling or faith state. It quietly checks a short list of crisis phrases first ("I want to die" and so on). Only those bring up help numbers; they appear nowhere else on the site.
+
+  Each feeling's "week" button scrolls down to the reading plans section and opens that week.
+- [`src/lib/feelings.ts`](src/lib/feelings.ts) matches what someone types to a feeling or faith state, both in the hard-time hub and in the reading plans. It quietly checks a short list of crisis phrases first ("I want to die" and so on). Only those bring up help numbers; they appear nowhere else on the site.
+- A timed scene in the journey never pulls focus or scrolls the page back up while someone is reading or typing in the plans below ([`src/lib/focus.ts`](src/lib/focus.ts)).
 - [`src/lib/`](src/lib/) holds the drawing:
   - `skyPainter.ts` is the painted sky (canvas).
   - `tree.ts` builds the tree's shape. `treeScenery.ts` makes the forest, grass, falling leaves and wind, and `components/TreeArt.tsx` draws the tree as SVG layers.
@@ -53,12 +77,13 @@ For a fuller guide to working on the code (where things live, and how to add a f
 
 There are no analytics, cookies, accounts or storage. Answers live only in the page's memory.
 
-The back button needs browser history. Each history entry records only which screen it was and, in the hard-time area, the feeling chosen from the list (for example "lonely"). Nothing they type is recorded, and feelings never appear in the address. The one exception is a reading week, whose address (such as `#week/anxious/3`) shows the plan and day so it can be bookmarked.
+The back button needs browser history. Each history entry records only which screen of the journey it was and, in the hard-time area, the feeling chosen from the list (for example "lonely"). Nothing they type is recorded, and feelings never appear in the address. The one exception is an open reading week, whose address (such as `#week/anxious/3`) shows the plan and day so it can be bookmarked. Changing day doesn't add a history entry.
 
 The production build includes a Content Security Policy (see `vite.config.ts`). It stops the browser from loading anything from another server or sending data anywhere. The font is bundled with the site rather than fetched from Google. Outside links (Bible chapters, findahelpline.com) open only when someone chooses to follow them.
 
 ## Accessibility
 
+- On a touch screen the page scrolls, so the sky and the tree wait for a tap before they take the finger ("tap to start painting"), and a "Done" button lets the page scroll again. The sunrise needs only a still finger, so a moving finger scrolls past it. Mouse, keyboard and a laptop's touchscreen work straight away, as before.
 - Every interaction has a keyboard equivalent:
   - Sky: arrow keys to paint, Space for a bloom.
   - Tree: arrows or Space to change the season.
@@ -84,4 +109,4 @@ These are stripped from the production build.
 | `?scene=feeling-verse&feeling=lonely` | its verses |
 | `?scene=feeling-people&feeling=lonely` | its people |
 | `?scene=stories` | all the stories |
-| `#week` or `#week/anxious/3` | the reading weeks, or one day (also works in production) |
+| `#week` or `#week/anxious/3` | scrolls to the reading plans, or opens one day there (also works in production) |

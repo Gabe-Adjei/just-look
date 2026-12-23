@@ -52,12 +52,13 @@ body {
 
 body {
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   overflow-x: hidden;
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -81,11 +82,19 @@ input {
 }
 
 /* ---------- Scene frame ---------- */
+/* The journey: the first screen of the page, holding one scene at a time.
+   Its scenes are positioned inside it, not on the screen, so the page can
+   scroll on to the reading plans below. */
+.journey {
+  position: relative;
+  isolation: isolate;
+}
+
 .scene {
   position: relative;
   z-index: 1;
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: grid;
   place-items: center;
   padding: max(2rem, env(safe-area-inset-top)) max(1.75rem, env(safe-area-inset-right))

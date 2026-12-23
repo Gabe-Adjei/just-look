@@ -1,0 +1,150 @@
+.creation {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: #020308;
+}
+
+/* Keep the lettering clear even when a long answer grows towards the light. */
+.creation + .stack {
+  position: relative;
+  isolation: isolate;
+}
+
+.creation.is-opening + .stack {
+  display: none;
+}
+
+.creation + .stack::before {
+  content: '';
+  position: absolute;
+  inset: -3.5rem -1.75rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-side, #02050b99 30%, transparent);
+}
+
+.creation + .stack :is(.quiet-link, .note) {
+  color: #c9c3ba;
+  text-shadow: 0 1px 5px #02050b;
+}
+
+.creation + .stack .quiet-link:hover {
+  color: white;
+}
+
+.creation-clouds,
+.creation-clouds::before,
+.creation-clouds::after,
+.creation canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.creation-clouds {
+  /* Crop the outer wisps on phones so the opening stays comfortably wide. */
+  min-width: 76svh;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Driven by the same visible playback time as the canvas. */
+.creation.is-opening .creation-clouds {
+  opacity: var(--arrival, 0);
+  transform: translateX(-50%) scale(calc(0.96 + 0.04 * var(--arrival, 0)));
+}
+
+.creation-controls .skip,
+.scene .creation-replay {
+  min-height: 44px;
+  padding-inline: 1rem;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 2rem;
+  color: var(--ink);
+  background: rgb(2 3 8 / 68%);
+  letter-spacing: 0.025em;
+  transition: border-color 200ms, background-color 200ms;
+}
+
+.creation-controls .skip:is(:hover, :focus-visible),
+.scene .creation-replay:is(:hover, :focus-visible) {
+  background: rgb(10 18 31 / 90%);
+  border-color: rgb(255 255 255 / 65%);
+  color: white;
+}
+
+.scene .creation-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 36rem) and (min-height: 36.25rem) {
+  .scene .creation-replay {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+@media (max-height: 32rem) {
+  .creation + .stack {
+    margin-top: 0;
+  }
+  .creation + .stack .title {
+    font-size: clamp(2rem, 11svh, 3rem);
+    text-shadow: 0 1px 8px #020308;
+  }
+  .creation + .stack .answer-form {
+    margin-top: 1.25rem;
+    gap: 1rem;
+  }
+  .creation + .stack .hard-day-link {
+    margin-top: -0.75rem;
+  }
+}
+
+.creation-controls .creation-sound {
+  left: max(1.25rem, env(safe-area-inset-left));
+  right: auto;
+}
+
+.creation-clouds::before,
+.creation-clouds::after {
+  content: '';
+  background-size: 100% 100%;
+  background-image: url('../assets/creation-depth.webp');
+  animation: creation-drift 38s ease-in-out infinite alternate;
+}
+
+.creation-clouds::after {
+  background-image: url('../assets/creation-veil.webp');
+  mix-blend-mode: screen;
+  animation: creation-drift 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes creation-drift {
+  from { transform: scale(1.06) rotate(-1deg); }
+  to { transform: scale(1.21) rotate(4deg) translate(-1%, 1%); }
+}
+
+.creation.is-paused .creation-clouds::before,
+.creation.is-paused .creation-clouds::after {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creation-clouds,
+  .creation-clouds::before,
+  .creation-clouds::after {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .creation:not(.is-opening) { display: none; }
+}

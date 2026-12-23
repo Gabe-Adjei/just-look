@@ -1,6 +1,9 @@
 {
   "question": {
     "title": "Who is God?",
+    "replayOpening": "Replay opening",
+    "enableSound": "Play sound",
+    "muteSound": "Mute sound",
     "placeholder": "",
     "submit": "Continue",
     "ratherNotSay": "I'm not sure",
@@ -14,7 +17,8 @@
     "instructions": "Use the arrow keys to move color across the sky. Hold Shift to move further. Press Space to let more color out.",
     "hint": "drag",
     "line": "Most of these colors don't have names.",
-    "continue": "Continue"
+    "continue": "Continue",
+    "start": "tap to start painting"
   },
   "tree": {
     "label": "Tree",
@@ -28,7 +32,8 @@
       "Green."
     ],
     "line": "It does this every year, whether anyone notices or not.",
-    "continue": "Continue"
+    "continue": "Continue",
+    "start": "tap to begin"
   },
   "sunrise": {
     "label": "A lake before sunrise",
@@ -53,7 +58,8 @@
   },
   "common": {
     "skip": "Skip",
-    "continue": "Continue"
+    "continue": "Continue",
+    "done": "Done"
   },
   "godIs": {
     "intro": "God is",
@@ -1158,6 +1164,13 @@
   "plans": {
     "title": "A week to grow through it",
     "intro": "Seven short readings for wherever you are. One a day, about five minutes. Go at your own pace.",
+    "finder": {
+      "heading": "How are you feeling?",
+      "placeholder": "type a feeling, or choose one below",
+      "submit": "Find my week",
+      "noMatch": "I couldn't find a week for that. Choose the one that's closest:",
+      "change": "Choose a different week"
+    },
     "privacy": "Nothing here is saved. To come back to a day, bookmark the page.",
     "choose": "Choose one",
     "day": "Day",
@@ -1168,8 +1181,6 @@
     "next": "Next day",
     "days": "Days",
     "done": "That's the week. You can start it again, or go through another.",
-    "all": "All the weeks",
-    "back": "Back",
     "fromFeeling": "Spend a week with this",
     "open": "Readings for a hard week",
     "list": [

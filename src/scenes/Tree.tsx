@@ -12,12 +12,15 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import content from '../content';
 import SkipButton from '../components/SkipButton';
+import TouchGate from '../components/TouchGate';
 import { useIdleHint } from '../hooks/useIdleHint';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { Camera } from '../lib/camera';
 import TreeArt from '../components/TreeArt';
 import { buildTree } from '../lib/tree';
 import { DEPTH, FOREST_FAR, FOREST_NEAR, GRASS, GRASS_LIT, leanLayer, PARTICLES, SWAY, wind } from '../lib/treeScenery';
+import { useTouchGate } from '../hooks/useTouchGate';
+import { focusQuietly } from '../lib/focus';
 
 type Props = {
   onDone: () => void;
@@ -106,9 +109,10 @@ export default function Tree({ onDone, announce }: Props) {
       for (const { el } of sway) el.style.transform = '';
     };
   }, [reduced]);
+  const gate = useTouchGate();
 
   useEffect(() => {
-    areaRef.current?.focus({ preventScroll: true });
+    focusQuietly(areaRef.current);
     const list = timers.current;
     return () => list.forEach(window.clearTimeout);
   }, []);
@@ -135,11 +139,14 @@ export default function Tree({ onDone, announce }: Props) {
   };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    // on a touch screen, the first tap wakes the tree; until then the page scrolls
+    if (gate.down(e)) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     start.current = { x: e.clientX, y: e.clientY, t: e.timeStamp };
   };
 
   const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (gate.up(e)) return;
     const s = start.current;
     start.current = null;
     if (!s) return;
@@ -193,14 +200,17 @@ export default function Tree({ onDone, announce }: Props) {
 
       <div
         ref={areaRef}
-        className="tree-area"
+        className={`tree-area ${gate.active ? 'is-held' : ''}`}
         role="application"
         aria-label={c.label}
         aria-describedby="tree-instructions"
         tabIndex={0}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
-        onPointerCancel={() => (start.current = null)}
+        onPointerCancel={(e) => {
+          gate.cancel(e);
+          start.current = null;
+        }}
         onKeyDown={onKeyDown}
       >
         <div className="tree-depth" data-depth={DEPTH.tree}>
@@ -239,7 +249,9 @@ export default function Tree({ onDone, announce }: Props) {
         {c.instructions}
       </p>
 
-      {idle && !revealed && (
+      <TouchGate gate={gate} prompt={c.start} />
+
+      {idle && !revealed && !gate.waiting && (
         <div className="swipe-hint" aria-hidden="true">
           <span className="swipe-hint-dot" />
           <span className="hint-text">{c.hint}</span>

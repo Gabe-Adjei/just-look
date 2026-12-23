@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { busyInPlans } from '../lib/focus';
 
 type Props = { label: string; onBack: () => void };
 
@@ -11,8 +12,9 @@ export default function BackLink({ label, onBack }: Props) {
   });
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      // a screen that's fading out is inert; only the arriving one answers
-      if (e.key !== 'Escape' || e.defaultPrevented || button.current?.closest('[inert]')) return;
+      // a screen that's fading out is inert; only the arriving one answers.
+      // Escape in the reading plans below belongs to them, not to this screen.
+      if (e.key !== 'Escape' || e.defaultPrevented || button.current?.closest('[inert]') || busyInPlans()) return;
       e.preventDefault();
       back.current();
     };

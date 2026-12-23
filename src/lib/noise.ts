@@ -1,6 +1,6 @@
 // Smooth value noise and fractal noise, used for brush edges, clouds and ridgelines.
 
-import { seededRandom } from './random';
+import { seededRandom } from './random.ts';
 
 export function makeNoise(seed = 1) {
   const rand = seededRandom(seed);

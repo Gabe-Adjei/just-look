@@ -4,7 +4,7 @@
 
 /* ---------- Sunrise ---------- */
 .sunrise {
-  position: fixed;
+  position: absolute;
   inset: 0;
   background: #04050b;
 }
@@ -12,7 +12,7 @@
 .sunrise-area {
   position: absolute;
   inset: 0;
-  touch-action: none;
+  touch-action: pan-y; /* hold still to raise the sun, swipe to scroll */
   cursor: pointer;
   outline: none;
   -webkit-user-select: none;
@@ -33,7 +33,7 @@
 }
 
 /* hold hint: a ring that slowly fills, like a held breath */
-.hold-hint { top: 79dvh; }
+.hold-hint { top: 79svh; }
 
 .hold-hint-ring {
   width: 3.5rem;
@@ -49,7 +49,7 @@
 }
 
 /* the words sit low, on the dark ground, so they read at any hour */
-.sunrise-words { top: 80dvh; gap: 0.25rem; }
+.sunrise-words { top: 80svh; gap: 0.25rem; }
 .sunrise-words .scene-line {
   padding: 1rem 2rem;
   font-size: clamp(1.6rem, 6vw, 2.5rem);
@@ -75,7 +75,7 @@
 
 /* ---------- Sit here: a way back, quiet until wanted ---------- */
 .back-button {
-  position: fixed;
+  position: absolute;
   top: max(1rem, env(safe-area-inset-top));
   left: max(1rem, env(safe-area-inset-left));
   z-index: 11;

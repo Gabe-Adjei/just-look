@@ -1,8 +1,9 @@
 // Scene 6: after the sky, the tree and the sunrise, the first question is
 // asked again, with their first answer kept beside it if they gave one.
 
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import content from '../content';
+import { useAnswerField } from '../hooks/useAnswerField';
 
 type Props = {
   /** Their first answer, or null if they weren't sure. */
@@ -10,26 +11,11 @@ type Props = {
   onSubmit: (answer: string | null) => void;
 };
 
-const INPUT_DELAY = 1800;
-
 export default function QuestionAgain({ initial, onSubmit }: Props) {
   const c = content.questionAgain;
   const [text, setText] = useState(initial ?? '');
-  const [shown, setShown] = useState(false);
   const ref = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => {
-    const t = window.setTimeout(() => setShown(true), INPUT_DELAY);
-    return () => window.clearTimeout(t);
-  }, []);
-
-  // Focus once visible, with the cursor at the end, ready to add to it.
-  useEffect(() => {
-    const el = ref.current;
-    if (!shown || !el) return;
-    el.focus({ preventScroll: true });
-    el.setSelectionRange(el.value.length, el.value.length);
-  }, [shown]);
+  const shown = useAnswerField(ref);
 
   // Grow with the text, so a longer answer is never hidden.
   useLayoutEffect(() => {

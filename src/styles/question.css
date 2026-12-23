@@ -34,6 +34,11 @@
   width: 100%;
 }
 
+.answer-row:has(.answer-input:focus-visible)::after {
+  height: 2px;
+  background: var(--ink);
+}
+
 /* the underline, which breathes softly as an idle hint */
 .answer-row::after {
   content: '';
@@ -167,7 +172,7 @@
 
 /* ---------- Skip ---------- */
 .skip {
-  position: fixed;
+  position: absolute;
   right: max(1.25rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
   border: 0;

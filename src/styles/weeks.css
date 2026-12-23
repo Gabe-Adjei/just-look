@@ -169,3 +169,77 @@
     color: HighlightText;
   }
 }
+
+/* ---------- Reading plans: the section below the journey ---------- */
+.reading-plans {
+  position: relative;
+  z-index: 1;
+  padding: 4rem max(1.75rem, env(safe-area-inset-right)) max(5rem, env(safe-area-inset-bottom))
+    max(1.75rem, env(safe-area-inset-left));
+  background: var(--bg);
+  border-top: 1px solid rgba(232, 228, 220, 0.14);
+}
+/* a soft light where the journey ends and the plans begin */
+.reading-plans::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 10rem;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(150, 120, 170, 0.1), transparent 75%);
+}
+.reading-plans .plans {
+  position: relative;
+  padding-top: 0;
+}
+.reading-plans .hard-title {
+  scroll-margin-top: 2rem;
+}
+
+.plans-finder {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+.plans-finder .feelings-heading {
+  margin-bottom: 0.5rem;
+}
+.plans-finder .plan-group-title {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+.plans-finder .feeling-result {
+  margin-top: 1.5rem;
+  padding-top: 0;
+}
+
+/* the feeling whose week is open */
+.feeling-chip[aria-pressed='true'] {
+  color: var(--bg);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+@media (forced-colors: active) {
+  .feeling-chip[aria-pressed='true'] {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+.plan-view {
+  width: 100%;
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(232, 228, 220, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  scroll-margin-top: 1rem;
+}
+.plan-view .small-verse {
+  margin: 0 0 1.5rem;
+}
+.plan-view .hard-links {
+  margin-top: 1.5rem;
+}

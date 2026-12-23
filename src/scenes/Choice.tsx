@@ -4,6 +4,7 @@
 import { useEffect, useRef } from 'react';
 import content from '../content';
 import type { Scene } from '../state';
+import { focusQuietly } from '../lib/focus';
 
 type Props = { onPick: (scene: Scene) => void };
 
@@ -13,7 +14,7 @@ export default function Choice({ onPick }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    headingRef.current?.focus({ preventScroll: true });
+    focusQuietly(headingRef.current);
   }, []);
 
   const options: { scene: Scene; label: string }[] = [

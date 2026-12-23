@@ -14,10 +14,13 @@ body {
 .scene.scene-sit,
 .scene.scene-god-is {
   padding: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
 }
 
 .sky {
-  position: fixed;
+  position: absolute;
   inset: 0;
   background: #0b0b0d;
 }
@@ -163,4 +166,56 @@ body {
   .sky-brush {
     transition: opacity 1ms;
   }
+}
+
+/* ---------- Touch screens: tap a scene to start ---------- */
+/* The page scrolls, and a finger dragging over the sky or the tree would
+   otherwise paint or swipe instead. So on touch-first devices those scenes let
+   the page scroll until they're tapped (useTouchGate), then take the finger
+   until "Done". (The sunrise only needs a still finger, so a moving one
+   always scrolls; see .sunrise-area.) */
+@media (pointer: coarse) {
+  .sky-area:not(.is-held),
+  .tree-area:not(.is-held) {
+    touch-action: pan-y;
+  }
+}
+.gate-prompt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none; /* the tap lands on the scene underneath */
+  animation: fade-in var(--fade-slow) var(--ease) both;
+}
+.gate-prompt-text {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  color: #f3efe7;
+  background: rgba(8, 8, 12, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.gate-done {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  z-index: 2;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.6rem 1.25rem;
+  min-height: 2.75rem;
+  color: #f3efe7;
+  background: rgba(8, 8, 12, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
 }

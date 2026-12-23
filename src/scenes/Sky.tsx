@@ -6,8 +6,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import content from '../content';
 import SkipButton from '../components/SkipButton';
+import TouchGate from '../components/TouchGate';
 import { useIdleHint } from '../hooks/useIdleHint';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useTouchGate } from '../hooks/useTouchGate';
+import { focusQuietly } from '../lib/focus';
 import { SkyPainter, paintSomething } from '../lib/skyPainter';
 import { saveSky } from '../memory';
 
@@ -42,6 +45,7 @@ export default function Sky({ onDone, announce }: Props) {
   const [showContinue, setShowContinue] = useState(false);
   const idle = useIdleHint(!revealed);
   const reduced = useReducedMotion();
+  const gate = useTouchGate();
 
   // Set up the painter, keep the canvas sized to the screen, and remember
   // the finished sky when the scene ends.
@@ -57,7 +61,7 @@ export default function Sky({ onDone, announce }: Props) {
     const ro = new ResizeObserver(fit);
     ro.observe(area);
 
-    area.focus({ preventScroll: true });
+    focusQuietly(area);
 
     // ?paint opens with some color already laid down, in development only
     if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('paint')) {
@@ -116,6 +120,8 @@ export default function Sky({ onDone, announce }: Props) {
   };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    // on a touch screen, the first tap wakes the sky; until then the page scrolls
+    if (gate.down(e)) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     const p = pointFrom(e);
     pointers.current.set(e.pointerId, { ...p, t: e.timeStamp });
@@ -137,6 +143,14 @@ export default function Sky({ onDone, announce }: Props) {
     }
     pointers.current.set(e.pointerId, prev);
     checkEnough();
+  };
+
+  const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (!gate.up(e)) onPointerEnd(e);
+  };
+
+  const onPointerCancel = (e: PointerEvent<HTMLDivElement>) => {
+    if (!gate.cancel(e)) onPointerEnd(e);
   };
 
   const onPointerEnd = (e: PointerEvent<HTMLDivElement>) => {
@@ -192,15 +206,15 @@ export default function Sky({ onDone, announce }: Props) {
     <div className="sky fade-in-slow">
       <div
         ref={areaRef}
-        className="sky-area"
+        className={`sky-area ${gate.active ? 'is-held' : ''}`}
         role="application"
         aria-label={c.label}
         aria-describedby="sky-instructions"
         tabIndex={0}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerCancel}
         onKeyDown={onKeyDown}
       >
         <canvas ref={canvasRef} className="sky-canvas" aria-hidden="true" />
@@ -215,7 +229,9 @@ export default function Sky({ onDone, announce }: Props) {
         {c.instructions}
       </p>
 
-      {idle && !revealed && (
+      <TouchGate gate={gate} prompt={c.start} />
+
+      {idle && !revealed && !gate.waiting && (
         <div className="sky-hint" aria-hidden="true">
           <span className="sky-hint-dot" />
           <span className="hint-text">{c.hint}</span>

@@ -10,6 +10,7 @@ import SkyBackdrop from '../components/SkyBackdrop';
 import SunriseBackdrop from '../components/SunriseBackdrop';
 import { useIdleHint } from '../hooks/useIdleHint';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { focusQuietly } from '../lib/focus';
 
 type Props = {
   /** What they last said God is, or null. */
@@ -44,9 +45,9 @@ export default function GodIs({ answer, announce, onBack, onRestart, onWeek }: P
 
   // Move focus to whatever is new, so keyboard and screen reader users follow along.
   useEffect(() => {
-    if (atEnd) endRef.current?.focus({ preventScroll: true });
-    else if (revealed) revealedRef.current?.focus({ preventScroll: true });
-    else revealButton.current?.focus({ preventScroll: true });
+    if (atEnd) focusQuietly(endRef.current);
+    else if (revealed) focusQuietly(revealedRef.current);
+    else focusQuietly(revealButton.current);
   }, [index, revealed, atEnd]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);

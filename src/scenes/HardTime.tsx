@@ -6,6 +6,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import content from '../content';
+import CrisisHelp from '../components/CrisisHelp';
 import ScreenHeading from '../components/ScreenHeading';
 import { respond, type Result } from '../lib/feelings';
 
@@ -100,34 +101,7 @@ export default function HardTime({ onFeeling, onStories, onWeeks, onSit, onBack 
         {result && (
           <div key={round} ref={resultRef} tabIndex={-1} className="feeling-result fade-in-slow">
             {result.kind === 'crisis' ? (
-              <div className="crisis">
-                <p className="crisis-message">{f.crisis.message}</p>
-                <p>{f.crisis.us}</p>
-                <p className="help-actions">
-                  <a className="help-link" href="tel:988">
-                    {f.crisis.call988}
-                  </a>
-                  <a className="help-link" href="sms:988">
-                    {f.crisis.text988}
-                  </a>
-                  <a className="help-link" href="tel:911">
-                    {f.crisis.call911}
-                  </a>
-                </p>
-                <p>
-                  {f.crisis.elsewhere}{' '}
-                  <a className="inline-link" href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">
-                    {f.crisis.elsewhereLink}
-                  </a>
-                </p>
-                <blockquote className="verse small-verse">
-                  <p>{f.crisis.text}</p>
-                  <footer>
-                    <cite>{f.crisis.reference}</cite>
-                    <span className="verse-translation"> · {f.translation}</span>
-                  </footer>
-                </blockquote>
-              </div>
+              <CrisisHelp />
             ) : (
               <>
                 <blockquote className="verse small-verse">

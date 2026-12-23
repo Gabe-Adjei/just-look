@@ -11,6 +11,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 import { Camera } from '../lib/camera';
 import { SunriseScene } from '../lib/sunrise';
 import { getSunrise, saveSunrise } from '../memory';
+import { focusQuietly } from '../lib/focus';
 
 type Props = {
   announce: (message: string) => void;
@@ -67,7 +68,7 @@ export default function Sunrise({ announce, onDone, quiet = false, onBack }: Pro
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(area);
-    area.focus({ preventScroll: true });
+    focusQuietly(area);
 
     const list = timers.current;
     if (quiet) list.push(window.setTimeout(() => setShowBack(true), BACK_DELAY));

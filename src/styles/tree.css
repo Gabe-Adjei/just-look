@@ -6,7 +6,7 @@
 /* ---------- Tree ---------- */
 /* Daylight, lit from behind, like a tree standing in a late-afternoon field. */
 .tree-scene {
-  position: fixed;
+  position: absolute;
   inset: 0;
   overflow: hidden;
   background: #0b0b0d;
@@ -71,7 +71,7 @@
   left: -40px;
   bottom: -12px;
   width: calc(100% + 80px);
-  height: calc(34dvh + 12px);
+  height: calc(34svh + 12px);
   will-change: translate;
 }
 .tree-land path { transition: fill 2400ms var(--ease); }
@@ -85,8 +85,8 @@
   position: absolute;
   left: -6%;
   right: -6%;
-  bottom: 12dvh;
-  height: 24dvh;
+  bottom: 12svh;
+  height: 24svh;
   background-color: var(--mist);
   -webkit-mask-image: linear-gradient(transparent, #000 45%, #000 60%, transparent);
   mask-image: linear-gradient(transparent, #000 45%, #000 60%, transparent);
@@ -126,9 +126,9 @@
 .tree {
   position: absolute;
   left: 50%;
-  bottom: 7dvh;
+  bottom: 7svh;
   /* --tree-max (set in Tree.tsx from the crown's real width) keeps the whole crown on screen */
-  height: min(80dvh, var(--tree-max, 98vw));
+  height: min(80svh, var(--tree-max, 98vw));
   width: auto;
   aspect-ratio: 600 / 640;
   transform: translateX(-50%);
@@ -399,7 +399,7 @@
   pointer-events: none;
 }
 
-.tree-words { top: max(6dvh, env(safe-area-inset-top)); }
+.tree-words { top: max(6svh, env(safe-area-inset-top)); }
 
 .tree-words button,
 .sunrise-words button {
@@ -420,7 +420,7 @@
   animation: fade-in var(--fade-slow) var(--ease) both;
 }
 
-.swipe-hint { top: 14dvh; }
+.swipe-hint { top: 14svh; }
 
 .swipe-hint-dot {
   width: 0.9rem;
