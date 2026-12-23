@@ -11,6 +11,7 @@
 // hue keeps drifting with time, distance dragged and position on screen.
 
 import { makeCanvas, makeNoise } from './noise';
+import { twinkle } from './twinkle';
 
 type RGB = [number, number, number];
 /**
@@ -115,6 +116,14 @@ export class SkyPainter {
     tw: Math.random() * Math.PI * 2,
   }));
 
+  /**
+   * How thickly paint lies across the sky, on a coarse grid, added to as each
+   * mark lands. Stars behind thick paint are hidden. (Reading the canvas back
+   * to find out would stall the GPU and stutter.)
+   */
+  private readonly densCols = 40;
+  private densRows = 64;
+  private dens = new Float32Array(this.densCols * this.densRows);
   private w = 0;
   private h = 0;
   private travelled = 0;
@@ -159,6 +168,8 @@ export class SkyPainter {
       this.paintBase(pw, ph);
       this.rows = Math.max(8, Math.min(32, Math.round((this.cols * h) / w)));
       this.covered = new Uint8Array(this.cols * this.rows);
+      this.densRows = Math.max(16, Math.min(96, Math.round((this.densCols * h) / w)));
+      this.dens = new Float32Array(this.densCols * this.densRows);
     } else {
       this.pctx.drawImage(this.scratch, 0, 0, pw, ph);
     }
@@ -283,6 +294,23 @@ export class SkyPainter {
     p.restore();
 
     this.markCovered(x, y, r * 0.6);
+    this.addPaint(x, y, r * 0.75, glowMark ? 0.1 : 0.17);
+  }
+
+  /** Record a mark's paint on the thickness grid: most at its centre, none past its edge. */
+  private addPaint(x: number, y: number, r: number, amount: number) {
+    const cw = this.w / this.densCols;
+    const ch = this.h / this.densRows;
+    const c0 = Math.max(0, Math.floor((x - r) / cw));
+    const c1 = Math.min(this.densCols - 1, Math.floor((x + r) / cw));
+    const r0 = Math.max(0, Math.floor((y - r) / ch));
+    const r1 = Math.min(this.densRows - 1, Math.floor((y + r) / ch));
+    for (let row = r0; row <= r1; row++) {
+      for (let col = c0; col <= c1; col++) {
+        const d = Math.hypot((col + 0.5) * cw - x, (row + 0.5) * ch - y) / r;
+        if (d < 1) this.dens[row * this.densCols + col] += amount * (1 - d * d);
+      }
+    }
   }
 
   /**
@@ -328,11 +356,16 @@ export class SkyPainter {
     d.globalAlpha = 1;
     d.globalCompositeOperation = 'source-over';
 
-    // Stars, faint and twinkling, showing through the color.
+    // Stars sit behind the paint: thick, bright colour hides them, as cloud
+    // does, and they show in the dark gaps (see the thickness grid above).
     const t = (performance.now() - this.start) / 1000;
     d.fillStyle = '#fff8ec';
-    for (const st of this.stars) {
-      d.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.1 + st.tw));
+    for (let i = 0; i < this.stars.length; i++) {
+      const st = this.stars[i];
+      const thick = this.dens[Math.min(this.densRows - 1, Math.floor(st.y * this.densRows)) * this.densCols + Math.min(this.densCols - 1, Math.floor(st.x * this.densCols))];
+      const a = 0.6 * twinkle(t, st.tw) * (1 - smoothstep(0.35, 1.1, thick));
+      if (a < 0.02) continue;
+      d.globalAlpha = a;
       d.beginPath();
       d.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
       d.fill();

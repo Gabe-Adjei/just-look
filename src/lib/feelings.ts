@@ -1,3 +1,13 @@
+// Matching what someone types ("I feel far from God", "anxious") to a feeling,
+// and everything offered for that feeling: verses, people from the Bible, and
+// a reading week. All the data lives in content.json (hardTime.feelings,
+// hardTime.stories, plans).
+//
+// SAFETY: respond() checks the crisis phrases first, before any feeling, so
+// someone who types something like "I want to die" is always shown the crisis
+// message. Keep that order if you change the matcher, and add new crisis
+// phrases to hardTime.feelings.crisis.words in content.json.
+
 import content from '../content';
 
 const f = content.hardTime.feelings;

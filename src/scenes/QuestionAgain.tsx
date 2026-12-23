@@ -1,3 +1,6 @@
+// Scene 6: after the sky, the tree and the sunrise, the first question is
+// asked again, with their first answer kept beside it if they gave one.
+
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import content from '../content';
 

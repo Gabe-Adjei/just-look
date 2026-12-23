@@ -1,3 +1,6 @@
+// Scene 7: three equal ways forward: who God is, sit with the sunrise, or
+// help for a hard time.
+
 import { useEffect, useRef } from 'react';
 import content from '../content';
 import type { Scene } from '../state';

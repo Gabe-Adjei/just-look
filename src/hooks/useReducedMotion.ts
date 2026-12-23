@@ -1,3 +1,6 @@
+// True when the person has asked their device for less motion. Every moving
+// thing in the site checks this: scenes hold still, fades become instant.
+
 import { useEffect, useState } from 'react';
 
 const QUERY = '(prefers-reduced-motion: reduce)';

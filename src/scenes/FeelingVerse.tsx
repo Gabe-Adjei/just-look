@@ -1,3 +1,10 @@
+// A verse for the feeling they named, with a short note and the chapter to
+// read; "Another verse" steps through the rest for that feeling.
+// Part of the hard-time area. The screens there, and how back works:
+//   HardTime (hub)  ->  Feeling  ->  FeelingVerse | FeelingPeople | Plans
+//                   ->  Stories | Plans
+// Each screen's "back" goes one step up this map (see parentOf in state.ts).
+
 import { useState } from 'react';
 import content from '../content';
 import BackLink from '../components/BackLink';

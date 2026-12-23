@@ -1,0 +1,166 @@
+/*
+ * The painted sky scene: canvas, brush cursor and the hint.
+ */
+
+/* ---------- Sky ---------- */
+body {
+  overscroll-behavior: none;
+}
+
+/* the "Look" scenes are full-bleed */
+.scene.scene-sky,
+.scene.scene-tree,
+.scene.scene-sunrise,
+.scene.scene-sit,
+.scene.scene-god-is {
+  padding: 0;
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  background: #0b0b0d;
+}
+
+.sky-area {
+  position: absolute;
+  inset: 0;
+  touch-action: none; /* dragging paints instead of scrolling */
+  cursor: crosshair;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sky-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* a slow living drift, so the colors never sit still */
+  animation: sky-drift 38s ease-in-out infinite alternate;
+}
+
+@keyframes sky-drift {
+  from { filter: hue-rotate(-14deg) saturate(1.02); }
+  to { filter: hue-rotate(20deg) saturate(1.16); }
+}
+
+/* keyboard brush: only visible when the sky has keyboard focus */
+.sky-brush {
+  position: absolute;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: -1.625rem 0 0 -1.625rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: left 300ms var(--ease), top 300ms var(--ease), opacity 400ms var(--ease);
+}
+
+.using-keyboard .sky-area:focus-visible .sky-brush {
+  opacity: 1;
+}
+
+/* idle hint: a small light tracing a slow arc, with a quiet word */
+.sky-hint {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: fade-in var(--fade-slow) var(--ease) both;
+}
+
+.sky-hint-dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: rgba(255, 248, 235, 0.9);
+  box-shadow: 0 0 18px 6px rgba(255, 236, 210, 0.35);
+  animation: sky-trace 3.6s var(--ease) infinite;
+}
+
+@keyframes sky-trace {
+  0% { transform: translate(-4.5rem, 1rem); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(4.5rem, -1rem); opacity: 0; }
+}
+
+.hint-text {
+  color: #ece6da;
+  font-style: normal !important;
+  text-transform: lowercase;
+  letter-spacing: 0.22em !important;
+  font-size: 1rem !important;
+  text-shadow: 0 0 14px rgba(0, 0, 0, 0.8), 0 1px 2px rgba(0, 0, 0, 0.7);
+  font-style: italic;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+}
+
+.sky-words {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(90vw, 34rem);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+  pointer-events: none; /* painting still works underneath */
+}
+
+.sky-words button {
+  pointer-events: auto;
+}
+
+.scene-line {
+  margin: 0;
+  padding: 2.5rem 2.75rem;
+  color: #fbf8f2;
+  font-size: clamp(1.9rem, 7.5vw, 3rem);
+  line-height: 1.2;
+  /* a soft shade behind the words keeps them readable on any color */
+  background: radial-gradient(closest-side, rgba(8, 8, 12, 0.62), rgba(8, 8, 12, 0.35) 60%, transparent);
+  text-shadow: 0 0 18px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* controls that sit on top of color get a faint dark wash for contrast */
+.on-color,
+.scene-sky .skip,
+.scene-tree .skip,
+.scene-sunrise .skip {
+  color: #f3efe7;
+  background: rgba(8, 8, 12, 0.5);
+  border-radius: 999px;
+  padding: 0.6rem 1.25rem;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.on-color:hover,
+.scene-sky .skip:hover,
+.scene-tree .skip:hover,
+.scene-sunrise .skip:hover {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-canvas,
+  .sky-hint-dot {
+    animation: none;
+  }
+  .sky-brush {
+    transition: opacity 1ms;
+  }
+}

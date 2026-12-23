@@ -1,3 +1,5 @@
+// Entry point: loads the fonts and styles, and mounts the app.
+
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/cormorant-garamond/400.css';

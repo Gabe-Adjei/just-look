@@ -1,3 +1,6 @@
+// Scene 1: "Who is God?" They can answer in their own words, say they're not
+// sure, or go straight to the hard-time area if they're struggling.
+
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import content from '../content';
 import { useIdleHint } from '../hooks/useIdleHint';

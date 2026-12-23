@@ -1,0 +1,148 @@
+/*
+ * Design tokens (colours, timing, easing), page base, the scene frame, and the shared fades every screen uses.
+ */
+
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #0b0b0d;
+  --ink: #e8e4dc;        /* ~15.8:1 on --bg */
+  --ink-soft: #b9b3a8;   /* ~9.6:1 on --bg */
+  --ink-quiet: #8f8a82;  /* ~5.6:1 on --bg, still AA for small text */
+  --line: rgba(232, 228, 220, 0.28);
+
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+
+  --ease: cubic-bezier(0.45, 0, 0.25, 1);
+  --fade-slow: 2500ms;
+  --fade: 1200ms;
+  --fade-out: 1400ms; /* keep in step with LEAVE_MS in App.tsx */
+  --echo-fade: 2500ms; /* keep in step with FADE in Pause.tsx */
+
+  color-scheme: dark;
+}
+
+/* Reduced motion: no fades, just quiet swaps. The timing of the pauses stays. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fade-slow: 1ms;
+    --fade: 1ms;
+    --fade-out: 1ms;
+    --echo-fade: 1ms;
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 1px solid var(--ink-soft);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Scene frame ---------- */
+.scene {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(2rem, env(safe-area-inset-top)) max(1.75rem, env(safe-area-inset-right))
+    max(4.5rem, env(safe-area-inset-bottom)) max(1.75rem, env(safe-area-inset-left));
+  opacity: 1;
+  transition: opacity var(--fade-out) var(--ease);
+}
+
+.scene.is-leaving {
+  opacity: 0;
+}
+
+.stack {
+  width: 100%;
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* sit a little above true centre, where the eye rests */
+  margin-top: -8vh;
+}
+
+/* ---------- Fades ---------- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fade-in var(--fade) var(--ease) both;
+}
+
+.fade-in-slow {
+  animation: fade-in var(--fade-slow) var(--ease) both;
+}
+
+.fade-in-slow.delayed {
+  animation-delay: 1.2s;
+}
+
+/*
+ * Words don't just appear: they surface, rising a little as they come into
+ * focus, the way the eye finds something in low light. Only on text, never on
+ * whole scenes (a filter over a full-screen canvas would be slow).
+ */
+@keyframes surface {
+  from { opacity: 0; filter: blur(5px); translate: 0 0.4rem; }
+  60% { filter: blur(0); }
+  to { opacity: 1; filter: blur(0); translate: 0 0; }
+}
+:is(.title, .scene-line, .echo, .verse, .godis-intro, .godis-name, .godis-note, .godis-explain, .godis-answer):is(.fade-in, .fade-in-slow) {
+  animation-name: surface;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-slow.delayed {
+    animation-delay: 0s;
+  }
+}

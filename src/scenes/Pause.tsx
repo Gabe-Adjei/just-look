@@ -1,3 +1,7 @@
+// Scene 2: their answer to "Who is God?" is echoed back, held for a moment,
+// then fades, leaving a few seconds of stillness before the sky. The quiet
+// time is also used to prepare the sky and sunrise textures.
+
 import { useEffect, useRef, useState } from 'react';
 import content from '../content';
 import SkipButton from '../components/SkipButton';

@@ -1,0 +1,55 @@
+/*
+ * Typography refinements that apply across screens, and Windows high-contrast support.
+ */
+
+/* ---------- Typography refinements ---------- */
+.title,
+.scene-line,
+.godis-name,
+.hard-title,
+.feelings-heading,
+.echo {
+  text-wrap: balance;
+}
+.verse p,
+.godis-explain,
+.hard-time p,
+.hard-screen p,
+.feeling-explain {
+  text-wrap: pretty;
+}
+body {
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+
+/* ---------- Windows high contrast ---------- */
+@media (forced-colors: active) {
+  .ambient,
+  .grain,
+  .godis-shade {
+    display: none;
+  }
+  .skip,
+  .quiet-link,
+  .choice-option,
+  .feeling-chip,
+  .plan-dot,
+  .help-link,
+  .back-button,
+  .submit {
+    border: 1px solid ButtonText;
+  }
+  .answer-row::after {
+    background: CanvasText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-open { animation: none; }
+  .story-list summary::after { transition: none; }
+}
+/* the story's verse sits under the main verse, so it reads a step quieter */
+.story .small-verse p {
+  font-size: clamp(1.2rem, 4.6vw, 1.45rem);
+  color: var(--ink-soft);
+}

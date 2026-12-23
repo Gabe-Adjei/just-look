@@ -1,0 +1,439 @@
+/*
+ * The tree scene: season palettes, scenery layers, the tree's sway layers, leaf clumps, falling leaves and snow,
+ * and the words and hints shared by the tree and the sunrise.
+ */
+
+/* ---------- Tree ---------- */
+/* Daylight, lit from behind, like a tree standing in a late-afternoon field. */
+.tree-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0b0b0d;
+
+  /* the season's palette; every layer reads from these */
+  --t0: #2f6a2a; --t1: #4a8c32; --t2: #74b03e; --t3: #b2d964;
+  --sun: #fff6d8;
+  --forest-far: #86a98e; --forest-near: #4c7c40;
+  --meadow-far: #a3c45c; --meadow-near: #5a8932;
+  --mist: rgba(255, 255, 240, 0.32);
+  --particle: rgba(255, 255, 255, 0);
+  --grass: #4a7a28;
+  --color-time: 1800ms;
+}
+
+.tree-scene[data-season='1'] {
+  --t0: #b05a16; --t1: #e0861e; --t2: #f6ae36; --t3: #ffdc72;
+  --sun: #fff0c0;
+  --forest-far: #cfa77c; --forest-near: #b9692a;
+  --meadow-far: #e4c866; --meadow-near: #a8822a;
+  --mist: rgba(255, 238, 205, 0.38); --particle: #e9a02a; --grass: #9a7420;
+}
+.tree-scene[data-season='2'] {
+  --t0: #7e1d10; --t1: #b02e16; --t2: #d84c20; --t3: #f6863e;
+  --sun: #ffd9a8;
+  --forest-far: #a8786e; --forest-near: #7a3a24;
+  --meadow-far: #c29248; --meadow-near: #775024;
+  --mist: rgba(255, 215, 190, 0.3); --particle: #c4421e; --grass: #6a4a1c;
+}
+.tree-scene[data-season='3'] {
+  --t0: #6b4628; --t1: #7d5432; --t2: #8f6440; --t3: #a07450;
+  --sun: #f2f5ff;
+  --forest-far: #a2adbc; --forest-near: #737f91;
+  --meadow-far: #f3f6fa; --meadow-near: #d6dde8;
+  --mist: rgba(240, 244, 250, 0.5); --particle: #ffffff; --grass: #c3ccda;
+}
+.tree-scene[data-season='4'] {
+  --t0: #3d7a2c; --t1: #5ea23a; --t2: #8cc850; --t3: #c4e67a;
+  --sun: #fffbe6;
+  --forest-far: #93b89e; --forest-near: #5f9a4a;
+  --meadow-far: #b8d872; --meadow-near: #64983c;
+  --mist: rgba(250, 255, 240, 0.34); --particle: rgba(255, 228, 240, 0.95); --grass: #4f8a2e;
+}
+
+.tree-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 2400ms var(--ease);
+}
+.tree-bg.is-on { opacity: 1; }
+
+.tree-bg-0 { background: linear-gradient(#3f84cf, #86b9e4 42%, #d9ebe8 70%, #eef3dc); }
+.tree-bg-1 { background: linear-gradient(#468fd6, #95c3ea 42%, #f0e2bf 72%, #f7dca0); }
+.tree-bg-2 { background: linear-gradient(#36578f, #8c86aa 42%, #efb487 72%, #f5c58e); }
+.tree-bg-3 { background: linear-gradient(#73869f, #aab8c9 42%, #dde4ec 72%, #eef1f5); }
+.tree-bg-4 { background: linear-gradient(#4f9adb, #9fcdee 42%, #e6f2e6 70%, #f2f6dc); }
+
+.tree-land {
+  position: absolute;
+  /* a little wider and deeper than the screen, so the camera never shows an edge */
+  left: -40px;
+  bottom: -12px;
+  width: calc(100% + 80px);
+  height: calc(34dvh + 12px);
+  will-change: translate;
+}
+.tree-land path { transition: fill 2400ms var(--ease); }
+.forest-far { fill: var(--forest-far); opacity: 0.8; }
+.forest-near { fill: var(--forest-near); }
+.meadow-far { stop-color: var(--meadow-far); transition: stop-color 2400ms var(--ease); }
+.meadow-near { stop-color: var(--meadow-near); transition: stop-color 2400ms var(--ease); }
+
+.tree-mist {
+  will-change: translate;
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: 12dvh;
+  height: 24dvh;
+  background-color: var(--mist);
+  -webkit-mask-image: linear-gradient(transparent, #000 45%, #000 60%, transparent);
+  mask-image: linear-gradient(transparent, #000 45%, #000 60%, transparent);
+  transition: background-color 2400ms var(--ease);
+  animation: mist-drift 30s ease-in-out infinite alternate;
+}
+
+@keyframes mist-drift {
+  from { transform: translateX(-3%); }
+  to { transform: translateX(3%); }
+}
+
+.tree-area {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.using-keyboard .tree-area:focus-visible {
+  outline: 2px solid rgba(20, 20, 24, 0.6);
+  outline-offset: -10px;
+}
+
+/* the camera moves the tree as a whole; inside it, each layer sways on its own */
+.tree-depth {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: translate;
+}
+
+.tree {
+  position: absolute;
+  left: 50%;
+  bottom: 7dvh;
+  /* --tree-max (set in Tree.tsx from the crown's real width) keeps the whole crown on screen */
+  height: min(80dvh, var(--tree-max, 98vw));
+  width: auto;
+  aspect-ratio: 600 / 640;
+  transform: translateX(-50%);
+}
+
+.tree-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 96%;
+  /* the wind is set from script, frame by frame (see Tree.tsx) */
+}
+.tree-back,
+.tree-wood,
+.tree-front { will-change: transform; }
+.tree-light { mix-blend-mode: screen; }
+
+/* the light behind the tree */
+.sun-stop { stop-color: var(--sun); transition: stop-color 2400ms var(--ease); }
+.sun-glow { transition: opacity 2400ms var(--ease); }
+.rays path { opacity: 0.6; mix-blend-mode: screen; transition: opacity 2400ms var(--ease); }
+.sun-through { mix-blend-mode: screen; opacity: 0.85; transition: opacity 2400ms var(--ease); }
+.tree-scene[data-season='3'] .rays path { opacity: 0.12; }
+.tree-scene[data-season='3'] .sun-glow { opacity: 0.45; }
+.tree-scene[data-season='3'] .sun-through { opacity: 0.2; }
+
+.branches path { fill: url(#bark); transition: opacity 2400ms var(--ease); }
+/* in leaf, the small branches are hidden inside the foliage; in winter they all show */
+.branches .twig { opacity: 0; }
+.branches .limb-small { opacity: 0.35; }
+.tree-scene[data-season='3'] .branches .twig,
+.tree-scene[data-season='3'] .branches .limb-small { opacity: 1; }
+.branches .roots { fill: url(#bark); }
+.branches .fine-twigs {
+  fill: none;
+  stroke: #241a12;
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 1600ms var(--ease);
+}
+.tree-scene[data-season='3'] .branches .fine-twigs { opacity: 0.5; }
+.branches .bark-lines {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+.glints {
+  fill: var(--sun);
+  opacity: 0.75;
+  mix-blend-mode: screen;
+  transition: opacity 2000ms var(--ease);
+}
+.tree-scene[data-season='3'] .glints { opacity: 0; }
+
+.grass { fill: var(--grass); opacity: 0.7; transition: fill 2400ms var(--ease), opacity 2400ms var(--ease); }
+.tree-scene[data-season='3'] .grass { opacity: 0; }
+.grass-lit { fill: var(--sun); opacity: 0.45; mix-blend-mode: screen; transition: opacity 2400ms var(--ease); }
+.tree-scene[data-season='3'] .grass-lit { opacity: 0; }
+.tree-cast-shadow { transition: opacity 2400ms var(--ease); }
+.tree-scene[data-season='3'] .tree-cast-shadow { opacity: 0.25; }
+
+/* leaf clumps */
+.clump {
+  transform-box: fill-box;
+  transform-origin: center;
+  --o: 1;
+  transition:
+    fill var(--color-time) var(--ease) var(--d),
+    transform 2800ms cubic-bezier(0.3, 0, 0.6, 1) var(--d),
+    opacity 2400ms var(--ease) var(--d);
+}
+.clump.t0 { fill: var(--t0); }
+.clump.t1 { fill: var(--t1); }
+.clump.t2 { fill: var(--t2); }
+.clump.t3 { fill: var(--t3); }
+.clump.back { --o: 0.94; opacity: var(--o); }
+/* each mass's core: solid, in the season's deepest shade, hidden at the edges by leaves */
+.clump.mass { --o: 0.95; }
+
+/* late autumn: some clumps already letting go; winter: all of them */
+.tree-scene[data-season='2'] .clump.early,
+.tree-scene[data-season='3'] .clump {
+  /* drifting down and turning as they go, not sliding straight */
+  transform: translate(var(--dx), var(--dy)) rotate(var(--r, 0deg)) scale(0.55);
+  opacity: 0;
+}
+
+/* spring: new leaves unfurl where the old ones were */
+.tree-scene[data-season='4'] .clump {
+  animation: leaf-grow 2000ms var(--ease) var(--d) both;
+}
+
+@keyframes leaf-grow {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: var(--o); }
+}
+
+/* fallen leaves gather on the grass through autumn, and are gone under the snow */
+.gl {
+  opacity: 0;
+  transition: opacity 2000ms var(--ease) var(--d), fill var(--color-time) var(--ease);
+}
+.gl.t0 { fill: var(--t0); }
+.gl.t1 { fill: var(--t1); }
+.gl.t2 { fill: var(--t2); }
+.gl.t3 { fill: var(--t3); }
+.tree-scene[data-season='1'] .gl.t2,
+.tree-scene[data-season='1'] .gl.t3,
+.tree-scene[data-season='2'] .gl {
+  opacity: 0.9;
+}
+
+/* drifting particles: leaves in autumn, snow in winter, blossom in spring */
+.particles {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: translate;
+}
+
+/*
+ * Three motions, one per element, so each can be smooth on its own: the outer
+ * span falls at a steady rate, the middle one swings side to side like a
+ * pendulum (slowing at each turn), and the inner one tumbles in perspective.
+ */
+.particle {
+  position: absolute;
+  top: -5%;
+  opacity: 0;
+  filter: blur(var(--blur, 0px));
+  will-change: transform, opacity;
+  animation-name: none;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.particle-swing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: 40px;
+  animation: none;
+}
+.tree-scene[data-season='1'] .particle:nth-child(2n) .particle-swing,
+.tree-scene[data-season='2'] .particle .particle-swing,
+.tree-scene[data-season='3'] .particle .particle-swing,
+.tree-scene[data-season='4'] .particle:nth-child(3n) .particle-swing {
+  animation: swing calc(var(--spin) * 2.4) ease-in-out var(--spin-delay) infinite alternate;
+}
+
+@keyframes swing {
+  from { transform: translateX(calc(var(--sway) * -0.5)); }
+  to { transform: translateX(calc(var(--sway) * 0.5)); }
+}
+
+.particle-body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--particle);
+  animation: none;
+}
+
+.tree-scene[data-season='1'] .particle:nth-child(2n),
+.tree-scene[data-season='2'] .particle {
+  animation-name: drift-fall;
+}
+.tree-scene[data-season='1'] .particle:nth-child(2n) .particle-body,
+.tree-scene[data-season='2'] .particle .particle-body {
+  border-radius: 0 70% 0 70%;
+  /* a leaf's two faces: the underside is paler */
+  background: linear-gradient(135deg, var(--particle) 45%, color-mix(in srgb, var(--particle), #fff 30%));
+  animation: tumble var(--spin) linear var(--spin-delay) infinite;
+}
+.tree-scene[data-season='3'] .particle {
+  animation-name: drift-fall;
+}
+.tree-scene[data-season='3'] .particle-body {
+  box-shadow: 0 0 2px rgba(80, 90, 110, 0.35);
+}
+.tree-scene[data-season='4'] .particle:nth-child(3n) {
+  animation-name: drift-float;
+}
+.tree-scene[data-season='4'] .particle:nth-child(3n) .particle-body {
+  border-radius: 60% 0 60% 0;
+  animation: tumble calc(var(--spin) * 1.6) linear var(--spin-delay) infinite;
+}
+
+/* turning over and over on more than one axis, so it goes edge-on and back */
+@keyframes tumble {
+  0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
+  50% { transform: rotateX(180deg) rotateY(70deg) rotateZ(120deg); }
+  100% { transform: rotateX(360deg) rotateY(0) rotateZ(240deg); }
+}
+
+/* the fall itself is steady; the swing above gives it its drift */
+@keyframes drift-fall {
+  0% { transform: translateY(0); opacity: 0; }
+  8% { opacity: var(--alpha); }
+  92% { opacity: var(--alpha); }
+  100% { transform: translateY(112vh); opacity: 0; }
+}
+
+@keyframes drift-float {
+  0% { transform: translateY(30vh); opacity: 0; }
+  25% { opacity: calc(var(--alpha) * 0.9); }
+  75% { opacity: calc(var(--alpha) * 0.6); }
+  100% { transform: translateY(70vh); opacity: 0; }
+}
+
+/* words over a bright sky: dark ink on a soft pale wash */
+.tree-scene .scene-line {
+  color: #1c1a17;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.32) 60%, transparent);
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.75);
+}
+.tree-scene .hint-text {
+  color: #1f1c18;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 2px rgba(255, 255, 255, 0.9);
+}
+.tree-scene .swipe-hint {
+  top: auto;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  gap: 0.9rem;
+}
+.tree-scene .swipe-hint-dot {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.22), 0 0 16px 5px rgba(255, 255, 255, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* no wind, no falling, no particles: leaves simply fade, colors still change */
+  .tree-layer,
+  .tree-mist,
+  .tree-scene[data-season='4'] .clump {
+    animation: none;
+  }
+  .clump {
+    transition: fill var(--color-time) var(--ease), opacity 1200ms var(--ease);
+  }
+  .tree-scene[data-season='2'] .clump.early,
+  .tree-scene[data-season='3'] .clump {
+    transform: none;
+  }
+  .particles { display: none; }
+  .tree-bg,
+  .tree-land path { transition-duration: 1ms; }
+}
+
+.tree-words,
+.sunrise-words {
+  position: absolute;
+  left: 50%;
+  width: min(90vw, 34rem);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.tree-words { top: max(6dvh, env(safe-area-inset-top)); }
+
+.tree-words button,
+.sunrise-words button {
+  pointer-events: auto;
+}
+
+/* swipe hint: a light gliding sideways */
+.swipe-hint,
+.hold-hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  pointer-events: none;
+  animation: fade-in var(--fade-slow) var(--ease) both;
+}
+
+.swipe-hint { top: 14dvh; }
+
+.swipe-hint-dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: rgba(255, 248, 235, 0.9);
+  box-shadow: 0 0 18px 6px rgba(255, 236, 210, 0.3);
+  animation: swipe-glide 2.8s var(--ease) infinite;
+}
+
+@keyframes swipe-glide {
+  0% { transform: translateX(3.5rem); opacity: 0; }
+  25% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateX(-3.5rem); opacity: 0; }
+}

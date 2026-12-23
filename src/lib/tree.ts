@@ -33,6 +33,8 @@ export type Clump = {
 
 /** One billowing mass of foliage: a dark solid core under its leaves. */
 export type Mass = {
+  /** its outline: lobed and uneven, never a clean oval */
+  d: string;
   tone: 0 | 1 | 2 | 3;
   cx: number;
   cy: number;
@@ -58,20 +60,21 @@ export type TreeShape = {
   clumps: Clump[];
   masses: Mass[];
   ground: GroundLeaf[];
+  /** how far the leaves reach left and right, in viewBox units (they can pass its edges) */
+  span: [number, number];
 };
 
 export const GROUND_Y = 616;
 /** Where the sun sits behind the tree, low in the crown (as in late-afternoon backlight). */
 export const SUN = { x: 330, y: 430 };
 
-// The crown grows inside this oval, which gives it its rounded shape.
-const CROWN = { cx: 300, cy: 262, rx: 222, ry: 205 };
+// The crown grows inside an oval, which gives it its rounded shape: broad and
+// spreading, like an oak in a field, or (`upright` 1) narrower and taller, like
+// a lime or a beech, for tall narrow screens where a broad crown can't fit.
+const crownFor = (upright: number) => ({ cx: 300, cy: 262 - 20 * upright, rx: 222 - 80 * upright, ry: 205 + 40 * upright });
 const MAX_DEPTH = 6;
 
 const f = (n: number) => n.toFixed(1);
-
-const insideCrown = (x: number, y: number) =>
-  ((x - CROWN.cx) / CROWN.rx) ** 2 + ((y - CROWN.cy) / CROWN.ry) ** 2 <= 1;
 
 /** A tapered, gently curved branch outline. */
 function limbPath(x1: number, y1: number, x2: number, y2: number, w1: number, w2: number, bend: number) {
@@ -91,7 +94,12 @@ function limbPath(x1: number, y1: number, x2: number, y2: number, w1: number, w2
   );
 }
 
-export function buildTree(seed = 8): TreeShape {
+export function buildTree(seed = 8, upright = 0): TreeShape {
+  const CROWN = crownFor(upright);
+  const insideCrown = (x: number, y: number) =>
+    ((x - CROWN.cx) / CROWN.rx) ** 2 + ((y - CROWN.cy) / CROWN.ry) ** 2 <= 1;
+  // an upright tree's limbs climb more steeply, so they still reach its edge
+  const splay = 1 - 0.3 * upright;
   const rand = seededRandom(seed);
   const branches: { d: string; w: number; depth: number }[] = [];
   const anchors: { x: number; y: number; depth: number }[] = [];
@@ -134,11 +142,11 @@ export function buildTree(seed = 8): TreeShape {
 
     if (depth === 0) {
       // the trunk opens into a few great limbs, wide like an oak
-      const limbs = [-0.62, -0.18, 0.26, 0.66];
+      const limbs = [-0.62, -0.18, 0.26, 0.66].map((l) => l * splay);
       for (const l of limbs) grow(x2, y2, angle + l + (rand() - 0.5) * 0.15, len * (0.82 + rand() * 0.15), w2 * 0.82, 1);
       return;
     }
-    const spread = 0.34 + rand() * 0.26;
+    const spread = (0.34 + rand() * 0.26) * (1 - 0.18 * upright);
     const up = (a: number) => a * 0.92 + (-Math.PI / 2) * 0.08;
     const next = () => len * (0.72 + rand() * 0.12);
     grow(x2, y2, up(angle - spread), next(), w2, depth + 1);
@@ -180,11 +188,15 @@ export function buildTree(seed = 8): TreeShape {
   const centres = anchors
     .filter((a) => a.depth >= 1 && a.depth <= 3)
     .map((a) => ({
-      x: a.x + (a.depth === 1 ? Math.sign(a.x - 300) * 26 : 0),
+      x: a.x + (a.depth === 1 ? Math.sign(a.x - 300) * 26 * (1 - upright) : 0),
       y: a.y - (a.depth === 3 ? 22 : a.depth === 2 ? 30 : 8),
-      r: a.depth === 3 ? 78 + rand() * 22 : a.depth === 2 ? 72 + rand() * 18 : 74 + rand() * 14,
+      // an upright crown is built of smaller masses, kept within its narrower oval
+      r: (a.depth === 3 ? 78 + rand() * 22 : a.depth === 2 ? 72 + rand() * 18 : 74 + rand() * 14) * (1 - 0.22 * upright),
     }))
-    .map((m) => ({ ...m, x: Math.max(26 + m.r * 0.8, Math.min(574 - m.r * 0.8, m.x)), y: Math.max(16 + m.r * 0.7, m.y) }));
+    .map((m) => {
+      const half = CROWN.rx - m.r * (0.15 + 0.35 * upright);
+      return { ...m, x: Math.max(26 + m.r * 0.8, 300 - half, Math.min(574 - m.r * 0.8, 300 + half, m.x)), y: Math.max(16 + m.r * 0.7, m.y) };
+    });
 
   /** Which mass a point belongs to (the one it's deepest inside), and how deep. */
   const massAt = (x: number, y: number) => {
@@ -227,10 +239,43 @@ export function buildTree(seed = 8): TreeShape {
   // back to front within each layer
   clumps.sort((a, b) => (a.layer === b.layer ? 0 : a.layer === 'back' ? -1 : 1));
 
-  // under each clump, a small solid core one shade deeper, so the crown reads as dense
+  // Under each clump, a solid core one shade deeper, so the crown reads as
+  // dense. Its edge is lobed and uneven, and it sits a little inside the
+  // clump's leaves, so the crown's outline is made of leaves, not of discs.
+  const blob = (cx: number, cy: number, r: number) => {
+    const n = 9;
+    const pts = Array.from({ length: n }, (_, i) => {
+      const a = (i / n) * Math.PI * 2 + rand() * 0.4;
+      const k = 0.74 + rand() * 0.28;
+      return [cx + Math.cos(a) * r * k, cy + Math.sin(a) * r * k * 0.84];
+    });
+    // a smooth closed curve through the midpoints, with the points as controls
+    const mid = (i: number) => {
+      const a = pts[i % n];
+      const b = pts[(i + 1) % n];
+      return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    };
+    let d = `M${f(mid(0)[0])} ${f(mid(0)[1])}`;
+    for (let i = 1; i <= n; i++) {
+      const c = pts[i % n];
+      const m = mid(i);
+      d += `Q${f(c[0])} ${f(c[1])} ${f(m[0])} ${f(m[1])}`;
+    }
+    return `${d}Z`;
+  };
   const masses: Mass[] = clumps
     .filter((c) => c.r > 18)
-    .map((c) => ({ cx: c.cx, cy: c.cy, r: c.r * 0.82, delay: c.delay, dx: c.dx, dy: c.dy, early: c.early, tone: Math.max(0, c.tone - 1) as Clump['tone'] }));
+    .map((c) => ({
+      d: blob(c.cx, c.cy, c.r * 0.92),
+      cx: c.cx,
+      cy: c.cy,
+      r: c.r * 0.92,
+      delay: c.delay,
+      dx: c.dx,
+      dy: c.dy,
+      early: c.early,
+      tone: Math.max(0, c.tone - 1) as Clump['tone'],
+    }));
 
   // Fallen leaves on the grass around the trunk (seen in autumn).
   const ground: GroundLeaf[] = Array.from({ length: 140 }, () => {
@@ -297,5 +342,13 @@ export function buildTree(seed = 8): TreeShape {
     glints += `M${f(x - ux)} ${f(y - uy)}Q${f(x - uy * 0.7)} ${f(y + ux * 0.7)} ${f(x + ux)} ${f(y + uy)}Q${f(x + uy * 0.7)} ${f(y - ux * 0.7)} ${f(x - ux)} ${f(y - uy)}Z`;
   }
 
-  return { branches, clumps, masses, ground, roots, bark, glints, fine };
+  // a leaf reaches about 8 units past its clump's radius
+  let left = 300;
+  let right = 300;
+  for (const c of clumps) {
+    left = Math.min(left, c.cx - c.r - 8);
+    right = Math.max(right, c.cx + c.r + 8);
+  }
+
+  return { branches, clumps, masses, ground, roots, bark, glints, fine, span: [left, right] };
 }

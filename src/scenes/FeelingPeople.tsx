@@ -1,3 +1,10 @@
+// People from the Bible who felt what they're feeling, each in a few plain
+// lines with a verse and a link to read the whole story.
+// Part of the hard-time area. The screens there, and how back works:
+//   HardTime (hub)  ->  Feeling  ->  FeelingVerse | FeelingPeople | Plans
+//                   ->  Stories | Plans
+// Each screen's "back" goes one step up this map (see parentOf in state.ts).
+
 import content from '../content';
 import BackLink from '../components/BackLink';
 import CrossLinks from '../components/CrossLinks';

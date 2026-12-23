@@ -1,3 +1,12 @@
+// The app shell. It owns the state machine (state.ts), decides which scene is
+// on screen, and handles everything between scenes:
+//   - the cross-fade (the old scene fades out before the new one mounts)
+//   - browser history, so the back button steps back one screen at a time
+//   - bookmarked reading weeks (#week/<plan>/<day>)
+//   - the live region that announces each scene to screen readers
+//   - which scenes get the quiet starry backdrop
+// Scenes never talk to each other; they call the callbacks App gives them.
+
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { BRANCH, QUICK, initialState, parentOf, reducer, type Scene, type State } from './state';
 import { useReducedMotion } from './hooks/useReducedMotion';

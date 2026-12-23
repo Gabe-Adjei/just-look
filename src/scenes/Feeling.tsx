@@ -1,3 +1,10 @@
+// One feeling, named back to them with a word of encouragement, and three
+// ways to stay with it: a verse, people who went through it, or a week.
+// Part of the hard-time area. The screens there, and how back works:
+//   HardTime (hub)  ->  Feeling  ->  FeelingVerse | FeelingPeople | Plans
+//                   ->  Stories | Plans
+// Each screen's "back" goes one step up this map (see parentOf in state.ts).
+
 import content from '../content';
 import BackLink from '../components/BackLink';
 import ScreenHeading from '../components/ScreenHeading';

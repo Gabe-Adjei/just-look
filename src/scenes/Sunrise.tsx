@@ -1,8 +1,14 @@
+// Scene 5: holding (a finger, the mouse, or Space) brings the sun up over the
+// lake; letting go stops it. The picture itself is drawn by lib/sunrise.ts.
+// The same scene, with quiet=true, is "Sit with the sunrise": no words, no
+// skip, just a way back, starting from wherever they last left the sun.
+
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import content from '../content';
 import SkipButton from '../components/SkipButton';
 import { useIdleHint } from '../hooks/useIdleHint';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { Camera } from '../lib/camera';
 import { SunriseScene } from '../lib/sunrise';
 import { getSunrise, saveSunrise } from '../memory';
 
@@ -30,6 +36,7 @@ export default function Sunrise({ announce, onDone, quiet = false, onBack }: Pro
   const areaRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<SunriseScene | null>(null);
+  const camera = useRef(new Camera());
   const [startAt] = useState(() => (quiet ? getSunrise() : 0));
   const progress = useRef(startAt);
   const holdCount = useRef(0); // pointers and keys currently holding
@@ -83,7 +90,7 @@ export default function Sunrise({ announce, onDone, quiet = false, onBack }: Pro
     );
   };
 
-  // One loop, about 30 fps: the light rises while held, and the water, clouds
+  // One loop, at the screen's rate: the light rises while held, and the water, clouds
   // and reeds keep moving gently. With reduced motion, the scene stays still
   // except for the light itself.
   useEffect(() => {
@@ -104,9 +111,11 @@ export default function Sunrise({ announce, onDone, quiet = false, onBack }: Pro
       }
       const changed = progress.current !== before;
       if (reduced && !changed) return;
-      if (!changed && now - lastDraw < 33) return;
+      // every frame: the camera pans the whole scene, and 30 fps shows as judder
+      if (!changed && now - lastDraw < 12) return;
       lastDraw = now;
-      sceneRef.current?.draw(progress.current, reduced ? frozenTime : now / 1000);
+      if (!reduced) camera.current.update(now / 1000, dt);
+      sceneRef.current?.draw(progress.current, reduced ? frozenTime : now / 1000, camera.current);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
@@ -161,6 +170,8 @@ export default function Sunrise({ announce, onDone, quiet = false, onBack }: Pro
           e.currentTarget.setPointerCapture(e.pointerId);
           press();
         }}
+        onPointerMove={(e) => camera.current.aim(e, e.currentTarget.getBoundingClientRect())}
+        onPointerLeave={() => camera.current.release()}
         onPointerUp={release}
         onPointerCancel={release}
         onKeyDown={onKeyDown}

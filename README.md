@@ -29,6 +29,8 @@ All text lives in [`src/content.json`](src/content.json). That includes every li
 
 ## How it's put together
 
+For a fuller guide to working on the code (where things live, and how to add a feeling, a reading week or a story), see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 - [`src/state.ts`](src/state.ts) is a small state machine with one scene at a time, plus the answers. Everything is kept in memory only.
 - [`src/scenes/`](src/scenes/) holds one component per scene.
 - After the three choices, each screen gets its own browser history entry, so the phone's back button steps back one screen. The opening sequence (question to choices) never adds entries, so back can't land in the middle of a timed scene.
@@ -41,8 +43,10 @@ All text lives in [`src/content.json`](src/content.json). That includes every li
 - [`src/lib/feelings.ts`](src/lib/feelings.ts) matches what someone types to a feeling or faith state. It quietly checks a short list of crisis phrases first ("I want to die" and so on). Only those bring up help numbers; they appear nowhere else on the site.
 - [`src/lib/`](src/lib/) holds the drawing:
   - `skyPainter.ts` is the painted sky (canvas).
-  - `tree.ts` builds the tree's shape (drawn with SVG in `scenes/Tree.tsx`).
+  - `tree.ts` builds the tree's shape. `treeScenery.ts` makes the forest, grass, falling leaves and wind, and `components/TreeArt.tsx` draws the tree as SVG layers.
   - `sunrise.ts` is the lake sunrise (canvas).
+  - `camera.ts` is the slow drifting camera that gives the scenes depth, and `twinkle.ts` is how every star twinkles.
+- [`src/styles/`](src/styles/) has one stylesheet per part of the site, loaded in order by [`src/styles.css`](src/styles.css).
 - [`src/memory.ts`](src/memory.ts) keeps the painted sky and how far the sun rose, so later screens can show them again. A reload forgets them.
 
 ## Privacy
@@ -61,7 +65,7 @@ The production build includes a Content Security Policy (see `vite.config.ts`). 
   - Sunrise: hold Space.
   - Sitting with the sunrise, and the hard-time screens: Escape to go back.
 - Screen readers get instructions and announcements for each scene.
-- `prefers-reduced-motion` turns off drifting, swaying, falling and fades. The pauses keep their length.
+- `prefers-reduced-motion` turns off the drifting camera (parallax), swaying, falling and fades. The pauses keep their length.
 - Text keeps readable contrast over every background. Windows high-contrast mode is supported.
 
 ## Testing shortcuts (dev server only)

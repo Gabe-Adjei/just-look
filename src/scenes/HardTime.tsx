@@ -1,3 +1,9 @@
+// The hard-time hub: where are they with God, or what are they carrying?
+// Part of the hard-time area. The screens there, and how back works:
+//   HardTime (hub)  ->  Feeling  ->  FeelingVerse | FeelingPeople | Plans
+//                   ->  Stories | Plans
+// Each screen's "back" goes one step up this map (see parentOf in state.ts).
+
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import content from '../content';
 import ScreenHeading from '../components/ScreenHeading';

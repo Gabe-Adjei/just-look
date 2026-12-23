@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { getSunrise } from '../memory';
+import { Camera } from '../lib/camera';
 import { SunriseScene } from '../lib/sunrise';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
@@ -37,6 +38,9 @@ export default function SunriseBackdrop({ rise }: Props) {
     let last = performance.now();
     let lastDraw = 0;
     const still = performance.now() / 1000;
+    // behind words the camera only drifts, and only half as far
+    const camera = new Camera();
+    const cam = { x: 0, y: 0 };
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
       const dt = (now - last) / 1000;
@@ -49,7 +53,12 @@ export default function SunriseBackdrop({ rise }: Props) {
       if (reduced && !changed) return;
       if (!changed && now - lastDraw < 33) return;
       lastDraw = now;
-      scene.draw(progress, reduced ? still : now / 1000);
+      if (!reduced) {
+        camera.update(now / 1000, dt);
+        cam.x = camera.x * 0.5;
+        cam.y = camera.y * 0.5;
+      }
+      scene.draw(progress, reduced ? still : now / 1000, cam);
     };
     raf = requestAnimationFrame(loop);
     return () => {

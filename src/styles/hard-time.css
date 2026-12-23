@@ -1,0 +1,260 @@
+/*
+ * The hard-time hub, the feeling input and chips, and the story list.
+ */
+
+/* ---------- Hard time ---------- */
+.hard-time,
+.hard-screen {
+  width: 100%;
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 3rem 0 2rem;
+  font-size: clamp(1.15rem, 4.4vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.hard-time p,
+.hard-screen p {
+  margin: 0 0 1.1rem;
+}
+
+.hard-title {
+  margin: 0 0 1.75rem;
+  font-weight: 400;
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.15;
+  color: var(--ink);
+  outline: none;
+}
+
+.help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* real, easy-to-hit actions: these are the most important things on the page */
+.help-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.25rem;
+  border: 1px solid rgba(232, 228, 220, 0.4);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
+}
+.help-link:hover,
+.help-link:focus-visible {
+  background: rgba(232, 228, 220, 0.08);
+  border-color: rgba(232, 228, 220, 0.7);
+}
+
+.hard-links {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: -1rem;
+}
+
+/* ---------- Feelings ---------- */
+.feelings {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(232, 228, 220, 0.14);
+}
+
+.feelings-heading {
+  margin: 0 0 1rem;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 6vw, 1.9rem);
+  color: var(--ink);
+}
+
+.feelings-form {
+  margin-bottom: 1.5rem;
+}
+
+.feelings-input {
+  text-align: left;
+  padding-left: 0;
+  font-size: clamp(1.3rem, 5vw, 1.6rem);
+}
+
+.feeling-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.feeling-chip {
+  min-height: 2.75rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid rgba(232, 228, 220, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: color 400ms var(--ease), border-color 400ms var(--ease), background-color 400ms var(--ease);
+}
+.feeling-chip:hover,
+.feeling-chip:focus-visible {
+  color: var(--ink);
+  border-color: rgba(232, 228, 220, 0.55);
+  background: rgba(232, 228, 220, 0.05);
+}
+
+.feeling-result {
+  margin-top: 2.5rem;
+  padding: 2rem 0 0.5rem;
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.small-verse p {
+  font-size: clamp(1.35rem, 5.2vw, 1.7rem);
+}
+.small-verse footer {
+  margin-top: 0.6rem;
+}
+
+.feeling-explain {
+  margin: 0 !important;
+  color: var(--ink-soft);
+}
+
+.feeling-result .chapter-link,
+.feeling-result .another {
+  padding-left: 0;
+}
+
+/* ---------- Stories ---------- */
+.story-label {
+  margin: 0 !important;
+  font-size: 0.95rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--ink-quiet);
+}
+.story-title {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(1.3rem, 5vw, 1.5rem);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.story-sub {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.story-text {
+  margin: 0 !important;
+}
+.story .chapter-link {
+  padding-left: 0;
+}
+.story-passage {
+  color: var(--ink-quiet);
+}
+
+.stories {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(232, 228, 220, 0.14);
+}
+.stories-intro {
+  color: var(--ink-quiet);
+}
+.story-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+.story-list > li {
+  border-bottom: 1px solid rgba(232, 228, 220, 0.1);
+}
+.story-list summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 4px;
+}
+.story-list summary::-webkit-details-marker {
+  display: none;
+}
+.story-list summary::after {
+  content: '+';
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--ink-quiet);
+  transition: transform 500ms var(--ease);
+}
+.story-list details[open] > summary::after {
+  transform: rotate(45deg);
+}
+.story-list .story-title {
+  grid-column: 1;
+  font-size: clamp(1.2rem, 4.6vw, 1.35rem);
+}
+.story-list .story-sub {
+  grid-column: 1;
+  font-size: 1.05rem;
+}
+.story-list .story-feelings {
+  grid-column: 1;
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-quiet);
+}
+.story-list summary:hover .story-title {
+  color: var(--ink);
+}
+.story-open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.25rem 0 1.75rem;
+  animation: story-in 900ms var(--ease) both;
+}
+@keyframes story-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+.crisis {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.crisis-message {
+  color: var(--ink);
+  font-size: clamp(1.3rem, 5vw, 1.5rem);
+  line-height: 1.45;
+}
+.crisis .small-verse {
+  margin-top: 1rem;
+}
+
+.inline-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}

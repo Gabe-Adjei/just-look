@@ -1,0 +1,185 @@
+/*
+ * The first screens: the question "Who is God?", the pause that echoes the answer, the placeholder, and the Skip button.
+ */
+
+/* ---------- Question ---------- */
+.title {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 9vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+}
+
+.answer-form {
+  width: 100%;
+  margin-top: clamp(2.5rem, 8vh, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-slow) var(--ease), visibility 0s linear var(--fade-slow);
+}
+
+.answer-form.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-slow) var(--ease), visibility 0s;
+}
+
+.answer-row {
+  position: relative;
+  width: 100%;
+}
+
+/* the underline, which breathes softly as an idle hint */
+.answer-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+  transition: background-color 600ms var(--ease);
+}
+
+.answer-row:focus-within::after {
+  background: rgba(232, 228, 220, 0.5);
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.answer-row.hint::after {
+  animation: breathe 3.2s var(--ease) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* a still hint instead of a moving one */
+  .answer-row.hint::after {
+    animation: none;
+    background: rgba(232, 228, 220, 0.7);
+  }
+}
+
+.answer-input {
+  width: 100%;
+  padding: 0.4rem 2.5rem 0.6rem;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-size: clamp(1.5rem, 5.5vw, 1.9rem);
+  caret-color: var(--ink);
+  outline: none; /* the underline above is the focus indicator */
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.answer-input::placeholder {
+  color: var(--ink-quiet);
+  font-style: italic;
+}
+
+.submit {
+  position: absolute;
+  right: 0;
+  bottom: 0.35rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.5rem;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 800ms var(--ease), color 300ms var(--ease);
+}
+
+.submit.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.submit:hover {
+  color: var(--ink);
+}
+
+.quiet-link {
+  border: 0;
+  background: transparent;
+  padding: 0.75rem 1rem; /* comfortable 44px touch target */
+  color: var(--ink-quiet);
+  font-size: 1.125rem;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: color 400ms var(--ease);
+}
+
+.quiet-link:hover {
+  color: var(--ink-soft);
+}
+
+/* ---------- Pause ---------- */
+.echo {
+  max-width: 30ch;
+  margin: -8vh 0 0;
+  text-align: center;
+  font-size: clamp(1.75rem, 7vw, 2.75rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.echo-text {
+  display: inline-block;
+  transition:
+    opacity var(--echo-fade) var(--ease),
+    filter var(--echo-fade) var(--ease),
+    translate var(--echo-fade) var(--ease);
+}
+
+.echo.is-quiet {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* their answer lifts and dissolves, like breath fading from glass */
+.echo-text.is-fading {
+  opacity: 0;
+  filter: blur(6px);
+  translate: 0 -0.5rem;
+}
+
+/* ---------- Placeholder ---------- */
+.line {
+  margin: 0 0 2rem;
+  font-size: clamp(1.5rem, 6vw, 2.25rem);
+  line-height: 1.3;
+  outline: none;
+}
+
+/* ---------- Skip ---------- */
+.skip {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  border: 0;
+  background: transparent;
+  padding: 0.75rem 1rem;
+  color: var(--ink-quiet);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 400ms var(--ease);
+}
+
+.skip:hover {
+  color: var(--ink-soft);
+}

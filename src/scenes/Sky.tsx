@@ -1,3 +1,8 @@
+// Scene 3: painting the sky. Dragging (or the arrow keys) lays down colour;
+// once enough of the sky is touched and they let go, a line appears. The
+// painting itself is done by lib/skyPainter.ts; this file handles input,
+// timing and the words.
+
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import content from '../content';
 import SkipButton from '../components/SkipButton';
@@ -68,19 +73,22 @@ export default function Sky({ onDone, announce }: Props) {
     };
   }, []);
 
-  // Drawing loop, about 30 fps. The paint drifts on its own unless motion is reduced;
-  // then it only redraws after a stroke.
+  // Drawing loop. A stroke shows on the very next frame, so painting keeps up
+  // with the finger; the slow drift of the paint steps about 30 times a second,
+  // as it always has. With reduced motion it only redraws after a stroke.
   useEffect(() => {
     let raf = 0;
-    let last = 0;
+    let lastFlow = 0;
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (now - last < 33) return;
-      last = now;
       const painter = painterRef.current;
       if (!painter) return;
-      if (!reduced) painter.flow(now);
-      if (painter.dirty || !reduced) painter.render();
+      if (!reduced && now - lastFlow >= 33) {
+        lastFlow = now;
+        painter.flow(now);
+      }
+      // (the drift marks it dirty each step; a stroke marks it dirty at once)
+      if (painter.dirty) painter.render();
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);

@@ -1,0 +1,243 @@
+/*
+ * The "God is..." pages: one trait at a time, its verse, and the end screen.
+ */
+
+/* ---------- God is ---------- */
+.godis {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation: fade-in var(--fade-slow) var(--ease) both;
+}
+
+/* each trait gets its own quiet light, never decoration */
+.godis-glow {
+  --glow: rgba(120, 140, 200, 0.16);
+  --glow-at: 50% 38%;
+  background:
+    radial-gradient(ellipse 80% 55% at var(--glow-at), var(--glow), transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 110%, rgba(255, 255, 255, 0.03), transparent 70%);
+}
+.trait-1 .godis-glow { --glow: rgba(214, 110, 120, 0.2); }
+.trait-2 .godis-glow { --glow: rgba(120, 160, 200, 0.18); --glow-at: 30% 35%; }
+.trait-3 .godis-glow { --glow: rgba(230, 170, 110, 0.18); --glow-at: 50% 70%; }
+.trait-4 .godis-glow { --glow: rgba(200, 170, 120, 0.17); --glow-at: 70% 30%; }
+.trait-6 .godis-glow { --glow: rgba(255, 245, 225, 0.14); --glow-at: 50% 25%; }
+.trait-7 .godis-glow { --glow: rgba(150, 170, 150, 0.16); --glow-at: 40% 60%; }
+.trait-8 .godis-glow { --glow: rgba(240, 180, 110, 0.2); --glow-at: 50% 80%; }
+.trait-9 .godis-glow { --glow: rgba(200, 190, 240, 0.18); --glow-at: 50% 45%; }
+
+/* over a painted sky or a bright morning, words get a deep, soft shade */
+.godis-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 45% at 50% 48%, rgba(6, 6, 10, 0.55), rgba(6, 6, 10, 0.15) 75%);
+  opacity: 0;
+  transition: opacity 1600ms var(--ease);
+}
+.trait-0 .godis-shade,
+.trait-5 .godis-shade {
+  opacity: 1;
+}
+.godis.is-revealed .godis-shade {
+  opacity: 1;
+  background: rgba(6, 6, 10, 0.68);
+}
+/* over their sky and sunrise, shade only where the words are, so the picture still shows */
+.godis.is-revealed.trait-0 .godis-shade,
+.godis.is-revealed.trait-5 .godis-shade {
+  background: radial-gradient(ellipse 70% 52% at 50% 50%, rgba(6, 6, 10, 0.74), rgba(6, 6, 10, 0.5) 55%, rgba(6, 6, 10, 0.12) 100%);
+}
+
+.godis-body {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  display: grid;
+  place-items: center;
+  padding: max(3.5rem, env(safe-area-inset-top)) 1.5rem max(5rem, env(safe-area-inset-bottom));
+  transition: opacity 900ms var(--ease);
+}
+.godis-body.is-leaving {
+  opacity: 0;
+}
+
+.godis-reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 2rem;
+  -webkit-tap-highlight-color: transparent;
+}
+.godis-reveal:focus-visible {
+  outline: none;
+}
+.using-keyboard .godis-reveal:focus-visible {
+  outline: 1px solid var(--ink-soft);
+  outline-offset: -12px;
+}
+
+.godis-intro {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+.godis-name {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 11vw, 4.75rem);
+  line-height: 1.08;
+  text-align: center;
+  color: #fbf8f2;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+.godis-name.is-small {
+  font-size: clamp(2rem, 8vw, 3rem);
+  margin-bottom: 1.75rem;
+}
+
+.godis-revealed {
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  outline: none;
+}
+
+.verse {
+  margin: 0;
+  padding: 0;
+}
+.verse p {
+  margin: 0;
+  font-size: clamp(1.4rem, 5.4vw, 1.85rem);
+  line-height: 1.42;
+  color: #fbf8f2;
+}
+.verse-continues {
+  color: var(--ink-soft);
+}
+.verse footer {
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+.verse cite {
+  font-style: normal;
+}
+.verse-translation {
+  color: var(--ink-quiet);
+}
+
+.godis-note {
+  margin: 0.9rem 0 0;
+  color: var(--ink-quiet);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.godis-explain {
+  margin: 2rem 0 0;
+  max-width: 28rem;
+  color: var(--ink-soft);
+  font-size: clamp(1.15rem, 4.2vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.godis-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.quiet-link.chapter-link {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: rgba(232, 228, 220, 0.35);
+}
+.quiet-link.godis-next {
+  color: var(--ink);
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+
+.godis-count {
+  position: absolute;
+  top: max(1.25rem, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  color: var(--ink-quiet);
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.godis-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20dvh;
+  text-align: center;
+  pointer-events: none;
+  animation: fade-in var(--fade-slow) var(--ease) both;
+}
+
+.godis .skip {
+  color: #f3efe7;
+  background: rgba(8, 8, 12, 0.5);
+  border-radius: 999px;
+  padding: 0.6rem 1.25rem;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.godis-end {
+  margin-top: 0;
+}
+.godis-answer {
+  margin: 1.75rem 0 0;
+  max-width: 30ch;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: clamp(1.3rem, 5vw, 1.7rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.godis-end-links {
+  margin-top: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}

@@ -1,0 +1,154 @@
+/*
+ * The screens inside the hard-time area (a feeling, its verse, its people), and the faith-first layout.
+ */
+
+/* ---------- Feeling screens ---------- */
+.path-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  margin-left: 0;
+}
+.path-row .chapter-link {
+  padding-left: 0;
+}
+.path-more {
+  padding-left: 0;
+}
+.path-intro {
+  margin: 0 !important;
+  color: var(--ink-quiet);
+}
+.path-story {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(232, 228, 220, 0.1);
+}
+/* ---------- Screens inside the hard-time area ---------- */
+/* a lighter, quicker fade between these short screens (LEAVE_QUICK_MS in App.tsx) */
+.scene-quick {
+  --fade-out: 700ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-quick { --fade-out: 1ms; }
+}
+.hard-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.back-link {
+  margin: 0 0 1.5rem -1rem;
+  font-size: 1.05rem;
+}
+.screen-small-title {
+  font-size: clamp(1.7rem, 6.6vw, 2.2rem);
+}
+.feeling-screen .hard-title {
+  font-size: clamp(2.6rem, 11vw, 3.6rem);
+  margin-bottom: 0.5rem;
+}
+.feeling-question {
+  color: var(--ink-quiet);
+  font-style: italic;
+  margin-bottom: 1.75rem !important;
+}
+.feeling-options {
+  align-items: flex-start;
+  gap: clamp(0.75rem, 3vh, 1.5rem);
+  margin-bottom: 2rem;
+}
+.feeling-options .choice-option {
+  padding-left: 0;
+  text-align: left;
+}
+.feeling-options .choice-option::after {
+  left: 0;
+  right: 100%;
+}
+.feeling-options .choice-option:hover::after,
+.feeling-options .choice-option:focus-visible::after {
+  left: 0;
+  right: 0.75rem;
+}
+.verse-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.hard-screen .path-story {
+  margin-top: 1.5rem;
+}
+.cross-links {
+  width: 100%;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(232, 228, 220, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cross-links .story-label {
+  margin-bottom: 0.25rem !important;
+}
+.cross-link {
+  padding-left: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1.15rem, 4.4vw, 1.3rem);
+}
+.cross-link:hover {
+  color: var(--ink);
+}
+.no-match {
+  margin: 0.5rem 0 0 !important;
+  color: var(--ink-quiet);
+  font-style: italic;
+}
+.feeling-result + .feeling-chips,
+.feeling-result ~ .feeling-chips {
+  margin-top: 0.75rem;
+}
+/* sits with "I'm not sure" as a pair, not as a third separate step */
+.hard-day-link {
+  margin-top: -2rem;
+}
+
+/* ---------- Faith first ---------- */
+.faith-chips .feeling-chip {
+  color: var(--ink);
+  border-color: rgba(232, 228, 220, 0.32);
+}
+.life-heading {
+  margin: 2rem 0 0.85rem;
+  font-weight: 400;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--ink-quiet);
+}
+.encouragement {
+  max-width: 28rem;
+  margin: 0.25rem 0 1.75rem !important;
+  color: var(--ink-soft);
+  font-size: clamp(1.15rem, 4.4vw, 1.3rem);
+  line-height: 1.55;
+}
+.feeling-screen .hard-title {
+  font-size: clamp(2.1rem, 8.5vw, 3rem);
+  line-height: 1.15;
+}
+.plan-group {
+  width: 100%;
+}
+.plan-group-title {
+  margin: 1.75rem 0 0.25rem;
+  font-weight: 400;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--ink-quiet);
+}

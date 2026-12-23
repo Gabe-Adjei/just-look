@@ -1,3 +1,8 @@
+// "God is...": one trait of God at a time, each revealed on a tap, with its
+// verse (World English Bible, never written from memory), a short note, and
+// a link to read the whole chapter. It ends by showing their own answer
+// alongside, and ways to go on.
+
 import { useEffect, useRef, useState } from 'react';
 import content from '../content';
 import SkipButton from '../components/SkipButton';

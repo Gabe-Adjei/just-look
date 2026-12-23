@@ -1,3 +1,12 @@
+// Reading weeks: seven short readings on one thing (doubt, anxiety, ...).
+// Each day can be bookmarked (#week/<plan>/<day>, see lib/week.ts). Moving
+// between days replaces the history entry, so Back leaves the week rather
+// than stepping back through its days.
+// Part of the hard-time area. The screens there, and how back works:
+//   HardTime (hub)  ->  Feeling  ->  FeelingVerse | FeelingPeople | Plans
+//                   ->  Stories | Plans
+// Each screen's "back" goes one step up this map (see parentOf in state.ts).
+
 import { useEffect, useRef, useState } from 'react';
 import content from '../content';
 import { setHash, weekHash } from '../lib/week';
@@ -142,7 +151,10 @@ export default function Plans({ start, onOpen, onBack, announce }: Props) {
             </li>
           ))}
         </ol>
-        <div className="plan-steps">
+      </nav>
+
+      {/* stays at the foot of the screen while they read, so the next day is always in reach */}
+      <div className="plan-steps">
           {day > 1 && (
             <button type="button" className="quiet-link" onClick={() => go(plan, day - 1)}>
               <span aria-hidden="true">← </span>
@@ -155,8 +167,7 @@ export default function Plans({ start, onOpen, onBack, announce }: Props) {
               <span aria-hidden="true"> →</span>
             </button>
           )}
-        </div>
-      </nav>
+      </div>
 
       <p className="plans-privacy">{c.privacy}</p>
       <div className="hard-links">
