@@ -38,6 +38,21 @@ npm run preview      # check the built version locally
 
 `dist/` is plain static files with no server. You can upload it to any static host, such as Netlify, Cloudflare Pages, GitHub Pages or Vercel.
 
+## The shared walls (database)
+
+Visitors can choose to share their answer to "Who is God?" or a favorite verse, and everyone can read the approved ones. These live in a [Supabase](https://supabase.com) database, in two tables: `god_answers` and `favorite_verses`. [`src/lib/db.ts`](src/lib/db.ts) is the only code that talks to it.
+
+- **Settings.** Put the project's URL and publishable key in `.env.local` (git ignores it), then restart the dev server:
+  ```
+  VITE_SUPABASE_URL=https://your-project.supabase.co
+  VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+  ```
+  Both are safe in the website: the key can only do what the tables' rules allow. **Never use the `sb_secret_` key here.** On your host (Netlify, Vercel and so on), add the same two settings as environment variables before building. Without them the site builds and works, but sends nothing.
+- **Rules.** Visitors can add posts and read approved ones, nothing else. Every post starts with `approved = false` and stays hidden.
+- **Approving.** In the Supabase dashboard, open **Table Editor**, choose a table, and tick `approved` on the posts you're happy to show. Delete the rest.
+- **Safety.** Posts with crisis words are never sent; the person sees the help numbers instead. Posts are anonymous, with no names or emails.
+- **Size.** The database library downloads only the first time a wall is used.
+
 ## Edit the words
 
 All text lives in [`src/content.json`](src/content.json). That includes every line, hint and button, the "God is" traits and explanations, the feelings and the words that match them, and the crisis phrases.
@@ -75,11 +90,11 @@ For a fuller guide to working on the code (where things live, and how to add a f
 
 ## Privacy
 
-There are no analytics, cookies, accounts or storage. Answers live only in the page's memory.
+There are no analytics, cookies or accounts. Answers live only in the page's memory, unless the visitor chooses to share one on a wall. Then that text alone goes to the site's database, anonymously, and waits for approval before anyone sees it.
 
 The back button needs browser history. Each history entry records only which screen of the journey it was and, in the hard-time area, the feeling chosen from the list (for example "lonely"). Nothing they type is recorded, and feelings never appear in the address. The one exception is an open reading week, whose address (such as `#week/anxious/3`) shows the plan and day so it can be bookmarked. Changing day doesn't add a history entry.
 
-The production build includes a Content Security Policy (see `vite.config.ts`). It stops the browser from loading anything from another server or sending data anywhere. The font is bundled with the site rather than fetched from Google. Outside links (Bible chapters, findahelpline.com) open only when someone chooses to follow them.
+The production build includes a Content Security Policy (see `vite.config.ts`). It stops the browser from loading anything from another server or sending data anywhere, except to the site's own Supabase database, for the walls. (If `VITE_SUPABASE_URL` isn't set, nothing can be sent at all.) The font is bundled with the site rather than fetched from Google. Outside links (Bible chapters, findahelpline.com) open only when someone chooses to follow them.
 
 ## Accessibility
 
