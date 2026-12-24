@@ -1,4 +1,4 @@
--- The table for "What's your favorite Bible verse?" (src/scenes/Verses.tsx,
+-- The table for "What's your favorite Bible verse?" (src/sections/FavoriteVerses.tsx,
 -- through shareVerse and listVerses in src/lib/db.ts).
 -- Same rules as god_answers: visitors can add a verse and read approved ones,
 -- nothing else. Every verse starts hidden until it's approved.

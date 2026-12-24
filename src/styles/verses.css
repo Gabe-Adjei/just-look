@@ -1,17 +1,27 @@
 /*
- * "What's your favorite Bible verse?": share one, and read what others shared.
- * Set like the answer wall (wall.css), so the two feel like one place.
+ * "What's your favorite Bible verse?": a section at the bottom of the page,
+ * under the reading weeks. Share one, and read what others shared. The
+ * section is set like the reading weeks (weeks.css); the verses like the
+ * answer wall (wall.css).
  */
+
+.favorite-verses {
+  position: relative;
+  z-index: 1;
+  /* less above than the weeks have: their own bottom padding already makes the gap */
+  padding: 2.75rem max(1.75rem, env(safe-area-inset-right)) max(5rem, env(safe-area-inset-bottom))
+    max(1.75rem, env(safe-area-inset-left));
+  background: var(--bg);
+  border-top: 1px solid rgba(232, 228, 220, 0.14);
+  scroll-margin-top: 1rem;
+}
 
 .verses {
   max-width: 34rem;
-  margin-top: 0;
-  padding: clamp(1rem, 6vh, 3rem) 0 1rem;
+  margin: 0 auto;
 }
 
 .verses-title {
-  font-size: clamp(2rem, 8vw, 3rem);
-  outline: none;
   text-wrap: balance;
 }
 
@@ -76,11 +86,27 @@
   font-style: italic;
 }
 
-.quiet-link.verses-share,
 .quiet-link.verses-continue {
   color: var(--ink);
   font-style: normal;
   letter-spacing: 0.04em;
+}
+
+/* the one thing to press once they've found their verse, so it looks like a button */
+.quiet-link.verses-share {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.75rem;
+  border: 1px solid rgba(232, 228, 220, 0.45);
+  border-radius: 999px;
+  color: var(--ink);
+  font-style: normal;
+  letter-spacing: 0.04em;
+  transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
+}
+.quiet-link.verses-share:hover,
+.quiet-link.verses-share:focus-visible {
+  background: rgba(232, 228, 220, 0.08);
+  border-color: rgba(232, 228, 220, 0.75);
 }
 
 .verses-status {
@@ -97,9 +123,7 @@
 
 .verses-others {
   width: 100%;
-  margin-top: clamp(2.5rem, 7vh, 3.5rem);
-  padding-top: 1.75rem;
-  border-top: 1px solid rgba(232, 228, 220, 0.12);
+  margin-top: clamp(2.25rem, 6vh, 3.25rem);
 }
 
 .verses-list {
@@ -245,7 +269,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.25rem 1.5rem;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
 }
 
 /* a small mark between verses, as between answers on the wall */

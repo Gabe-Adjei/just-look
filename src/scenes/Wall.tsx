@@ -115,12 +115,16 @@ export default function Wall({ onDone, announce, shared }: Props) {
 
       {!mine && !takenDown && yours && <p className="wall-yours">{yours}</p>}
 
-      <div className="wall-actions">
-        {list.length > count && (
+      {list.length > count && (
+        <div className="wall-actions">
           <button type="button" className="quiet-link" onClick={() => setCount((n) => n + PAGE)}>
             {c.more}
           </button>
-        )}
+        </div>
+      )}
+
+      {/* pinned to the bottom of the screen, so it's in reach however long the wall is */}
+      <div className="continue-bar">
         <button type="button" className="quiet-link wall-continue" onClick={onDone}>
           {c.continue} <span aria-hidden="true">→</span>
         </button>

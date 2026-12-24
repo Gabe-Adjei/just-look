@@ -2,7 +2,7 @@
 
 Gabe added two things on top of your walls:
 
-1. **A "What's your favorite Bible verse?" page** after the sunrise. It uses your `shareVerse` and `listVerses`. Only real verses can be shared: people type the words they remember or where it's found, and it's checked against the World English Bible, which now ships with the site.
+1. **A "What's your favorite Bible verse?" wall**, a section at the bottom of the page under the reading weeks. It's separate from your "Who is God?" wall and uses its own table. It uses your `shareVerse` and `listVerses`. Only real verses can be shared: people type the words they remember or where it's found, and it's checked against the World English Bible, which now ships with the site.
 2. **One answer and one verse per person**, which they can change or take down. This works like a cookie, with no accounts or sign-in.
 
 You need to run **up to two SQL files, once each**, in the Supabase **SQL Editor**. Both are safe to run again.
@@ -22,7 +22,7 @@ You need to run **up to two SQL files, once each**, in the Supabase **SQL Editor
    - Adds four functions: `my_posts`, `share_my_answer`, `share_my_verse` and `remove_my_post`.
 4. **Check it worked.** Under **Database → Functions** you should see those four functions.
 5. **Try it.** With your `.env.local` in place, run `npm run dev`:
-   - **Verse page:** open http://localhost:5173/?scene=verses, type `jn 3 16` and press **Share it**.
+   - **Verse wall:** open http://localhost:5173/, scroll to the bottom (under the reading weeks), type `jn 3 16` and press **Share it**.
      - It should show **Your verse** with "It will join the others once it's been read."
      - Reload: it should still be there.
      - Press **Change it**, share a different verse, and check the Table Editor: there should still be **one** row with your `token_hash`, now holding the new verse, back to `approved = false`.
@@ -49,7 +49,7 @@ Approving works as before: tick `approved` in the Table Editor. When someone cha
 | `src/lib/key.ts` | Makes, reads and forgets the browser key. |
 | `src/scenes/Wall.tsx` | Your wall. It now shows **Yours** (with whether it's up yet) above the others, with **Take it down**, and leaves it out of everyone else's list. |
 | `src/scenes/Question.tsx` | Your question page. The checkbox reads **Replace my answer on the wall** when they already have one. |
-| `src/scenes/Verses.tsx` | The verse page. |
+| `src/sections/FavoriteVerses.tsx` | The verse wall, at the bottom of the page. |
 | `src/lib/bible/` | The World English Bible (public domain), one file per book, loaded only when needed. `scripts/build-bible.mjs` rebuilds it from eBible.org. |
 | `supabase/favorite_verses.sql`, `supabase/one-each.sql` | The SQL to run. |
 

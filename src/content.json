@@ -32,9 +32,9 @@
   },
   "verses": {
     "title": "What's your favorite Bible verse?",
-    "intro": "One that's stayed with you. Type it the way you remember it, or where it's found, and share it if you'd like.",
+    "intro": "One that's stayed with you. Type the words you remember, or where it's found.",
     "box": "Your verse",
-    "boxPlaceholder": "“You don’t know what I am doing now…” or John 13:7",
+    "boxPlaceholder": "John 13:7, or the words you remember",
     "translation": "World English Bible",
     "share": "Share it",
     "notThisOne": "Not this one",

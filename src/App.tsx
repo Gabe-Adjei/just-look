@@ -13,7 +13,6 @@ import { useReducedMotion } from './hooks/useReducedMotion';
 import Question from './scenes/Question';
 import Pause from './scenes/Pause';
 import Wall from './scenes/Wall';
-import Verses from './scenes/Verses';
 import Sky from './scenes/Sky';
 import Tree from './scenes/Tree';
 import Sunrise from './scenes/Sunrise';
@@ -26,6 +25,7 @@ import FeelingVerse from './scenes/FeelingVerse';
 import FeelingPeople from './scenes/FeelingPeople';
 import Stories from './scenes/Stories';
 import ReadingPlans, { type ReadingPlansHandle } from './sections/ReadingPlans';
+import FavoriteVerses from './sections/FavoriteVerses';
 import { feelingByName } from './lib/feelings';
 import { prefetchAnswers, shareAnswer, type ShareResult } from './lib/db';
 import { forgetAll, saveSunrise } from './memory';
@@ -33,7 +33,7 @@ import Ambient from './components/Ambient';
 import BeforeCreation from './components/BeforeCreation';
 
 /** Screens that are mostly words get the quiet ambient backdrop. */
-const WORD_SCENES: Scene[] = ['pause', 'wall', 'verses', 'choice', 'god-is', ...QUICK];
+const WORD_SCENES: Scene[] = ['pause', 'wall', 'choice', 'god-is', ...QUICK];
 
 /**
  * In development, ?scene=tree&feeling=lonely (etc.) opens a scene directly;
@@ -191,10 +191,6 @@ export default function App() {
     case 'sunrise':
       scene = <Sunrise onDone={next} announce={announce} />;
       break;
-    case 'verses':
-      // after the sunrise, whether they went through the sky, tree and sunrise or skipped them
-      scene = <Verses onDone={next} announce={announce} />;
-      break;
     case 'question-again':
       scene = (
         <QuestionAgain
@@ -286,6 +282,9 @@ export default function App() {
 
         {/* Below it, the reading weeks: scroll down, say how you feel, and a week opens. */}
         <ReadingPlans ref={plansRef} announce={announce} />
+
+        {/* Under the weeks: favorite verses, shared and read by visitors. */}
+        <FavoriteVerses announce={announce} />
       </main>
       {/* a fine, still film grain over everything, for texture */}
       <div className="grain" aria-hidden="true" />
