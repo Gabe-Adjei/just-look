@@ -38,6 +38,9 @@ import BeforeCreation from './components/BeforeCreation';
 /** Screens that are mostly words get the quiet ambient backdrop. */
 const WORD_SCENES: Scene[] = ['pause', 'wall', 'home', 'god-is', 'verses', 'answers', ...QUICK];
 
+/** Word screens that sink back as they leave (depth.css). Not "God is": its sky has fixed parts a transform would move. */
+const SINKS: Scene[] = WORD_SCENES.filter((s) => s !== 'god-is');
+
 /** The verse wall needs the database; on the dev server it shows anyway, to work on. */
 const VERSES_ON = dbConfigured || import.meta.env.DEV;
 
@@ -326,7 +329,7 @@ export default function App() {
           <Ambient on={WORD_SCENES.includes(state.scene)} />
           <div
             key={`${shown.scene}-${shown.feeling ?? ''}`}
-            className={`scene scene-${shown.scene} ${quick ? 'scene-quick' : ''} ${leaving ? 'is-leaving' : ''}`}
+            className={`scene scene-${shown.scene} ${SINKS.includes(shown.scene) ? 'scene-words' : ''} ${quick ? 'scene-quick' : ''} ${leaving ? 'is-leaving' : ''}`}
             inert={leaving}
           >
             {shown.scene === 'question' || shown.scene === 'question-again' ? (

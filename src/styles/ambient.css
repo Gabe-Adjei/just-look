@@ -4,7 +4,8 @@
 
 /* ---------- Ambient backdrop for the word screens ---------- */
 .ambient {
-  position: absolute;
+  /* fixed to the screen: on a long page the stars stay behind you, and scrolling moves them by depth */
+  position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;

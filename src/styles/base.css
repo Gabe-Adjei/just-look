@@ -88,6 +88,8 @@ textarea {
 .journey {
   position: relative;
   isolation: isolate;
+  /* nothing drifting near an edge (the scattered answers) may widen the page; clip keeps sticky bars working */
+  overflow-x: clip;
 }
 
 .scene {
