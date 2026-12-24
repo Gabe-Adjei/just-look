@@ -236,21 +236,6 @@
   letter-spacing: 0.03em;
 }
 
-/* their own verse, in place of the box once they've shared */
-.verses-mine {
-  width: 100%;
-  margin-top: clamp(1.75rem, 5vh, 2.5rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.verses-mine .verses-quote {
-  max-width: 32ch;
-  margin-top: 0.5rem;
-}
-.verses-mine .verses-status {
-  margin-top: 0.75rem;
-}
 .quiet-link.verses-keep {
   margin-top: -0.75rem;
   font-size: 1rem;
@@ -280,4 +265,87 @@
   border-radius: 50%;
   background: var(--ink-quiet);
   opacity: 0.6;
+}
+
+/* after the question fades: the intro, the box (or their own verse's line), and the scatter */
+.verses-body {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.verses {
+  min-width: 0;
+}
+/* in the scatter, a verse takes its size from its depth (scatter.css), its reference smaller under it */
+.scatter .verses-quote {
+  font-size: inherit;
+  line-height: inherit;
+}
+.scatter .verses-ref {
+  font-size: max(0.9rem, 0.55em);
+}
+
+/*
+ * Once shared, their verse rises away into the stars: up, smaller, softer,
+ * gone, the way a star recedes. Keep the length in step with SEND_OFF_MS.
+ */
+.verses-sent {
+  pointer-events: none;
+  transform-origin: 50% 0%;
+  animation: verses-send-off 1800ms cubic-bezier(0.55, 0, 0.3, 1) both;
+}
+@keyframes verses-send-off {
+  0% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(0, 0.5rem, 0) scale(1.02); /* a breath in before it goes */
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -45vh, 0) scale(0.3);
+    filter: blur(3px);
+  }
+}
+
+/* their own verse's row, at the foot of the page after everyone's verses: small, and out of the way */
+.verses-mine {
+  width: 100%;
+  margin: clamp(1.5rem, 4vh, 2.25rem) 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid rgba(232, 228, 220, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.verses-mine-status {
+  margin: 0;
+  color: var(--ink-quiet);
+  font-style: italic;
+  font-size: 1rem;
+}
+.verses-mine-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.quiet-link.verses-change {
+  min-height: 2.5rem;
+  padding: 0.35rem 1.1rem;
+  font-size: 1rem;
+}
+.quiet-link.verses-mine-down {
+  font-size: 1rem;
+}
+/* once theirs is shared there's no intro or box above, so everyone's verses start right away */
+.verses-body > .verses-others:first-child {
+  margin-top: 0;
 }

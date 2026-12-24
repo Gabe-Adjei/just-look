@@ -18,7 +18,7 @@
   display: flex;
   justify-content: center;
   /* dark enough to read over the brightest scene, light enough to keep the scene behind it */
-  background: rgba(11, 11, 13, 0.62);
+  background: rgba(11, 11, 13, 0.85);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(232, 228, 220, 0.08);

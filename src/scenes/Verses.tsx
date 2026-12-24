@@ -12,9 +12,16 @@
 // Only a real verse, in the WEB's exact words, can be shared. Nothing they
 // type is sent anywhere until they press "Share it".
 //
+// It opens on its question alone, in the middle of the screen; the question
+// fades, and the box and everyone's verses come in its place. The verses are
+// scattered like the stars behind them (lib/scatter.ts), like the answer wall.
+//
 // Each visitor has one verse (lib/key.ts keeps track of which is theirs).
-// Once they've shared, their verse shows in place of the box, with whether
-// it's up yet; they can change it (back for approval) or take it down.
+// When they share it, their verse rises away into the stars, like their
+// answer does on the journey. Once it's gone it isn't repeated: a quiet line
+// in place of the box
+// says whether it's up yet, with ways to change it (back for approval) or take
+// it down.
 //
 // Verses go to the favorite_verses table through lib/db.ts. Without a
 // database Home and the top bar leave it out on the live site; on the dev
@@ -23,8 +30,12 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import content from '../content';
 import CrisisHelp from '../components/CrisisHelp';
-import ScreenHeading from '../components/ScreenHeading';
 import { dbConfigured, isCrisis, listVerses, myPosts, removeMine, shareVerse, type MyVerse, type SharedVerse, type ShareResult } from '../lib/db';
+import { LONG, placeFor } from '../lib/scatter';
+import { focusQuietly } from '../lib/focus';
+import { useScrollDepth } from '../hooks/useScrollDepth';
+import { useTitleFirst } from '../hooks/useTitleFirst';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import { canSearch, checkReference, findVerses, prepareSearch, wordsFor, type Check, type Found } from '../lib/bible';
 
 type Props = {
@@ -32,7 +43,10 @@ type Props = {
 };
 
 /** How many shared verses show at first, and with each "Show more". */
-const PAGE = 12;
+const PAGE = 18;
+
+/** How long their verse takes to rise away into the stars once shared; keep in step with .verses-sent (ms). */
+const SEND_OFF_MS = 1800;
 
 /** How long to wait after they stop typing before searching by words (ms). */
 const SEARCH_DELAY = 350;
@@ -52,10 +66,27 @@ export default function Verses({ announce }: Props) {
   const [list, setList] = useState<SharedVerse[] | null | 'loading'>('loading');
   const [count, setCount] = useState(PAGE);
   const crisisRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const boxRef = useRef<HTMLTextAreaElement>(null);
+  // the question alone first; then, as it fades, the rest comes in its place
+  const showing = useTitleFirst();
+  useEffect(() => {
+    focusQuietly(headingRef.current);
+  }, []);
   // their own verse, if they've shared one; while changing it, the box shows again
   const [mine, setMine] = useState<MyVerse | null>(null);
   const [changing, setChanging] = useState(false);
   const [takenDown, setTakenDown] = useState(false);
+  // the verse they just shared, while it rises away
+  const [sentOff, setSentOff] = useState<{ words: string; label: string } | null>(null);
+  const reduced = useReducedMotion();
+  // "Change my verse" is at the foot; the box opens at the top, so take them up to it
+  useEffect(() => {
+    if (!changing) return;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    boxRef.current?.focus({ preventScroll: true });
+  }, [changing, reduced]);
   const loadMine = () => myPosts().then((posts) => setMine(posts?.verse ?? null));
 
   const q = query.trim();
@@ -115,14 +146,18 @@ export default function Verses({ announce }: Props) {
     e.preventDefault();
     if (!chosen || status === 'sending') return;
     setStatus('sending');
-    const result = await shareVerse(chosen.ref.label, chosen.words);
-    setStatus(result);
+    const sent = { words: chosen.words, label: chosen.ref.label };
+    const result = await shareVerse(sent.label, sent.words);
     if (result === 'shared') {
+      // the box goes, and their verse rises away; their line comes once it's gone
+      if (!reduced) setSentOff(sent);
       setQuery('');
       setChanging(false);
       setTakenDown(false);
-      await loadMine();
+      await Promise.all([loadMine(), new Promise((r) => window.setTimeout(r, reduced ? 0 : SEND_OFF_MS))]);
+      setSentOff(null);
     }
+    setStatus(result);
     if (result !== 'crisis') announce(c.status[result]);
   };
 
@@ -153,155 +188,176 @@ export default function Verses({ announce }: Props) {
   const showBox = mine ? changing : !shared;
   // their own isn't repeated among everyone else's
   const verses = Array.isArray(list) ? list.filter((v) => v.id !== mine?.id) : [];
+  // as the page scrolls, near verses move a little faster than far ones
+  useScrollDepth(listRef, showing && verses.length > 0);
 
   return (
     <article className="favorite-verses fade-in-slow">
       <div className="stack verses">
-        <ScreenHeading className="verses-title">{c.title}</ScreenHeading>
-        <p className="verses-intro">{c.intro}</p>
+        {/* alone in the middle of the screen at first, then gone; still the page's heading for screen readers */}
+        <h1 ref={headingRef} tabIndex={-1} className={`title verses-title intro-title ${showing ? 'is-gone' : ''}`}>
+          {c.title}
+        </h1>
 
-        {mine && !changing && (
-          <div className="verses-mine">
-            <p className="verses-label">{c.mineLabel}</p>
-            <blockquote className="verses-quote">{mine.verse}</blockquote>
-            <cite className="verses-ref">{mine.reference}</cite>
-            <p className="verses-status">{mine.approved ? c.mineLive : c.mineWaiting}</p>
-            <div className="verses-form-actions">
-              <button
-                type="button"
-                className="quiet-link"
-                onClick={() => {
-                  setChanging(true);
-                  setStatus(null);
-                }}
-              >
-                {c.change}
-              </button>
-              <button type="button" className="quiet-link" onClick={takeDown}>
-                {c.takeDown}
-              </button>
-            </div>
-          </div>
-        )}
-        {takenDown && <p className="verses-status">{c.takenDown}</p>}
+        {showing && (
+          <div className="verses-body">
+            {/* how to share one; once theirs is shared, it's not needed (their row is at the foot) */}
+            {!(mine && !changing) && !sentOff && <p className="verses-intro fade-in">{c.intro}</p>}
 
-        {showBox && (
-          <form className="verses-form" onSubmit={share}>
-            <label className="verses-field">
-              <span className="verses-label">{c.box}</span>
-              <textarea
-                className="verses-input verses-words"
-                value={query}
-                rows={2}
-                maxLength={300}
-                placeholder={c.boxPlaceholder}
-                onFocus={prepareSearch}
-                onChange={(e) => setQuery(e.target.value)}
-                onBlur={() => setTouched(true)}
-                onKeyDown={(e) => {
-                  // Enter shares the verse once there is one. Otherwise it closes the
-                  // phone's keyboard, so the verses it found can be seen.
-                  if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    if (chosen) e.currentTarget.form?.requestSubmit();
-                    else e.currentTarget.blur();
-                  }
-                }}
-                aria-describedby="verse-hint"
-                enterKeyHint="done"
-                autoComplete="off"
-              />
-            </label>
-            <p id="verse-hint" className="verses-check" aria-live="polite">
-              {hint}
-            </p>
-            {changing && (
-              <button type="button" className="quiet-link verses-keep" onClick={() => setChanging(false)}>
-                {c.keep}
-              </button>
-            )}
-
-            {/* a word search found several: let them choose */}
-            {!byReference && !chosen && results && results.length > 0 && (
-              <ul className="verses-options" aria-label={c.check.matches}>
-                {results.map((r) => (
-                  <li key={r.ref.label}>
-                    <button type="button" className="verses-option" onClick={() => setPicked({ q, label: r.ref.label })}>
-                      <span className="verses-option-words">{shorten(r.words)}</span>
-                      <span className="verses-option-ref">{r.ref.label}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {/* the verse itself, ready to share */}
-            {chosen && (
-              <figure className="verses-chosen fade-in">
-                <blockquote className="verses-quote">{chosen.words}</blockquote>
-                <figcaption className="verses-ref">
-                  {chosen.ref.label} · {c.translation}
-                </figcaption>
+            {/* the verse they just shared, rising away into the stars */}
+            {sentOff && (
+              <figure className="verses-chosen verses-sent" aria-hidden="true">
+                <blockquote className="verses-quote">{sentOff.words}</blockquote>
+                <figcaption className="verses-ref">{sentOff.label}</figcaption>
               </figure>
             )}
 
-            {chosen && (
-              <div className="verses-form-actions">
-                <button type="submit" className="quiet-link verses-share" disabled={status === 'sending'}>
-                  {status === 'sending' ? c.sending : c.share}
-                </button>
-                {!byReference && (
-                  <button type="button" className="quiet-link" onClick={() => setPicked(null)}>
-                    {c.notThisOne}
+            {takenDown && <p className="verses-status">{c.takenDown}</p>}
+
+            {showBox && !sentOff && (
+              <form className="verses-form fade-in" onSubmit={share}>
+                <label className="verses-field">
+                  <span className="verses-label">{c.box}</span>
+                  <textarea
+                    ref={boxRef}
+                    className="verses-input verses-words"
+                    value={query}
+                    rows={2}
+                    maxLength={300}
+                    placeholder={c.boxPlaceholder}
+                    onFocus={prepareSearch}
+                    onChange={(e) => setQuery(e.target.value)}
+                    onBlur={() => setTouched(true)}
+                    onKeyDown={(e) => {
+                      // Enter shares the verse once there is one. Otherwise it closes the
+                      // phone's keyboard, so the verses it found can be seen.
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        if (chosen) e.currentTarget.form?.requestSubmit();
+                        else e.currentTarget.blur();
+                      }
+                    }}
+                    aria-describedby="verse-hint"
+                    enterKeyHint="done"
+                    autoComplete="off"
+                  />
+                </label>
+                <p id="verse-hint" className="verses-check" aria-live="polite">
+                  {hint}
+                </p>
+                {changing && (
+                  <button type="button" className="quiet-link verses-keep" onClick={() => setChanging(false)}>
+                    {c.keep}
                   </button>
                 )}
+
+                {/* a word search found several: let them choose */}
+                {!byReference && !chosen && results && results.length > 0 && (
+                  <ul className="verses-options" aria-label={c.check.matches}>
+                    {results.map((r) => (
+                      <li key={r.ref.label}>
+                        <button type="button" className="verses-option" onClick={() => setPicked({ q, label: r.ref.label })}>
+                          <span className="verses-option-words">{shorten(r.words)}</span>
+                          <span className="verses-option-ref">{r.ref.label}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {/* the verse itself, ready to share */}
+                {chosen && (
+                  <figure className="verses-chosen fade-in">
+                    <blockquote className="verses-quote">{chosen.words}</blockquote>
+                    <figcaption className="verses-ref">
+                      {chosen.ref.label} · {c.translation}
+                    </figcaption>
+                  </figure>
+                )}
+
+                {chosen && (
+                  <div className="verses-form-actions">
+                    <button type="submit" className="quiet-link verses-share" disabled={status === 'sending'}>
+                      {status === 'sending' ? c.sending : c.share}
+                    </button>
+                    {!byReference && (
+                      <button type="button" className="quiet-link" onClick={() => setPicked(null)}>
+                        {c.notThisOne}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </form>
+            )}
+
+            {/* how sharing went (once their verse shows above, it says so itself) */}
+            {status && status !== 'sending' && status !== 'crisis' && !(shared && mine) && (
+              <p className="verses-status" role="status">
+                {c.status[status]}
+              </p>
+            )}
+            {(crisis || status === 'crisis') && (
+              <div ref={crisisRef} tabIndex={-1} className="verses-crisis fade-in">
+                <CrisisHelp />
               </div>
             )}
-          </form>
-        )}
 
-        {/* how sharing went (once their verse shows above, it says so itself) */}
-        {status && status !== 'sending' && status !== 'crisis' && !(shared && mine) && (
-          <p className="verses-status" role="status">
-            {c.status[status]}
-          </p>
-        )}
-        {(crisis || status === 'crisis') && (
-          <div ref={crisisRef} tabIndex={-1} className="verses-crisis fade-in">
-            <CrisisHelp />
+            <section className="verses-others" aria-label={c.label}>
+              <p className="verses-label">{c.others}</p>
+              {list === 'loading' && <p className="verses-status">{c.loading}</p>}
+              {list === null && <p className="verses-status">{c.error}</p>}
+              {Array.isArray(list) && list.length === 0 && <p className="verses-status">{c.empty}</p>}
+              {verses.length > 0 && (
+                <ul ref={listRef} className="verses-list scatter">
+                  {verses.slice(0, count).map((v, i) => (
+                    <li
+                      key={v.id}
+                      className={`verses-item scatter-item ${v.verse.length > LONG ? 'is-long' : ''}`}
+                      // each verse arrives a moment after the one before, at its own place and depth
+                      style={{ '--i': i % PAGE, ...placeFor(v.id, v.verse) } as CSSProperties}
+                    >
+                      <span className="scatter-words">
+                        <blockquote className="verses-quote">{v.verse}</blockquote>
+                        <cite className="verses-ref">{v.reference}</cite>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            {verses.length > count && (
+              <div className="verses-actions">
+                <button type="button" className="quiet-link" onClick={() => setCount((n) => n + PAGE)}>
+                  {c.more}
+                </button>
+              </div>
+            )}
+
+            {/* their own verse: not repeated. A small row at the foot, after everyone's verses,
+                says whether it's up, with ways to change it or take it down */}
+            {mine && !changing && !sentOff && (
+              <div className="verses-mine fade-in">
+                <p className="verses-mine-status">{mine.approved ? c.mineLive : c.mineWaiting}</p>
+                <div className="verses-mine-actions">
+                  <button
+                    type="button"
+                    className="quiet-link verses-share verses-change"
+                    onClick={() => {
+                      setChanging(true);
+                      setStatus(null);
+                    }}
+                  >
+                    {c.change}
+                  </button>
+                  <button type="button" className="quiet-link verses-mine-down" onClick={takeDown}>
+                    {c.takeDown}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
-
-        <section className="verses-others" aria-label={c.label}>
-          <p className="verses-label">{c.others}</p>
-          {list === 'loading' && <p className="verses-status">{c.loading}</p>}
-          {list === null && <p className="verses-status">{c.error}</p>}
-          {Array.isArray(list) && list.length === 0 && <p className="verses-status">{c.empty}</p>}
-          {verses.length > 0 && (
-            <ul className="verses-list">
-              {verses.slice(0, count).map((v, i) => (
-                <li
-                  key={v.id}
-                  className="verses-item"
-                  // each verse arrives a moment after the one before
-                  style={{ '--i': i % PAGE } as CSSProperties}
-                >
-                  <blockquote className="verses-quote">{v.verse}</blockquote>
-                  <cite className="verses-ref">{v.reference}</cite>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        {verses.length > count && (
-          <div className="verses-actions">
-            <button type="button" className="quiet-link" onClick={() => setCount((n) => n + PAGE)}>
-              {c.more}
-            </button>
-          </div>
-        )}
-
       </div>
     </article>
   );
