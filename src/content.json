@@ -25,6 +25,42 @@
     "yours": "Yours will join them once it's been read.",
     "yoursFailed": "Your answer couldn't be added to the wall just now."
   },
+  "verses": {
+    "title": "What's your favorite Bible verse?",
+    "intro": "One that's stayed with you. Type it the way you remember it, or where it's found, and share it if you'd like.",
+    "box": "Your verse",
+    "boxPlaceholder": "“You don’t know what I am doing now…” or John 13:7",
+    "translation": "World English Bible",
+    "share": "Share it",
+    "notThisOne": "Not this one",
+    "sending": "Sharing…",
+    "check": {
+      "looking": "Looking…",
+      "oneMatch": "Is it this one?",
+      "matches": "Which one is it?",
+      "noMatch": "No verse matched those words. Try a few more of them, or where it's found.",
+      "noText": "{label} has no text in the World English Bible. Try the verse before or after it.",
+      "needVerse": "Add a verse number, like {example}.",
+      "noChapter": "{book} has {n} chapters.",
+      "noVerse": "{label} has {n} verses.",
+      "tooMany": "Choose up to six verses."
+    },
+    "status": {
+      "shared": "Thank you. Yours will join the others once it's been read.",
+      "empty": "Add where it's found and the words, then share it.",
+      "too-long": "That's longer than the wall can take. Try just the part that matters most to you.",
+      "crisis": "Your verse wasn't shared. You can continue whenever you're ready.",
+      "offline": "Sharing isn't set up on this computer yet.",
+      "error": "It couldn't be shared just now. Try again in a moment."
+    },
+    "label": "Favorite verses other visitors have shared",
+    "others": "Verses other people have shared",
+    "loading": "Gathering verses…",
+    "empty": "No one has shared a verse yet.",
+    "error": "The verses couldn't be loaded just now.",
+    "more": "Show more",
+    "continue": "Continue"
+  },
   "sky": {
     "label": "Sky",
     "instructions": "Use the arrow keys to move color across the sky. Hold Shift to move further. Press Space to let more color out.",

@@ -1,0 +1,229 @@
+/*
+ * "What's your favorite Bible verse?": share one, and read what others shared.
+ * Set like the answer wall (wall.css), so the two feel like one place.
+ */
+
+.verses {
+  max-width: 34rem;
+  margin-top: 0;
+  padding: clamp(1rem, 6vh, 3rem) 0 1rem;
+}
+
+.verses-title {
+  font-size: clamp(2rem, 8vw, 3rem);
+  outline: none;
+  text-wrap: balance;
+}
+
+.verses-intro {
+  max-width: 30rem;
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.verses-form {
+  width: 100%;
+  margin-top: clamp(1.75rem, 5vh, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.verses-field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* small italic labels, the same voice as the wall's quiet notes */
+.verses-label {
+  color: var(--ink-quiet);
+  font-style: italic;
+  font-size: 1rem;
+}
+
+/* a single underline, like the question's answer line */
+.verses-input {
+  width: 100%;
+  padding: 0.35rem 0.25rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid rgba(232, 228, 220, 0.3);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(1.25rem, 4.5vw, 1.5rem);
+  text-align: center;
+  resize: none;
+}
+.verses-input::placeholder {
+  color: var(--ink-quiet);
+  font-style: italic;
+}
+.verses-input:focus {
+  outline: none;
+}
+.verses-input:focus-visible {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: calc(0.5rem - 1px);
+}
+
+.verses-words {
+  line-height: 1.45;
+  font-style: italic;
+}
+
+.quiet-link.verses-share,
+.quiet-link.verses-continue {
+  color: var(--ink);
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+
+.verses-status {
+  margin: 1.5rem 0 0;
+  color: var(--ink-quiet);
+  font-style: italic;
+  font-size: 1.0625rem;
+}
+
+.verses-crisis {
+  margin-top: 1.5rem;
+  outline: none;
+}
+
+.verses-others {
+  width: 100%;
+  margin-top: clamp(2.5rem, 7vh, 3.5rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(232, 228, 220, 0.12);
+}
+
+.verses-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.verses-item {
+  max-width: 32ch;
+  animation: fade-in var(--fade-slow) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 180ms);
+}
+
+.verses-quote {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 4.5vw, 1.5rem);
+  line-height: 1.4;
+  font-style: italic;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  white-space: pre-line; /* keep the line breaks they typed */
+}
+
+.verses-ref {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--ink-quiet);
+  font-style: normal;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.verses-actions {
+  margin-top: clamp(1.75rem, 5vh, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verses-item {
+    animation-delay: 0s;
+  }
+}
+
+/* under each field: whether the verse is real, and whether the words fit it */
+.verses-check {
+  min-height: 1.5em; /* keeps the form from jumping as the message changes */
+  margin: -0.75rem 0 0;
+  color: var(--ink-quiet);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.verses-check:empty {
+  min-height: 0;
+  margin: -1.25rem 0 0;
+}
+.verses-check.is-real {
+  color: var(--ink-soft);
+}
+
+.verses-share:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* the verses a word search found: each one a quiet, full-width choice */
+.verses-options {
+  list-style: none;
+  width: 100%;
+  margin: -0.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.verses-option {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(232, 228, 220, 0.14);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.verses-option:hover,
+.verses-option:focus-visible {
+  border-color: rgba(232, 228, 220, 0.45);
+  color: var(--ink);
+}
+.verses-option-words {
+  display: block;
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+.verses-option-ref {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink-quiet);
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
+/* the verse they've found, set like the shared ones below */
+.verses-chosen {
+  max-width: 32ch;
+  margin: 0;
+}
+
+.verses-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+}

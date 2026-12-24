@@ -6,7 +6,7 @@ import { currentWeekHash, readWeek, weekHash } from '../src/lib/week.ts';
 
 test('the journey keeps the first answer, accepts a revision, and clears both on restart', () => {
   let state = reducer(initialState, { type: 'ANSWER', answer: '  Creator  ' });
-  for (const scene of ['pause', 'wall', 'sky', 'tree', 'sunrise']) {
+  for (const scene of ['pause', 'wall', 'sky', 'tree', 'sunrise', 'verses']) {
     assert.equal(state.scene, scene);
     state = reducer(state, { type: 'NEXT' });
   }

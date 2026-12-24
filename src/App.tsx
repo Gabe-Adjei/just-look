@@ -13,6 +13,7 @@ import { useReducedMotion } from './hooks/useReducedMotion';
 import Question from './scenes/Question';
 import Pause from './scenes/Pause';
 import Wall from './scenes/Wall';
+import Verses from './scenes/Verses';
 import Sky from './scenes/Sky';
 import Tree from './scenes/Tree';
 import Sunrise from './scenes/Sunrise';
@@ -32,7 +33,7 @@ import Ambient from './components/Ambient';
 import BeforeCreation from './components/BeforeCreation';
 
 /** Screens that are mostly words get the quiet ambient backdrop. */
-const WORD_SCENES: Scene[] = ['pause', 'wall', 'choice', 'god-is', ...QUICK];
+const WORD_SCENES: Scene[] = ['pause', 'wall', 'verses', 'choice', 'god-is', ...QUICK];
 
 /**
  * In development, ?scene=tree&feeling=lonely (etc.) opens a scene directly;
@@ -189,6 +190,10 @@ export default function App() {
       break;
     case 'sunrise':
       scene = <Sunrise onDone={next} announce={announce} />;
+      break;
+    case 'verses':
+      // after the sunrise, whether they went through the sky, tree and sunrise or skipped them
+      scene = <Verses onDone={next} announce={announce} />;
       break;
     case 'question-again':
       scene = (

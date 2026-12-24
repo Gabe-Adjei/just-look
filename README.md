@@ -49,10 +49,18 @@ Visitors can choose to share their answer to "Who is God?" or a favorite verse, 
   ```
   Both are safe in the website: the key can only do what the tables' rules allow. **Never use the `sb_secret_` key here.** On your host (Netlify, Vercel and so on), add the same two settings as environment variables before building. Without them the site builds and works, but sends nothing.
 - **Where it shows.** On the first "Who is God?" question, visitors can tick "Add my answer to the wall" (off by default). After the pause, the wall screen ([`src/scenes/Wall.tsx`](src/scenes/Wall.tsx)) shows approved answers, newest first. Without a database set up, the checkbox and the wall are hidden.
+- **Favorite verses.** After the sunrise (or after skipping the sky, tree and sunrise), "What's your favorite Bible verse?" ([`src/scenes/Verses.tsx`](src/scenes/Verses.tsx)) lets visitors share one, where it's found and its words, into `favorite_verses`, and shows the approved ones. There's one box: visitors type the verse the way they remember it, or where it's found. A reference is checked and corrected against the World English Bible ("jn 3 16" becomes John 3:16; "Psalm 151:1" says Psalms has 150 chapters). Words are searched across the whole Bible and the closest verses are offered to choose from ("you don't know what I'm doing now but later you'll understand" finds John 13:7). Only a real verse, in the WEB's exact words, can be shared. If that table doesn't exist yet, [`supabase/favorite_verses.sql`](supabase/favorite_verses.sql) creates it with the same rules as `god_answers` (safe to run more than once). Without a database the page is skipped on the live site; the dev server still shows it.
 - **Rules.** Visitors can add posts and read approved ones, nothing else. Every post starts with `approved = false` and stays hidden.
 - **Approving.** In the Supabase dashboard, open **Table Editor**, choose a table, and tick `approved` on the posts you're happy to show. Delete the rest.
 - **Safety.** Posts with crisis words are never sent; the person sees the help numbers instead. Posts are anonymous, with no names or emails.
 - **Size.** The database library downloads only the first time a wall is used.
+
+## The Bible text
+
+The whole World English Bible (public domain) ships with the site in [`src/lib/bible/`](src/lib/bible/), so verses can be checked and filled in without asking another server. Each book is its own small file, downloaded only when someone looks up a verse in it. The files are generated from eBible.org's download; never edit them by hand. To update them:
+
+1. Download https://ebible.org/Scriptures/eng-web_vpl.zip and unzip it.
+2. Run `node scripts/build-bible.mjs path/to/eng-web_vpl.txt`.
 
 ## Edit the words
 
@@ -117,6 +125,7 @@ These are stripped from the production build.
 |---|---|
 | `?scene=sky&paint` | the sky, already partly painted |
 | `?scene=tree&season=3` | the tree in a given season (0 to 4) |
+| `?scene=verses` | "What's your favorite Bible verse?" |
 | `?scene=sit&sun=0.6` | "just sit here", with the sun partly up (0 to 1) |
 | `?scene=god-is&trait=5&reveal` | a "God is" trait (0 to 9), already revealed |
 | `?scene=choice` | the three choices |

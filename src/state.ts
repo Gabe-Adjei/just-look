@@ -8,6 +8,7 @@ export type Scene =
   | 'sky'
   | 'tree'
   | 'sunrise'
+  | 'verses'
   | 'question-again'
   | 'choice'
   | 'god-is'
@@ -19,7 +20,7 @@ export type Scene =
   | 'sit';
 
 /** The default path through the site. Branches after 'choice' use GO. */
-const ORDER: Scene[] = ['question', 'pause', 'wall', 'sky', 'tree', 'sunrise', 'question-again', 'choice'];
+const ORDER: Scene[] = ['question', 'pause', 'wall', 'sky', 'tree', 'sunrise', 'verses', 'question-again', 'choice'];
 
 export type State = {
   scene: Scene;
