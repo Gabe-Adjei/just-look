@@ -9,6 +9,7 @@
     "ratherNotSay": "I'm not sure",
     "hardDay": "I'm struggling right now",
     "share": "Add my answer to the wall",
+    "shareReplace": "Replace my answer on the wall",
     "notShared": "Your answer wasn't added to the wall. You can continue whenever you're ready."
   },
   "pause": {
@@ -23,7 +24,11 @@
     "more": "Show more",
     "continue": "Continue",
     "yours": "Yours will join them once it's been read.",
-    "yoursFailed": "Your answer couldn't be added to the wall just now."
+    "yoursFailed": "Your answer couldn't be added to the wall just now.",
+    "mineLabel": "Yours",
+    "mineLive": "Yours is on the wall.",
+    "takeDown": "Take it down",
+    "takenDown": "Yours has been taken down."
   },
   "verses": {
     "title": "What's your favorite Bible verse?",
@@ -33,6 +38,13 @@
     "translation": "World English Bible",
     "share": "Share it",
     "notThisOne": "Not this one",
+    "mineLabel": "Your verse",
+    "mineWaiting": "It will join the others once it's been read.",
+    "mineLive": "It's up for everyone to read.",
+    "change": "Change it",
+    "keep": "Keep this one",
+    "takeDown": "Take it down",
+    "takenDown": "Your verse has been taken down.",
     "sending": "Sharing…",
     "check": {
       "looking": "Looking…",

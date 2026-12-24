@@ -8,7 +8,7 @@ import content from '../content';
 import CrisisHelp from '../components/CrisisHelp';
 import { useIdleHint } from '../hooks/useIdleHint';
 import { useAnswerField } from '../hooks/useAnswerField';
-import { dbConfigured, isCrisis } from '../lib/db';
+import { dbConfigured, isCrisis, myPosts } from '../lib/db';
 
 type Props = {
   /** share is true only when they ticked "Add my answer to the wall". */
@@ -21,6 +21,15 @@ export default function Question({ onAnswer, onHardDay }: Props) {
   const c = content.question;
   const [text, setText] = useState('');
   const [share, setShare] = useState(false);
+  // they already have an answer on the wall (from an earlier visit): sharing replaces it
+  const [hasAnswer, setHasAnswer] = useState(false);
+  useEffect(() => {
+    let current = true;
+    void myPosts().then((posts) => current && setHasAnswer(Boolean(posts?.answer)));
+    return () => {
+      current = false;
+    };
+  }, []);
   // bumps each time words that suggest they may not be safe stop a share
   const [crisis, setCrisis] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -94,7 +103,7 @@ export default function Question({ onAnswer, onHardDay }: Props) {
               onChange={(e) => setShare(e.target.checked)}
               tabIndex={inputShown ? 0 : -1}
             />
-            <span>{c.share}</span>
+            <span>{hasAnswer ? c.shareReplace : c.share}</span>
           </label>
         )}
 

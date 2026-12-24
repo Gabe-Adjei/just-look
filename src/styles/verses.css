@@ -113,7 +113,7 @@
 }
 
 .verses-item {
-  max-width: 32ch;
+  max-width: 30ch;
   animation: fade-in var(--fade-slow) var(--ease) both;
   animation-delay: calc(var(--i, 0) * 180ms);
 }
@@ -121,7 +121,7 @@
 .verses-quote {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(1.25rem, 4.5vw, 1.5rem);
+  font-size: clamp(1.35rem, 5vw, 1.75rem);
   line-height: 1.4;
   font-style: italic;
   text-wrap: balance;
@@ -215,6 +215,26 @@
   letter-spacing: 0.03em;
 }
 
+/* their own verse, in place of the box once they've shared */
+.verses-mine {
+  width: 100%;
+  margin-top: clamp(1.75rem, 5vh, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.verses-mine .verses-quote {
+  max-width: 32ch;
+  margin-top: 0.5rem;
+}
+.verses-mine .verses-status {
+  margin-top: 0.75rem;
+}
+.quiet-link.verses-keep {
+  margin-top: -0.75rem;
+  font-size: 1rem;
+}
+
 /* the verse they've found, set like the shared ones below */
 .verses-chosen {
   max-width: 32ch;
@@ -226,4 +246,16 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.25rem 1.5rem;
+}
+
+/* a small mark between verses, as between answers on the wall */
+.verses-item + .verses-item::before {
+  content: '';
+  display: block;
+  width: 0.25rem;
+  height: 0.25rem;
+  margin: 0 auto 1.75rem;
+  border-radius: 50%;
+  background: var(--ink-quiet);
+  opacity: 0.6;
 }

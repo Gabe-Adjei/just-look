@@ -13,6 +13,10 @@
 // Only a real verse, in the WEB's exact words, can be shared. Nothing they
 // type is sent anywhere until they press "Share it".
 //
+// Each visitor has one verse (lib/key.ts keeps track of which is theirs).
+// Once they've shared, their verse shows in place of the box, with whether
+// it's up yet; they can change it (back for approval) or take it down.
+//
 // Verses go to the favorite_verses table through lib/db.ts. Without a
 // database the page is skipped on the live site; on the dev server it still
 // shows, so it can be worked on, and says sharing isn't set up.
@@ -21,7 +25,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEven
 import content from '../content';
 import CrisisHelp from '../components/CrisisHelp';
 import { focusQuietly } from '../lib/focus';
-import { dbConfigured, isCrisis, listVerses, shareVerse, type SharedVerse, type ShareResult } from '../lib/db';
+import { dbConfigured, isCrisis, listVerses, myPosts, removeMine, shareVerse, type MyVerse, type SharedVerse, type ShareResult } from '../lib/db';
 import { canSearch, checkReference, findVerses, prepareSearch, wordsFor, type Check, type Found } from '../lib/bible';
 
 type Props = {
@@ -30,7 +34,7 @@ type Props = {
 };
 
 /** How many shared verses show at first, and with each "Show more". */
-const PAGE = 8;
+const PAGE = 12;
 
 /** How long to wait after they stop typing before searching by words (ms). */
 const SEARCH_DELAY = 350;
@@ -54,6 +58,11 @@ export default function Verses({ onDone, announce }: Props) {
   const [count, setCount] = useState(PAGE);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const crisisRef = useRef<HTMLDivElement>(null);
+  // their own verse, if they've shared one; while changing it, the box shows again
+  const [mine, setMine] = useState<MyVerse | null>(null);
+  const [changing, setChanging] = useState(false);
+  const [takenDown, setTakenDown] = useState(false);
+  const loadMine = () => myPosts().then((posts) => setMine(posts?.verse ?? null));
 
   const q = query.trim();
   const crisis = q !== '' && isCrisis(q);
@@ -73,6 +82,7 @@ export default function Verses({ onDone, announce }: Props) {
     }
     focusQuietly(headingRef.current);
     let current = true;
+    void myPosts().then((posts) => current && setMine(posts?.verse ?? null));
     void listVerses().then((verses) => {
       if (!current) return;
       // on the dev server with no database, show an empty list rather than an error
@@ -121,6 +131,12 @@ export default function Verses({ onDone, announce }: Props) {
     setStatus('sending');
     const result = await shareVerse(chosen.ref.label, chosen.words);
     setStatus(result);
+    if (result === 'shared') {
+      setQuery('');
+      setChanging(false);
+      setTakenDown(false);
+      await loadMine();
+    }
     if (result !== 'crisis') announce(c.status[result]);
   };
 
@@ -134,8 +150,23 @@ export default function Verses({ onDone, announce }: Props) {
     return chosen ? '' : results.length === 1 ? c.check.oneMatch : c.check.matches;
   })();
 
+  const takeDown = async () => {
+    if (await removeMine('verse')) {
+      // gone from everyone's list too, not just from "Your verse"
+      const gone = mine?.id;
+      setList((l) => (Array.isArray(l) ? l.filter((v) => v.id !== gone) : l));
+      setMine(null);
+      setStatus(null);
+      setTakenDown(true);
+      announce(c.takenDown);
+    }
+  };
+
   const shared = status === 'shared';
-  const verses = Array.isArray(list) ? list : [];
+  // the box shows until they've shared, and again while they change their verse
+  const showBox = mine ? changing : !shared;
+  // their own isn't repeated among everyone else's
+  const verses = Array.isArray(list) ? list.filter((v) => v.id !== mine?.id) : [];
 
   return (
     <div className="stack verses fade-in-slow">
@@ -144,7 +175,32 @@ export default function Verses({ onDone, announce }: Props) {
       </h1>
       <p className="verses-intro">{c.intro}</p>
 
-      {!shared && (
+      {mine && !changing && (
+        <div className="verses-mine">
+          <p className="verses-label">{c.mineLabel}</p>
+          <blockquote className="verses-quote">{mine.verse}</blockquote>
+          <cite className="verses-ref">{mine.reference}</cite>
+          <p className="verses-status">{mine.approved ? c.mineLive : c.mineWaiting}</p>
+          <div className="verses-form-actions">
+            <button
+              type="button"
+              className="quiet-link"
+              onClick={() => {
+                setChanging(true);
+                setStatus(null);
+              }}
+            >
+              {c.change}
+            </button>
+            <button type="button" className="quiet-link" onClick={takeDown}>
+              {c.takeDown}
+            </button>
+          </div>
+        </div>
+      )}
+      {takenDown && <p className="verses-status">{c.takenDown}</p>}
+
+      {showBox && (
         <form className="verses-form" onSubmit={share}>
           <label className="verses-field">
             <span className="verses-label">{c.box}</span>
@@ -171,6 +227,11 @@ export default function Verses({ onDone, announce }: Props) {
           <p id="verse-hint" className="verses-check" aria-live="polite">
             {hint}
           </p>
+          {changing && (
+            <button type="button" className="quiet-link verses-keep" onClick={() => setChanging(false)}>
+              {c.keep}
+            </button>
+          )}
 
           {/* a word search found several: let them choose */}
           {!byReference && !chosen && results && results.length > 0 && (
@@ -211,7 +272,8 @@ export default function Verses({ onDone, announce }: Props) {
         </form>
       )}
 
-      {status && status !== 'sending' && status !== 'crisis' && (
+      {/* how sharing went (once their verse shows above, it says so itself) */}
+      {status && status !== 'sending' && status !== 'crisis' && !(shared && mine) && (
         <p className="verses-status" role="status">
           {c.status[status]}
         </p>

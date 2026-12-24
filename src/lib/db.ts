@@ -5,9 +5,15 @@
 // The database (Supabase) only lets visitors add new posts and read approved
 // ones. Every post waits, hidden, until it is approved in the Supabase
 // dashboard. Nothing else is ever sent: no names, no accounts, no tracking.
+//
+// Each visitor has one answer and one verse. The first time they share, their
+// browser keeps a random key (lib/key.ts) so they can change or take down
+// their posts later; the database stores only a hash of it (see the bottom of
+// this file and supabase/one-each.sql).
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { respond } from './feelings';
+import { ensureKey, forgetKey, readKey } from './key';
 
 const DB_URL = import.meta.env.VITE_SUPABASE_URL;
 const KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -59,6 +65,9 @@ async function share(table: string, row: Record<string, string>, limits: Record<
   // Words that suggest someone may not be safe are never posted: they get help instead.
   if (values.some(isCrisis)) return 'crisis';
   if (!dbConfigured) return 'offline';
+  // One post of each kind per visitor: with their key, a new one replaces the old.
+  const keyed = await shareWithKey(table, row);
+  if (keyed !== 'unavailable') return keyed;
   try {
     // No .select() after the insert: visitors can't read unapproved posts, even their own.
     const { error } = await (await db()).from(table).insert(row);
@@ -122,4 +131,82 @@ export function takeAnswers(): Promise<SharedAnswer[] | null> {
   const answers = early ?? listAnswers();
   early = null;
   return answers;
+}
+
+// ---------------------------------------------------------------------------
+// One answer and one verse per visitor, which they can change or take down.
+//
+// Their browser keeps a key (lib/key.ts), made the first time they share. The
+// database functions in supabase/one-each.sql use it to find their posts;
+// they store only a hash of it. Until that SQL has been run, the functions
+// don't exist (Supabase answers PGRST202), and sharing falls back to the
+// plain insert above, with no replacing.
+
+/** null until we know; false once we've found the database doesn't have the functions. */
+let keysWork: boolean | null = null;
+
+const MISSING = 'PGRST202';
+
+export type MyAnswer = { id: number; answer: string; approved: boolean };
+export type MyVerse = { id: number; reference: string; verse: string; approved: boolean };
+export type MyPosts = { answer: MyAnswer | null; verse: MyVerse | null };
+
+/** Share through the key functions; 'unavailable' means use the plain insert instead. */
+async function shareWithKey(table: string, row: Record<string, string>): Promise<ShareResult | 'unavailable'> {
+  if (keysWork === false) return 'unavailable';
+  const hadKey = readKey() !== null;
+  const args =
+    table === 'god_answers'
+      ? { fn: 'share_my_answer', params: { p_token: ensureKey(), p_answer: row.answer } }
+      : { fn: 'share_my_verse', params: { p_token: ensureKey(), p_reference: row.reference, p_verse: row.verse } };
+  try {
+    const { error } = await (await db()).rpc(args.fn, args.params);
+    if (!error) {
+      keysWork = true;
+      return 'shared';
+    }
+    if (error.code === MISSING) {
+      keysWork = false;
+      if (!hadKey) forgetKey(); // no use for a key the database can't read
+      return 'unavailable';
+    }
+    report(error);
+    return 'error';
+  } catch (e) {
+    report(e);
+    return 'error';
+  }
+}
+
+/** Their answer and verse, if they've shared any. null if there's no key, no database, or it can't say. */
+export async function myPosts(): Promise<MyPosts | null> {
+  const key = readKey();
+  if (!dbConfigured || !key || keysWork === false) return null;
+  try {
+    const { data, error } = await (await db()).rpc('my_posts', { p_token: key });
+    if (error) {
+      if (error.code === MISSING) keysWork = false;
+      else report(error);
+      return null;
+    }
+    keysWork = true;
+    return data as MyPosts;
+  } catch (e) {
+    report(e);
+    return null;
+  }
+}
+
+/** Take their answer or verse down. True if it worked. */
+export async function removeMine(kind: 'answer' | 'verse'): Promise<boolean> {
+  const key = readKey();
+  if (!dbConfigured || !key) return false;
+  try {
+    const { error } = await (await db()).rpc('remove_my_post', { p_token: key, p_kind: kind });
+    if (error) report(error);
+    return !error;
+  } catch (e) {
+    report(e);
+    return false;
+  }
 }

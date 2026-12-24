@@ -1,11 +1,16 @@
 // Scene 3: after the pause, the answers other visitors chose to share, so they
 // can see what other people think God is. Only answers that have been read
 // and approved in the database appear here.
+//
+// Each visitor has one answer on the wall (lib/key.ts keeps track of which is
+// theirs). Their own shows above the others with whether it's up yet, and
+// they can take it down. To change it, they tick "Replace my answer on the
+// wall" on the question next time.
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import content from '../content';
 import { focusQuietly } from '../lib/focus';
-import { dbConfigured, takeAnswers, type SharedAnswer, type ShareResult } from '../lib/db';
+import { dbConfigured, myPosts, removeMine, takeAnswers, type MyAnswer, type SharedAnswer, type ShareResult } from '../lib/db';
 
 type Props = {
   onDone: () => void;
@@ -22,6 +27,29 @@ export default function Wall({ onDone, announce, shared }: Props) {
   const [answers, setAnswers] = useState<SharedAnswer[] | null | 'loading'>('loading');
   const [count, setCount] = useState(PAGE);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  // their own answer, once we know (and once their new one, if any, has been saved)
+  const [mine, setMine] = useState<MyAnswer | null>(null);
+  const [takenDown, setTakenDown] = useState(false);
+
+  useEffect(() => {
+    if (shared === 'sending') return;
+    let current = true;
+    void myPosts().then((posts) => current && setMine(posts?.answer ?? null));
+    return () => {
+      current = false;
+    };
+  }, [shared]);
+
+  const takeDown = async () => {
+    if (await removeMine('answer')) {
+      // gone from everyone's list too, not just from "Yours"
+      const gone = mine?.id;
+      setAnswers((l) => (Array.isArray(l) ? l.filter((a) => a.id !== gone) : l));
+      setMine(null);
+      setTakenDown(true);
+      announce(c.takenDown);
+    }
+  };
 
   useEffect(() => {
     // Without a database there is no wall: carry straight on.
@@ -45,13 +73,26 @@ export default function Wall({ onDone, announce, shared }: Props) {
   if (!dbConfigured) return null;
 
   const yours = shared === 'sending' || shared === 'shared' ? c.yours : shared ? c.yoursFailed : '';
-  const list = Array.isArray(answers) ? answers : [];
+  // their own isn't repeated among everyone else's
+  const list = Array.isArray(answers) ? answers.filter((a) => a.id !== mine?.id) : [];
 
   return (
     <div className="stack wall fade-in-slow">
       <h1 ref={headingRef} tabIndex={-1} className="title wall-title">
         {c.title}
       </h1>
+
+      {mine && (
+        <div className="wall-mine">
+          <p className="wall-mine-label">{c.mineLabel}</p>
+          <p className="wall-answer wall-answer-mine">{mine.answer}</p>
+          <p className="wall-yours">{mine.approved ? c.mineLive : c.yours}</p>
+          <button type="button" className="quiet-link" onClick={takeDown}>
+            {c.takeDown}
+          </button>
+        </div>
+      )}
+      {takenDown && <p className="wall-yours">{c.takenDown}</p>}
 
       {answers === 'loading' && <p className="wall-status">{c.loading}</p>}
       {answers === null && <p className="wall-status">{c.error}</p>}
@@ -72,7 +113,7 @@ export default function Wall({ onDone, announce, shared }: Props) {
         </ul>
       )}
 
-      {yours && <p className="wall-yours">{yours}</p>}
+      {!mine && !takenDown && yours && <p className="wall-yours">{yours}</p>}
 
       <div className="wall-actions">
         {list.length > count && (
