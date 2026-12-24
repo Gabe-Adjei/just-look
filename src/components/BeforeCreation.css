@@ -26,7 +26,7 @@
   background: radial-gradient(ellipse closest-side, #02050b99 30%, transparent);
 }
 
-.creation + .stack :is(.quiet-link, .note) {
+.creation + .stack :is(.quiet-link, .note, .share-choice) {
   color: #c9c3ba;
   text-shadow: 0 1px 5px #02050b;
 }

@@ -1,13 +1,18 @@
 // Scene 1: "Who is God?" They can answer in their own words, say they're not
 // sure, or go straight to the hard-time area if they're struggling.
+// They can choose to add their answer to the wall. It's never shared unless
+// they tick the box.
 
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import content from '../content';
+import CrisisHelp from '../components/CrisisHelp';
 import { useIdleHint } from '../hooks/useIdleHint';
 import { useAnswerField } from '../hooks/useAnswerField';
+import { dbConfigured, isCrisis } from '../lib/db';
 
 type Props = {
-  onAnswer: (answer: string | null) => void;
+  /** share is true only when they ticked "Add my answer to the wall". */
+  onAnswer: (answer: string | null, share: boolean) => void;
   /** Straight to the hard-time page, skipping the looking. */
   onHardDay: () => void;
 };
@@ -15,13 +20,31 @@ type Props = {
 export default function Question({ onAnswer, onHardDay }: Props) {
   const c = content.question;
   const [text, setText] = useState('');
+  const [share, setShare] = useState(false);
+  // bumps each time words that suggest they may not be safe stop a share
+  const [crisis, setCrisis] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const crisisRef = useRef<HTMLDivElement>(null);
   const inputShown = useAnswerField(inputRef);
   const idle = useIdleHint(inputShown && text === '');
 
+  useEffect(() => {
+    if (!crisis) return;
+    crisisRef.current?.focus({ preventScroll: true });
+    crisisRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [crisis]);
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    onAnswer(text); // an empty answer is treated like "rather not say"
+    const sharing = share && dbConfigured && text.trim() !== '';
+    // Words that suggest they may not be safe are never posted. They see
+    // people who can help instead, and can carry on when they're ready.
+    if (sharing && isCrisis(text)) {
+      setShare(false);
+      setCrisis((n) => n + 1);
+      return;
+    }
+    onAnswer(text, sharing); // an empty answer is treated like "rather not say"
   };
 
   return (
@@ -62,10 +85,23 @@ export default function Question({ onAnswer, onHardDay }: Props) {
           </button>
         </div>
 
+        {/* Off unless they choose it. Hidden when the site has no database. */}
+        {dbConfigured && (
+          <label className="share-choice">
+            <input
+              type="checkbox"
+              checked={share}
+              onChange={(e) => setShare(e.target.checked)}
+              tabIndex={inputShown ? 0 : -1}
+            />
+            <span>{c.share}</span>
+          </label>
+        )}
+
         <button
           type="button"
           className="quiet-link"
-          onClick={() => onAnswer(null)}
+          onClick={() => onAnswer(null, false)}
           tabIndex={inputShown ? 0 : -1}
         >
           {c.ratherNotSay}
@@ -79,6 +115,13 @@ export default function Question({ onAnswer, onHardDay }: Props) {
           {c.hardDay}
         </button>
       </form>
+
+      {crisis > 0 && (
+        <div key={crisis} ref={crisisRef} tabIndex={-1} className="share-crisis fade-in">
+          <p className="note">{c.notShared}</p>
+          <CrisisHelp />
+        </div>
+      )}
     </div>
   );
 }

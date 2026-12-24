@@ -44,7 +44,8 @@ function db(): Promise<SupabaseClient> {
   return client;
 }
 
-const isCrisis = (text: string) => respond(text)?.kind === 'crisis';
+/** Words that suggest someone may not be safe. Those are never posted. */
+export const isCrisis = (text: string) => respond(text)?.kind === 'crisis';
 
 function report(error: unknown) {
   if (import.meta.env.DEV) console.error('[just-look database]', error);
@@ -105,4 +106,20 @@ export function shareVerse(reference: string, verse: string): Promise<ShareResul
 /** The newest approved favorite verses, newest first. */
 export function listVerses(limit = 100): Promise<SharedVerse[] | null> {
   return list<SharedVerse>('favorite_verses', 'id, reference, verse, created_at', limit);
+}
+
+// The wall of answers opens after the pause. Loading starts as soon as they
+// answer, so it's usually ready by the time they get there.
+let early: Promise<SharedAnswer[] | null> | null = null;
+
+/** Start loading the wall now, while the pause plays. */
+export function prefetchAnswers(): void {
+  if (dbConfigured) early ??= listAnswers();
+}
+
+/** The wall's answers: the early load if there is one (used once), otherwise a fresh one. */
+export function takeAnswers(): Promise<SharedAnswer[] | null> {
+  const answers = early ?? listAnswers();
+  early = null;
+  return answers;
 }

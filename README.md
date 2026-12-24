@@ -48,6 +48,7 @@ Visitors can choose to share their answer to "Who is God?" or a favorite verse, 
   VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
   ```
   Both are safe in the website: the key can only do what the tables' rules allow. **Never use the `sb_secret_` key here.** On your host (Netlify, Vercel and so on), add the same two settings as environment variables before building. Without them the site builds and works, but sends nothing.
+- **Where it shows.** On the first "Who is God?" question, visitors can tick "Add my answer to the wall" (off by default). After the pause, the wall screen ([`src/scenes/Wall.tsx`](src/scenes/Wall.tsx)) shows approved answers, newest first. Without a database set up, the checkbox and the wall are hidden.
 - **Rules.** Visitors can add posts and read approved ones, nothing else. Every post starts with `approved = false` and stays hidden.
 - **Approving.** In the Supabase dashboard, open **Table Editor**, choose a table, and tick `approved` on the posts you're happy to show. Delete the rest.
 - **Safety.** Posts with crisis words are never sent; the person sees the help numbers instead. Posts are anonymous, with no names or emails.

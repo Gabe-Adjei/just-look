@@ -12,6 +12,7 @@ import { BRANCH, QUICK, initialState, parentOf, reducer, type Scene, type State 
 import { useReducedMotion } from './hooks/useReducedMotion';
 import Question from './scenes/Question';
 import Pause from './scenes/Pause';
+import Wall from './scenes/Wall';
 import Sky from './scenes/Sky';
 import Tree from './scenes/Tree';
 import Sunrise from './scenes/Sunrise';
@@ -25,12 +26,13 @@ import FeelingPeople from './scenes/FeelingPeople';
 import Stories from './scenes/Stories';
 import ReadingPlans, { type ReadingPlansHandle } from './sections/ReadingPlans';
 import { feelingByName } from './lib/feelings';
+import { prefetchAnswers, shareAnswer, type ShareResult } from './lib/db';
 import { forgetAll, saveSunrise } from './memory';
 import Ambient from './components/Ambient';
 import BeforeCreation from './components/BeforeCreation';
 
 /** Screens that are mostly words get the quiet ambient backdrop. */
-const WORD_SCENES: Scene[] = ['pause', 'choice', 'god-is', ...QUICK];
+const WORD_SCENES: Scene[] = ['pause', 'wall', 'choice', 'god-is', ...QUICK];
 
 /**
  * In development, ?scene=tree&feeling=lonely (etc.) opens a scene directly;
@@ -66,6 +68,8 @@ export default function App() {
   if (reduced && shown !== state) setShown(state);
   const leaving = !reduced && shown !== state;
   const [message, setMessage] = useState('');
+  // their answer on its way to the wall, if they chose to share it
+  const [shared, setShared] = useState<ShareResult | 'sending' | null>(null);
   const journeyRef = useRef<HTMLDivElement>(null);
   const plansRef = useRef<ReadingPlansHandle>(null);
 
@@ -145,6 +149,7 @@ export default function App() {
 
   const restart = useCallback(() => {
     forgetAll();
+    setShared(null);
     dispatch({ type: 'RESTART' });
   }, []);
 
@@ -155,11 +160,26 @@ export default function App() {
   switch (lost ? 'hard-time' : shown.scene) {
     case 'question':
       scene = (
-        <Question onAnswer={(answer) => dispatch({ type: 'ANSWER', answer })} onHardDay={() => go('hard-time')} />
+        <Question
+          onAnswer={(answer, share) => {
+            dispatch({ type: 'ANSWER', answer });
+            // the wall of others' answers comes after the pause: start loading it now
+            prefetchAnswers();
+            // Sent in the background; the wall says how it went.
+            if (share && answer) {
+              setShared('sending');
+              void shareAnswer(answer).then(setShared);
+            }
+          }}
+          onHardDay={() => go('hard-time')}
+        />
       );
       break;
     case 'pause':
       scene = <Pause answer={shown.answer} onDone={next} announce={announce} />;
+      break;
+    case 'wall':
+      scene = <Wall onDone={next} announce={announce} shared={shared} />;
       break;
     case 'sky':
       scene = <Sky onDone={next} announce={announce} />;

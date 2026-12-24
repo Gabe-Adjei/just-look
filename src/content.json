@@ -7,10 +7,23 @@
     "placeholder": "",
     "submit": "Continue",
     "ratherNotSay": "I'm not sure",
-    "hardDay": "I'm struggling right now"
+    "hardDay": "I'm struggling right now",
+    "share": "Add my answer to the wall",
+    "notShared": "Your answer wasn't added to the wall. You can continue whenever you're ready."
   },
   "pause": {
     "ratherNotSayEcho": "I'm not sure."
+  },
+  "wall": {
+    "title": "What others have said",
+    "label": "Answers other visitors have shared",
+    "loading": "Gathering answers…",
+    "empty": "No answers on the wall yet.",
+    "error": "The wall couldn't be loaded just now.",
+    "more": "Show more",
+    "continue": "Continue",
+    "yours": "Yours will join them once it's been read.",
+    "yoursFailed": "Your answer couldn't be added to the wall just now."
   },
   "sky": {
     "label": "Sky",

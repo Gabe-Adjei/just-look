@@ -1,0 +1,84 @@
+/*
+ * The wall: answers to "Who is God?" that other visitors chose to share.
+ */
+
+.wall {
+  max-width: 34rem;
+  margin-top: 0;
+  padding: clamp(1rem, 6vh, 3rem) 0 1rem;
+}
+
+.wall-title {
+  font-size: clamp(2rem, 8vw, 3rem);
+  outline: none;
+}
+
+.wall-status {
+  margin: 2rem 0 0;
+  color: var(--ink-quiet);
+  font-style: italic;
+  font-size: 1.125rem;
+}
+
+.wall-list {
+  list-style: none;
+  width: 100%;
+  margin: clamp(1.75rem, 5vh, 2.75rem) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* each answer on its own, in their words, like a line spoken into the dark */
+.wall-answer {
+  max-width: 30ch;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 5vw, 1.75rem);
+  line-height: 1.35;
+  font-style: italic;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  white-space: pre-line; /* keep the line breaks they typed */
+  animation: fade-in var(--fade-slow) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 180ms);
+}
+
+/* a small mark between answers */
+.wall-answer + .wall-answer::before {
+  content: '';
+  display: block;
+  width: 0.25rem;
+  height: 0.25rem;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: var(--ink-quiet);
+  opacity: 0.6;
+}
+
+.wall-yours {
+  margin: 2.25rem 0 0;
+  color: var(--ink-quiet);
+  font-style: italic;
+  font-size: 1.0625rem;
+}
+
+.wall-actions {
+  margin-top: clamp(1.75rem, 5vh, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quiet-link.wall-continue {
+  color: var(--ink);
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-answer {
+    animation-delay: 0s;
+  }
+}

@@ -12,6 +12,7 @@
 
 @import './styles/base.css';
 @import './styles/question.css';
+@import './styles/wall.css';
 @import './styles/sky.css';
 @import './styles/tree.css';
 @import './styles/sunrise.css';

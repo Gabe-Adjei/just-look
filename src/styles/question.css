@@ -188,3 +188,55 @@
 .skip:hover {
   color: var(--ink-soft);
 }
+
+/* ---------- Sharing their answer on the wall ---------- */
+/* a quiet choice under the question, off unless they tick it */
+.share-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem; /* comfortable touch target */
+  margin-top: -1.25rem;
+  padding: 0.25rem 0.75rem;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  font-style: italic;
+  cursor: pointer;
+  transition: color 400ms var(--ease);
+}
+.share-choice:hover,
+.share-choice:has(input:checked) {
+  color: var(--ink);
+}
+.share-choice input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+/* words that suggest they may not be safe: help, not a post.
+   A dark backing keeps it readable over the opening's light, and the space
+   below keeps it clear of the replay button. */
+.share-crisis {
+  width: 100%;
+  margin: 2rem 0 4.5rem;
+  padding: 1.5rem 1.35rem 0.75rem;
+  border: 1px solid rgba(232, 228, 220, 0.16);
+  border-radius: 1rem;
+  background: rgba(4, 6, 12, 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  text-align: left;
+  font-size: clamp(1.1rem, 4.2vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  outline: none;
+}
+.share-crisis > .note {
+  margin: 0 0 1.25rem;
+}
+.share-crisis p {
+  margin: 0 0 1rem;
+}
