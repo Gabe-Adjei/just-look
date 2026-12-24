@@ -9,17 +9,23 @@ export type Scene =
   | 'tree'
   | 'sunrise'
   | 'question-again'
-  | 'choice'
+  | 'home'
   | 'god-is'
   | 'hard-time'
   | 'feeling'
   | 'feeling-verse'
   | 'feeling-people'
   | 'stories'
-  | 'sit';
+  | 'sit'
+  | 'plans'
+  | 'verses'
+  | 'answers';
 
-/** The default path through the site. Branches after 'choice' use GO. */
-const ORDER: Scene[] = ['question', 'pause', 'wall', 'sky', 'tree', 'sunrise', 'question-again', 'choice'];
+/**
+ * The journey: the default path for a first visit, ending at Home. Everything
+ * else is reached from Home (or the top bar) with GO.
+ */
+export const ORDER: Scene[] = ['question', 'pause', 'wall', 'sky', 'tree', 'sunrise', 'question-again', 'home'];
 
 export type State = {
   scene: Scene;
@@ -51,7 +57,7 @@ export function reducer(state: State, action: Action): State {
     case 'ANSWER':
       return { ...state, scene: 'pause', answer: clean(action.answer) };
     case 'REVISE':
-      return { ...state, scene: 'choice', revised: clean(action.answer) };
+      return { ...state, scene: 'home', revised: clean(action.answer) };
     case 'NEXT': {
       const i = ORDER.indexOf(state.scene);
       // Late events from a timed scene must never restart a branch.
@@ -71,7 +77,7 @@ export function reducer(state: State, action: Action): State {
   }
 }
 
-/** Screens after the choice, where the back button steps between screens. */
+/** Screens reached from Home, where the back button steps between screens. */
 export const BRANCH: Scene[] = [
   'god-is',
   'hard-time',
@@ -80,10 +86,16 @@ export const BRANCH: Scene[] = [
   'feeling-verse',
   'feeling-people',
   'stories',
+  'plans',
+  'verses',
+  'answers',
 ];
 
-/** The hard-time screens: short pages with a lighter fade between them. */
-export const QUICK: Scene[] = ['hard-time', 'feeling', 'feeling-verse', 'feeling-people', 'stories'];
+/** The journey's screens, for the top bar's "Journey". */
+export const JOURNEY: Scene[] = ORDER.filter((s) => s !== 'home');
+
+/** The Help screens (struggling, with God or with life): short pages with a lighter fade between them. */
+export const QUICK: Scene[] = ['hard-time', 'feeling', 'feeling-verse', 'feeling-people', 'stories', 'plans'];
 
 /** Where "Back" goes when there's no earlier screen to return to (a bookmark, say). */
 export function parentOf(scene: Scene): Scene {
@@ -93,8 +105,9 @@ export function parentOf(scene: Scene): Scene {
       return 'feeling';
     case 'feeling':
     case 'stories':
+    case 'plans':
       return 'hard-time';
     default:
-      return 'choice';
+      return 'home';
   }
 }

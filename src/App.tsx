@@ -3,6 +3,8 @@
 //   - the cross-fade (the old scene fades out before the new one mounts)
 //   - browser history, so the back button steps back one screen at a time
 //   - bookmarked reading weeks (#week/<plan>/<day>)
+//   - where a visit starts: the journey the first time, Home after that
+//   - the top bar (components/SiteNav)
 //   - the live region that announces each scene to screen readers
 //   - which scenes get the quiet starry backdrop
 // Scenes never talk to each other; they call the callbacks App gives them.
@@ -17,36 +19,62 @@ import Sky from './scenes/Sky';
 import Tree from './scenes/Tree';
 import Sunrise from './scenes/Sunrise';
 import QuestionAgain from './scenes/QuestionAgain';
-import Choice from './scenes/Choice';
+import Home from './scenes/Home';
 import GodIs from './scenes/GodIs';
 import HardTime from './scenes/HardTime';
 import Feeling from './scenes/Feeling';
 import FeelingVerse from './scenes/FeelingVerse';
 import FeelingPeople from './scenes/FeelingPeople';
 import Stories from './scenes/Stories';
-import ReadingPlans, { type ReadingPlansHandle } from './sections/ReadingPlans';
-import FavoriteVerses from './sections/FavoriteVerses';
-import { feelingByName } from './lib/feelings';
-import { prefetchAnswers, shareAnswer, type ShareResult } from './lib/db';
+import Week from './scenes/Week';
+import Verses from './scenes/Verses';
+import SiteNav from './components/SiteNav';
+import { feelingByName, feelingFromHash, planFor } from './lib/feelings';
+import { dbConfigured, prefetchAnswers, shareAnswer, type ShareResult } from './lib/db';
 import { forgetAll, saveSunrise } from './memory';
 import Ambient from './components/Ambient';
 import BeforeCreation from './components/BeforeCreation';
 
 /** Screens that are mostly words get the quiet ambient backdrop. */
-const WORD_SCENES: Scene[] = ['pause', 'wall', 'choice', 'god-is', ...QUICK];
+const WORD_SCENES: Scene[] = ['pause', 'wall', 'home', 'god-is', 'verses', 'answers', ...QUICK];
+
+/** The verse wall needs the database; on the dev server it shows anyway, to work on. */
+const VERSES_ON = dbConfigured || import.meta.env.DEV;
 
 /**
- * In development, ?scene=tree&feeling=lonely (etc.) opens a scene directly;
- * that part is stripped from the production build. (A bookmarked reading week,
- * #week/anxious/3, is opened by the reading plans section below the journey.)
+ * Set on a first visit, so later visits start at Home instead of the journey.
+ * Only "yes, they've been here"; nothing about what they did.
+ */
+const VISITED = 'just-look:visited';
+function visitedBefore(): boolean {
+  try {
+    return localStorage.getItem(VISITED) === '1';
+  } catch {
+    return false; // storage blocked: treat every visit as the first
+  }
+}
+
+/**
+ * Where the visit starts:
+ * - a bookmarked reading week (#week/anxious/3) opens that week
+ * - in development, ?scene=tree&feeling=lonely (etc.) opens a scene directly
+ *   (stripped from the production build)
+ * - someone who's been before starts at Home; a first visit takes the journey
  */
 function start(init: State): State {
-  if (!import.meta.env.DEV) return init;
-  const params = new URLSearchParams(window.location.search);
-  const scene = params.get('scene') as Scene | null;
-  if (params.has('sun')) saveSunrise(Number(params.get('sun')));
-  return scene ? { ...init, scene, feeling: params.get('feeling') } : init;
+  const week = feelingFromHash();
+  if (week) return { ...init, scene: 'plans', feeling: week };
+  if (import.meta.env.DEV) {
+    const params = new URLSearchParams(window.location.search);
+    const scene = params.get('scene') as Scene | null;
+    if (params.has('sun')) saveSunrise(Number(params.get('sun')));
+    if (scene) return { ...init, scene, feeling: params.get('feeling') };
+  }
+  return visitedBefore() ? { ...init, scene: 'home' } : init;
 }
+
+/** Screens that each get their own history entry (and Home, which they come back to). */
+const STEPS: Scene[] = [...BRANCH, 'home'];
 
 /** How long the old scene takes to fade out before the new one mounts (ms). */
 const LEAVE_MS = 1400;
@@ -56,8 +84,9 @@ const LEAVE_QUICK_MS = 700;
 /** What each history entry remembers: only which screen, never what they typed. */
 type Entry = { jl: true; scene: Scene; feeling: string | null; depth: number };
 const current = (): Entry | null => (history.state?.jl ? (history.state as Entry) : null);
-/** The address stays as it is: the reading week below may have put its day after the #. */
-const here = () => `${window.location.pathname}${window.location.search}${window.location.hash}`;
+/** The address for a screen: only the reading week keeps its #week/... part. */
+const addressFor = (scene: Scene) =>
+  `${window.location.pathname}${window.location.search}${scene === 'plans' ? window.location.hash : ''}`;
 
 export default function App() {
   const [state, dispatch] = useReducer(reducer, initialState, start);
@@ -72,7 +101,6 @@ export default function App() {
   // their answer on its way to the wall, if they chose to share it
   const [shared, setShared] = useState<ShareResult | 'sending' | null>(null);
   const journeyRef = useRef<HTMLDivElement>(null);
-  const plansRef = useRef<ReadingPlansHandle>(null);
 
   const quick = QUICK.includes(state.scene) && QUICK.includes(shown.scene);
 
@@ -82,18 +110,27 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [state, leaving, quick]);
 
+  // remember that they've been, so next time starts at Home
+  useEffect(() => {
+    try {
+      localStorage.setItem(VISITED, '1');
+    } catch {
+      // storage blocked: nothing to do
+    }
+  }, []);
+
   // ---- history, so the phone's back button steps back one screen ----
   const replacing = useRef(false); // a "Back" with nowhere earlier to go
 
   useEffect(() => {
     const entry: Omit<Entry, 'depth'> = { jl: true, scene: state.scene, feeling: state.feeling };
-    const url = here();
+    const url = addressFor(state.scene);
     const now = current();
     // already here: the back or forward button brought us, or nothing changed
     if (now && now.scene === state.scene && now.feeling === state.feeling) return;
-    // Screens after the choice each get their own entry. The opening
-    // sequence never does, so back can't land in the middle of a timed scene.
-    const stepping = BRANCH.includes(state.scene) && now && (BRANCH.includes(now.scene) || now.scene === 'choice');
+    // Home and the screens reached from it each get their own entry. The
+    // journey never does, so back can't land in the middle of a timed scene.
+    const stepping = STEPS.includes(state.scene) && now && STEPS.includes(now.scene);
     if (stepping && !replacing.current) {
       history.pushState({ ...entry, depth: now.depth + 1 }, '', url);
     } else {
@@ -105,24 +142,25 @@ export default function App() {
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
       const entry = e.state?.jl ? (e.state as Entry) : null;
-      // (an address typed with a new #week/... is the reading plans' to open)
       if (entry) dispatch({ type: 'RESTORE', scene: entry.scene, feeling: entry.feeling });
+      else {
+        // a #week/... address typed or pasted in: open that week
+        const week = feelingFromHash();
+        if (week) dispatch({ type: 'RESTORE', scene: 'plans', feeling: week });
+      }
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // Each new screen starts at the top of the page, if they're looking at the
-  // journey. Someone down in the reading plans stays where they are, even when
-  // a timed scene above moves on by itself.
+  // Each new screen starts at the top of the page.
   const arrived = useRef(false);
   useEffect(() => {
     if (!arrived.current) {
       arrived.current = true;
       return;
     }
-    const journey = journeyRef.current;
-    if (journey && journey.getBoundingClientRect().bottom > 0) window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
   }, [shown.scene, shown.feeling]);
 
   // Screen reader announcements. Clearing first makes repeats announce again.
@@ -145,8 +183,8 @@ export default function App() {
     dispatch({ type: 'GO', scene: parentOf(state.scene) });
   }, [state.scene]);
 
-  /** Down to the reading plans below; with a feeling, its week opens at day 1. */
-  const openWeek = useCallback((feeling?: string | null) => plansRef.current?.open(feeling), []);
+  /** A feeling's week of readings, from day 1. */
+  const openWeek = useCallback((feeling: string | null) => go('plans', feeling), [go]);
 
   const restart = useCallback(() => {
     forgetAll();
@@ -154,8 +192,11 @@ export default function App() {
     dispatch({ type: 'RESTART' });
   }, []);
 
-  // a feeling screen needs a feeling it knows; otherwise start from the hub
-  const lost = ['feeling', 'feeling-verse', 'feeling-people'].includes(shown.scene) && !feelingByName(shown.feeling);
+  // a feeling screen needs a feeling it knows (and the week, a feeling with a
+  // week); otherwise start from the Help screen
+  const lost =
+    (['feeling', 'feeling-verse', 'feeling-people'].includes(shown.scene) && !feelingByName(shown.feeling)) ||
+    (shown.scene === 'plans' && !planFor(shown.feeling));
 
   let scene;
   switch (lost ? 'hard-time' : shown.scene) {
@@ -199,8 +240,18 @@ export default function App() {
         />
       );
       break;
-    case 'choice':
-      scene = <Choice onPick={(s) => go(s)} />;
+    case 'home':
+      scene = <Home onPick={(s) => go(s)} onJourney={restart} />;
+      break;
+    case 'answers':
+      // the answer wall on its own, from Home: no Continue, the top bar and back lead on
+      scene = <Wall announce={announce} shared={shared} />;
+      break;
+    case 'verses':
+      scene = <Verses announce={announce} />;
+      break;
+    case 'plans':
+      scene = <Week name={shown.feeling} announce={announce} onBack={goBack} />;
       break;
     case 'sit':
       scene = <Sunrise quiet announce={announce} onBack={goBack} />;
@@ -210,9 +261,7 @@ export default function App() {
         <GodIs
           answer={shown.revised ?? shown.answer}
           announce={announce}
-          onBack={goBack}
-          onRestart={restart}
-          onWeek={() => openWeek()}
+          onBack={() => go('home')}
         />
       );
       break;
@@ -221,9 +270,7 @@ export default function App() {
         <HardTime
           onFeeling={(name) => go('feeling', name)}
           onStories={() => go('stories')}
-          onWeeks={() => openWeek()}
-          onSit={() => go('sit')}
-          onBack={goBack}
+          onBack={() => go('home')}
         />
       );
       break;
@@ -265,6 +312,14 @@ export default function App() {
 
   return (
     <>
+      <SiteNav
+        scene={state.scene}
+        onHome={() => go('home')}
+        onJourney={restart}
+        onHelp={() => go('hard-time')}
+        onVerses={() => go('verses')}
+        versesOn={VERSES_ON}
+      />
       <main>
         {/* The journey: one scene at a time, filling the first screen of the page. */}
         <div ref={journeyRef} className="journey">
@@ -279,12 +334,6 @@ export default function App() {
             ) : scene}
           </div>
         </div>
-
-        {/* Below it, the reading weeks: scroll down, say how you feel, and a week opens. */}
-        <ReadingPlans ref={plansRef} announce={announce} />
-
-        {/* Under the weeks: favorite verses, shared and read by visitors. */}
-        <FavoriteVerses announce={announce} />
       </main>
       {/* a fine, still film grain over everything, for texture */}
       <div className="grain" aria-hidden="true" />

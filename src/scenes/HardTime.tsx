@@ -14,8 +14,6 @@ type Props = {
   /** They named a feeling we know: open its own screen. */
   onFeeling: (name: string) => void;
   onStories: () => void;
-  onWeeks: () => void;
-  onSit: () => void;
   onBack: () => void;
 };
 
@@ -25,7 +23,7 @@ type Props = {
  * stay with it. Words that suggest they may not be safe are answered here,
  * straight away, with people who can help.
  */
-export default function HardTime({ onFeeling, onStories, onWeeks, onSit, onBack }: Props) {
+export default function HardTime({ onFeeling, onStories, onBack }: Props) {
   const c = content.hardTime;
   const f = c.feelings;
   const faith = f.list.filter((x) => x.group === 'faith');
@@ -153,13 +151,6 @@ export default function HardTime({ onFeeling, onStories, onWeeks, onSit, onBack 
         <button type="button" className="quiet-link" onClick={onStories}>
           {c.links.stories}
           <span aria-hidden="true"> →</span>
-        </button>
-        <button type="button" className="quiet-link" onClick={onWeeks}>
-          {c.links.weeks}
-          <span aria-hidden="true"> →</span>
-        </button>
-        <button type="button" className="quiet-link" onClick={onSit}>
-          {c.sit}
         </button>
         <button type="button" className="quiet-link" onClick={onBack}>
           {c.back}

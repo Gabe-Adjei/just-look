@@ -6,14 +6,11 @@
  */
 
 .favorite-verses {
-  position: relative;
-  z-index: 1;
-  /* less above than the weeks have: their own bottom padding already makes the gap */
-  padding: 2.75rem max(1.75rem, env(safe-area-inset-right)) max(5rem, env(safe-area-inset-bottom))
-    max(1.75rem, env(safe-area-inset-left));
-  background: var(--bg);
-  border-top: 1px solid rgba(232, 228, 220, 0.14);
-  scroll-margin-top: 1rem;
+  width: 100%;
+  padding-bottom: max(3rem, env(safe-area-inset-bottom));
+}
+.verses-title {
+  outline: none;
 }
 
 .verses {

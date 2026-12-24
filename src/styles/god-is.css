@@ -64,7 +64,7 @@
   overflow-y: auto;
   display: grid;
   place-items: center;
-  padding: max(3.5rem, env(safe-area-inset-top)) 1.5rem max(5rem, env(safe-area-inset-bottom));
+  padding: calc(var(--nav-h) + 2rem) 1.5rem max(5rem, env(safe-area-inset-bottom));
   transition: opacity 900ms var(--ease);
 }
 .godis-body.is-leaving {
@@ -191,7 +191,7 @@
 
 .godis-count {
   position: absolute;
-  top: max(1.25rem, env(safe-area-inset-top));
+  top: calc(var(--nav-h) + 0.75rem); /* under the top bar */
   left: 0;
   right: 0;
   margin: 0;

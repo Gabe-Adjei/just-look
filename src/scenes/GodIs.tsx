@@ -17,14 +17,12 @@ type Props = {
   answer: string | null;
   announce: (message: string) => void;
   onBack: () => void;
-  onRestart: () => void;
-  onWeek: () => void;
 };
 
 /** How long one trait takes to fade before the next arrives (ms). */
 const LEAVE_MS = 900;
 
-export default function GodIs({ answer, announce, onBack, onRestart, onWeek }: Props) {
+export default function GodIs({ answer, announce, onBack }: Props) {
   const c = content.godIs;
   const traits = c.traits;
   const reduced = useReducedMotion();
@@ -132,14 +130,8 @@ export default function GodIs({ answer, announce, onBack, onRestart, onWeek }: P
             </h2>
             {answer && <p className="godis-answer fade-in-slow delayed">{answer}</p>}
             <div className="godis-end-links fade-in-slow delayed">
-              <button type="button" className="quiet-link" onClick={onWeek}>
-                {c.end.week}
-              </button>
               <button type="button" className="quiet-link" onClick={onBack}>
                 {c.end.back}
-              </button>
-              <button type="button" className="quiet-link" onClick={onRestart}>
-                {c.end.again}
               </button>
             </div>
           </div>

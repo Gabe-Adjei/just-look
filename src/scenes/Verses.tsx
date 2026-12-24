@@ -1,7 +1,6 @@
-// "What's your favorite Bible verse?": a section at the bottom of the page,
-// under the reading weeks. Visitors can share a verse (it waits for approval,
-// like the answer wall) and read the ones others have shared. It loads the
-// shared verses only once someone scrolls near it.
+// "What's your favorite Bible verse?": the verse wall, its own screen, reached
+// from Home or the top bar. Visitors can share a verse (it waits for approval,
+// like the answer wall) and read the ones others have shared.
 //
 // One box: they type the verse the way they remember it, or where it's found.
 // - Where it's found ("jn 3 16", "Phillipians 4:13"): the reference is checked
@@ -18,12 +17,13 @@
 // it's up yet; they can change it (back for approval) or take it down.
 //
 // Verses go to the favorite_verses table through lib/db.ts. Without a
-// database the section is hidden on the live site; on the dev server it
-// still shows, so it can be worked on, and says sharing isn't set up.
+// database Home and the top bar leave it out on the live site; on the dev
+// server it still shows, so it can be worked on.
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import content from '../content';
 import CrisisHelp from '../components/CrisisHelp';
+import ScreenHeading from '../components/ScreenHeading';
 import { dbConfigured, isCrisis, listVerses, myPosts, removeMine, shareVerse, type MyVerse, type SharedVerse, type ShareResult } from '../lib/db';
 import { canSearch, checkReference, findVerses, prepareSearch, wordsFor, type Check, type Found } from '../lib/bible';
 
@@ -37,13 +37,10 @@ const PAGE = 12;
 /** How long to wait after they stop typing before searching by words (ms). */
 const SEARCH_DELAY = 350;
 
-/** Shown when there's a database, and always on the dev server. */
-const ON = dbConfigured || import.meta.env.DEV;
-
 /** Did they type a reference ("John 3:16", "ps 23") rather than words? */
 const isReference = (check: Check) => check.kind !== 'no-book' && check.kind !== 'empty';
 
-export default function FavoriteVerses({ announce }: Props) {
+export default function Verses({ announce }: Props) {
   const c = content.verses;
   const [query, setQuery] = useState('');
   const [touched, setTouched] = useState(false);
@@ -54,9 +51,6 @@ export default function FavoriteVerses({ announce }: Props) {
   const [status, setStatus] = useState<ShareResult | 'sending' | null>(null);
   const [list, setList] = useState<SharedVerse[] | null | 'loading'>('loading');
   const [count, setCount] = useState(PAGE);
-  const sectionRef = useRef<HTMLElement>(null);
-  // true once they've scrolled near the section: only then is anything loaded
-  const [near, setNear] = useState(false);
   const crisisRef = useRef<HTMLDivElement>(null);
   // their own verse, if they've shared one; while changing it, the box shows again
   const [mine, setMine] = useState<MyVerse | null>(null);
@@ -74,24 +68,8 @@ export default function FavoriteVerses({ announce }: Props) {
     ? results?.[0]
     : results?.find((r) => picked && picked.q === q && r.ref.label === picked.label);
 
-  // Wait until they scroll near the section before loading anything.
+  // their own verse, and everyone else's
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!ON || !el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setNear(true);
-        io.disconnect();
-      },
-      { rootMargin: '800px 0px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!near) return;
     let current = true;
     void myPosts().then((posts) => current && setMine(posts?.verse ?? null));
     void listVerses().then((verses) => {
@@ -102,7 +80,7 @@ export default function FavoriteVerses({ announce }: Props) {
     return () => {
       current = false;
     };
-  }, [near]);
+  }, []);
 
   // Look the verse up whenever what they've typed changes.
   useEffect(() => {
@@ -132,8 +110,6 @@ export default function FavoriteVerses({ announce }: Props) {
     crisisRef.current?.focus({ preventScroll: true });
     crisisRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [crisis, status]);
-
-  if (!ON) return null;
 
   const share = async (e: FormEvent) => {
     e.preventDefault();
@@ -179,11 +155,9 @@ export default function FavoriteVerses({ announce }: Props) {
   const verses = Array.isArray(list) ? list.filter((v) => v.id !== mine?.id) : [];
 
   return (
-    <section ref={sectionRef} id="verses" className="favorite-verses" aria-labelledby="verses-title">
+    <article className="favorite-verses fade-in-slow">
       <div className="stack verses">
-        <h2 id="verses-title" className="hard-title verses-title">
-          {c.title}
-        </h2>
+        <ScreenHeading className="verses-title">{c.title}</ScreenHeading>
         <p className="verses-intro">{c.intro}</p>
 
         {mine && !changing && (
@@ -300,7 +274,7 @@ export default function FavoriteVerses({ announce }: Props) {
 
         <section className="verses-others" aria-label={c.label}>
           <p className="verses-label">{c.others}</p>
-          {list === 'loading' && near && <p className="verses-status">{c.loading}</p>}
+          {list === 'loading' && <p className="verses-status">{c.loading}</p>}
           {list === null && <p className="verses-status">{c.error}</p>}
           {Array.isArray(list) && list.length === 0 && <p className="verses-status">{c.empty}</p>}
           {verses.length > 0 && (
@@ -329,7 +303,7 @@ export default function FavoriteVerses({ announce }: Props) {
         )}
 
       </div>
-    </section>
+    </article>
   );
 }
 

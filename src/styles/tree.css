@@ -399,7 +399,7 @@
   pointer-events: none;
 }
 
-.tree-words { top: max(6svh, env(safe-area-inset-top)); }
+.tree-words { top: max(6svh, calc(var(--nav-h) + 0.75rem)); }
 
 .tree-words button,
 .sunrise-words button {

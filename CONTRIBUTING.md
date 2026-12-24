@@ -29,12 +29,14 @@ src/
     Tree.tsx            4  the tree through the seasons
     Sunrise.tsx         5  hold to bring the sun up (also "Sit with the sunrise")
     QuestionAgain.tsx   6  the question again
-    Choice.tsx          7  three ways forward
+    Home.tsx            7  where the journey ends and later visits start
     GodIs.tsx              "God is...": one trait at a time, with its verse
-    HardTime.tsx           the struggling hub; Feeling, FeelingVerse, FeelingPeople,
-                           Stories and Plans are the screens inside it
+    HardTime.tsx           the struggling hub (Help); Feeling, FeelingVerse, FeelingPeople,
+                           Stories and Week are the screens inside it
+    Verses.tsx             the favorite-verse wall
+    Wall.tsx               the answer wall (in the journey, and on its own from Home)
 
-  components/         pieces shared by scenes (back link, skip button, backdrops, TreeArt)
+  components/         pieces shared by scenes (top bar, back link, skip button, backdrops, TreeArt)
   hooks/              useReducedMotion, useIdleHint (shows a hint after a still moment)
 
   lib/                plain TypeScript, no React: drawing and logic
@@ -54,11 +56,11 @@ src/
 
 ## How a visit flows
 
-`state.ts` holds one scene at a time. The opening runs in a fixed order (Question → Pause → Sky → Tree → Sunrise → QuestionAgain → Choice), each scene calling `onDone` to move on. From Choice, a person branches to "God is", "Sit with the sunrise" or the hard-time area.
+`state.ts` holds one scene at a time. The journey runs in a fixed order (Question → Pause → Wall → Sky → Tree → Sunrise → QuestionAgain → Home), each scene calling `onDone` to move on. A first visit starts at Question; later visits start at Home. From Home, a person goes to "God is", Help (the hard-time area), "Sit with the sunrise", either wall, or the journey again. The top bar reaches Home, the journey, Help and the verse wall from anywhere.
 
 Scenes never talk to each other. Each receives callbacks from `App.tsx` (`onDone`, `onBack`, `onFeeling` and so on) and calls them. To change where a button goes, change the callback in `App.tsx`. To change where "back" goes, change `parentOf()` in `state.ts`.
 
-After Choice, every screen gets a browser history entry, so the phone's back button steps back one screen. The opening sequence never adds entries, so back can't land in the middle of a timed scene.
+Home and every screen after it get a browser history entry, so the phone's back button steps back one screen. The opening sequence never adds entries, so back can't land in the middle of a timed scene.
 
 ## Changing the words
 

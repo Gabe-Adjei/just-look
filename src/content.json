@@ -111,11 +111,22 @@
     "note": "Change it, add to it, or leave it as it is.",
     "submit": "Continue"
   },
-  "choice": {
-    "label": "Where would you like to go from here?",
-    "bible": "Show me who the Bible says He is",
-    "hardTime": "I'm struggling, with God or with life",
-    "sit": "I just want to sit here"
+  "home": {
+    "title": "Where would you like to go?",
+    "godIs": "Who the Bible says God is",
+    "help": "I'm struggling, with God or with life",
+    "sit": "Sit with the sunrise",
+    "wallsLabel": "What other visitors have shared",
+    "answers": "Who they say God is",
+    "verses": "Their favorite verses",
+    "journey": "Take the journey again"
+  },
+  "nav": {
+    "label": "Site",
+    "home": "Home",
+    "journey": "Journey",
+    "help": "Help",
+    "verses": "Verses"
   },
   "common": {
     "skip": "Skip",
@@ -222,9 +233,7 @@
     ],
     "end": {
       "title": "Who is God?",
-      "again": "Start again",
-      "back": "Back to the choices",
-      "week": "Seven days of readings to grow your faith"
+      "back": "Back home"
     }
   },
   "hardTime": {
@@ -233,8 +242,7 @@
       "You don't have to believe anything, or feel anything, to be here. Doubt, distance and dry seasons run all through the Bible, in the lives of people God never gave up on.",
       "Pick what's closest to where you are. There's a verse for right now, people who've been there, and a week of short readings to help you grow through it."
     ],
-    "sit": "Sit with the sunrise for a while",
-    "back": "Back to the choices",
+    "back": "Back home",
     "feelings": {
       "heading": "Where are you with God right now?",
       "placeholder": "or say it in your own words",
@@ -1207,8 +1215,7 @@
     },
     "noMatch": "Or pick the word that's closest:",
     "links": {
-      "stories": "Stories of people who went through it",
-      "weeks": "A week of readings"
+      "stories": "Stories of people who went through it"
     },
     "feelingScreen": {
       "label": "What would help right now?",
@@ -1225,15 +1232,7 @@
   "plans": {
     "title": "A week to grow through it",
     "intro": "Seven short readings for wherever you are. One a day, about five minutes. Go at your own pace.",
-    "finder": {
-      "heading": "How are you feeling?",
-      "placeholder": "type a feeling, or choose one below",
-      "submit": "Find my week",
-      "noMatch": "I couldn't find a week for that. Choose the one that's closest:",
-      "change": "Choose a different week"
-    },
     "privacy": "Nothing here is saved. To come back to a day, bookmark the page.",
-    "choose": "Choose one",
     "day": "Day",
     "of": "of",
     "toSitWith": "To sit with",
@@ -1242,8 +1241,6 @@
     "next": "Next day",
     "days": "Days",
     "done": "That's the week. You can start it again, or go through another.",
-    "fromFeeling": "Spend a week with this",
-    "open": "Readings for a hard week",
     "list": [
       {
         "id": "far",
@@ -2614,10 +2611,6 @@
         ],
         "group": "life"
       }
-    ],
-    "groups": {
-      "faith": "Where you are with God",
-      "life": "What you're carrying"
-    }
+    ]
   }
 }

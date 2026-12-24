@@ -49,7 +49,7 @@ Visitors can choose to share their answer to "Who is God?" or a favorite verse, 
   ```
   Both are safe in the website: the key can only do what the tables' rules allow. **Never use the `sb_secret_` key here.** On your host (Netlify, Vercel and so on), add the same two settings as environment variables before building. Without them the site builds and works, but sends nothing.
 - **Where it shows.** On the first "Who is God?" question, visitors can tick "Add my answer to the wall" (off by default). After the pause, the wall screen ([`src/scenes/Wall.tsx`](src/scenes/Wall.tsx)) shows approved answers, newest first. Without a database set up, the checkbox and the wall are hidden.
-- **Favorite verses.** At the bottom of the page, under the reading weeks, "What's your favorite Bible verse?" ([`src/sections/FavoriteVerses.tsx`](src/sections/FavoriteVerses.tsx)) lets visitors share one, where it's found and its words, into `favorite_verses`, and shows the approved ones. There's one box: visitors type the verse the way they remember it, or where it's found. A reference is checked and corrected against the World English Bible ("jn 3 16" becomes John 3:16; "Psalm 151:1" says Psalms has 150 chapters). Words are searched across the whole Bible and the closest verses are offered to choose from ("you don't know what I'm doing now but later you'll understand" finds John 13:7). Only a real verse, in the WEB's exact words, can be shared. Each visitor has one answer and one verse, which they can change or take down (see [`supabase/SETUP-FOR-BRIAN.md`](supabase/SETUP-FOR-BRIAN.md)). If that table doesn't exist yet, [`supabase/favorite_verses.sql`](supabase/favorite_verses.sql) creates it with the same rules as `god_answers` (safe to run more than once). It loads the shared verses only when someone scrolls near it. Without a database the section is hidden on the live site; the dev server still shows it.
+- **Favorite verses.** The verse wall, "What's your favorite Bible verse?" ([`src/scenes/Verses.tsx`](src/scenes/Verses.tsx)), is its own screen, reached from Home or the top bar. It lets visitors share one, where it's found and its words, into `favorite_verses`, and shows the approved ones. There's one box: visitors type the verse the way they remember it, or where it's found. A reference is checked and corrected against the World English Bible ("jn 3 16" becomes John 3:16; "Psalm 151:1" says Psalms has 150 chapters). Words are searched across the whole Bible and the closest verses are offered to choose from ("you don't know what I'm doing now but later you'll understand" finds John 13:7). Only a real verse, in the WEB's exact words, can be shared. Each visitor has one answer and one verse, which they can change or take down (see [`supabase/SETUP-FOR-BRIAN.md`](supabase/SETUP-FOR-BRIAN.md)). If that table doesn't exist yet, [`supabase/favorite_verses.sql`](supabase/favorite_verses.sql) creates it with the same rules as `god_answers` (safe to run more than once). Without a database it's left out of Home and the top bar on the live site; the dev server still shows it.
 - **Rules.** Visitors can add posts and read approved ones, nothing else. Every post starts with `approved = false` and stays hidden.
 - **Approving.** In the Supabase dashboard, open **Table Editor**, choose a table, and tick `approved` on the posts you're happy to show. Delete the rest.
 - **Safety.** Posts with crisis words are never sent; the person sees the help numbers instead. Posts are anonymous, with no names or emails.
@@ -74,21 +74,24 @@ All text lives in [`src/content.json`](src/content.json). That includes every li
 
 For a fuller guide to working on the code (where things live, and how to add a feeling, a reading week or a story), see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- The page scrolls and has two parts:
-  - **The journey** fills the first screen. It shows one scene at a time, as before: the question, the sky, the tree, the sunrise, the choices, and everything after them.
-  - **The reading plans** ([`src/sections/ReadingPlans.tsx`](src/sections/ReadingPlans.tsx)) sit below it. Someone types how they feel or taps a feeling, and that feeling's 7-day plan opens right there in the section. The "week of readings" links in the journey scroll down to it, with the feeling already chosen when there is one.
+- The site shows one screen at a time:
+  - **The journey**: the question, the pause, the answer wall, the sky, the tree, the sunrise, and the question again. A first visit starts here.
+  - **Home** ([`src/scenes/Home.tsx`](src/scenes/Home.tsx)), where the journey ends and where later visits start. It lists every part of the site once: who the Bible says God is, help for a hard time, sitting with the sunrise, the two walls (what visitors say God is, their favorite verses), and the journey again.
+  - **A top bar** ([`src/components/SiteNav.tsx`](src/components/SiteNav.tsx)) on every screen: Home · Journey · Help · Verses. The part they're in is lit.
+- A first visit is remembered with one flag in `localStorage` (`just-look:visited`) so the next visit opens at Home. It says only that they've been before.
 - [`src/state.ts`](src/state.ts) is a small state machine with one scene at a time, plus the answers. Everything is kept in memory only.
 - [`src/scenes/`](src/scenes/) holds one component per scene.
-- After the three choices, each screen gets its own browser history entry, so the phone's back button steps back one screen. The opening sequence (question to choices) never adds entries, so back can't land in the middle of a timed scene.
+- Home and every screen reached from it get their own browser history entry, so the phone's back button steps back one screen. The journey never adds entries, so back can't land in the middle of a timed scene.
 - The site is for people who don't believe, or whose faith has gone dry. The "struggling" area opens by asking where someone is with God (far away, not sure He's real, unanswered prayers, dry, curious, angry at God, too far gone, wanting to start again). Everyday feelings such as anxious, lonely or grieving sit below as a smaller second group. Each one has a short encouragement, a verse, people from the Bible, and a 7-day plan.
 - The "struggling" area is a set of short screens:
   - the hub: choosing where you are, or typing it
   - a feeling's three paths: a verse for right now, people who've been through it, a week of readings
   - all the stories
 
-  Each feeling's "week" button scrolls down to the reading plans section and opens that week.
-- [`src/lib/feelings.ts`](src/lib/feelings.ts) matches what someone types to a feeling or faith state, both in the hard-time hub and in the reading plans. It quietly checks a short list of crisis phrases first ("I want to die" and so on). Only those bring up help numbers; they appear nowhere else on the site.
-- A timed scene in the journey never pulls focus or scrolls the page back up while someone is reading or typing in the plans below ([`src/lib/focus.ts`](src/lib/focus.ts)).
+  - a feeling's week of readings, one day at a time ([`src/scenes/Week.tsx`](src/scenes/Week.tsx))
+
+  Feelings are asked in this one place only; the verse, the people and the week all follow from it.
+- [`src/lib/feelings.ts`](src/lib/feelings.ts) matches what someone types to a feeling or faith state, in the hard-time hub. It quietly checks a short list of crisis phrases first ("I want to die" and so on). Only those bring up help numbers; they appear nowhere else on the site.
 - [`src/lib/`](src/lib/) holds the drawing:
   - `skyPainter.ts` is the painted sky (canvas).
   - `tree.ts` builds the tree's shape. `treeScenery.ts` makes the forest, grass, falling leaves and wind, and `components/TreeArt.tsx` draws the tree as SVG layers.
@@ -99,7 +102,7 @@ For a fuller guide to working on the code (where things live, and how to add a f
 
 ## Privacy
 
-There are no analytics, cookies or accounts. Answers live only in the page's memory, unless the visitor chooses to share one on a wall. Then that text alone goes to the site's database, anonymously, and waits for approval before anyone sees it. Sharing also keeps a random key in the browser (`localStorage`, like a cookie), so the visitor has one answer and one verse they can change or take down later. The database stores only a hash of that key. Nothing is stored for someone who doesn't share.
+There are no analytics, cookies or accounts. One `localStorage` flag notes that the browser has visited before, so it can open at Home; it holds nothing else. Answers live only in the page's memory, unless the visitor chooses to share one on a wall. Then that text alone goes to the site's database, anonymously, and waits for approval before anyone sees it. Sharing also keeps a random key in the browser (`localStorage`, like a cookie), so the visitor has one answer and one verse they can change or take down later. The database stores only a hash of that key. Nothing is stored for someone who doesn't share.
 
 The back button needs browser history. Each history entry records only which screen of the journey it was and, in the hard-time area, the feeling chosen from the list (for example "lonely"). Nothing they type is recorded, and feelings never appear in the address. The one exception is an open reading week, whose address (such as `#week/anxious/3`) shows the plan and day so it can be bookmarked. Changing day doesn't add a history entry.
 
@@ -127,10 +130,12 @@ These are stripped from the production build.
 | `?scene=tree&season=3` | the tree in a given season (0 to 4) |
 | `?scene=sit&sun=0.6` | "just sit here", with the sun partly up (0 to 1) |
 | `?scene=god-is&trait=5&reveal` | a "God is" trait (0 to 9), already revealed |
-| `?scene=choice` | the three choices |
+| `?scene=home` | Home |
+| `?scene=verses` | the verse wall |
+| `?scene=answers` | the answer wall, on its own |
 | `?scene=hard-time` | the hard-time hub |
 | `?scene=feeling&feeling=lonely` | a feeling's three paths |
 | `?scene=feeling-verse&feeling=lonely` | its verses |
 | `?scene=feeling-people&feeling=lonely` | its people |
 | `?scene=stories` | all the stories |
-| `#week` or `#week/anxious/3` | scrolls to the reading plans, or opens one day there (also works in production) |
+| `#week/anxious/3` | opens that week at that day (also works in production) |

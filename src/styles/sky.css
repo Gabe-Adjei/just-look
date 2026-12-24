@@ -204,7 +204,7 @@ body {
 
 .gate-done {
   position: absolute;
-  top: max(1rem, env(safe-area-inset-top));
+  top: calc(var(--nav-h) + 0.75rem); /* under the top bar */
   left: max(1rem, env(safe-area-inset-left));
   z-index: 2;
   border: 0;

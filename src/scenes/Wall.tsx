@@ -13,7 +13,8 @@ import { focusQuietly } from '../lib/focus';
 import { dbConfigured, myPosts, removeMine, takeAnswers, type MyAnswer, type SharedAnswer, type ShareResult } from '../lib/db';
 
 type Props = {
-  onDone: () => void;
+  /** On the journey: carry on. Opened from Home there's nowhere to carry on to, so no Continue. */
+  onDone?: () => void;
   announce: (message: string) => void;
   /** How sharing their own answer went, if they chose to share it. */
   shared: ShareResult | 'sending' | null;
@@ -54,7 +55,7 @@ export default function Wall({ onDone, announce, shared }: Props) {
   useEffect(() => {
     // Without a database there is no wall: carry straight on.
     if (!dbConfigured) {
-      onDone();
+      onDone?.();
       return;
     }
     focusQuietly(headingRef.current);
@@ -124,11 +125,13 @@ export default function Wall({ onDone, announce, shared }: Props) {
       )}
 
       {/* pinned to the bottom of the screen, so it's in reach however long the wall is */}
+      {onDone && (
       <div className="continue-bar">
         <button type="button" className="quiet-link wall-continue" onClick={onDone}>
           {c.continue} <span aria-hidden="true">→</span>
         </button>
       </div>
+      )}
     </div>
   );
 }

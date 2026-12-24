@@ -97,7 +97,8 @@ textarea {
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: max(2rem, env(safe-area-inset-top)) max(1.75rem, env(safe-area-inset-right))
+  /* clear of the top bar (nav.css) */
+  padding: calc(var(--nav-h) + 1.25rem) max(1.75rem, env(safe-area-inset-right))
     max(4.5rem, env(safe-area-inset-bottom)) max(1.75rem, env(safe-area-inset-left));
   opacity: 1;
   transition: opacity var(--fade-out) var(--ease);

@@ -9,6 +9,7 @@
 // phrases to hardTime.feelings.crisis.words in content.json.
 
 import content from '../content';
+import { currentWeekHash, readWeek } from './week';
 
 const f = content.hardTime.feelings;
 const stories = content.hardTime.stories.list;
@@ -92,3 +93,10 @@ export function versesFor(feeling: Feeling): QuickVerse[] {
 export const labelFor = (feeling: Feeling) => `${feeling.label[0].toUpperCase()}${feeling.label.slice(1)}`;
 /** The feeling screen's title: "Lonely." or "God feels far away." */
 export const titleFor = (feeling: Feeling) => `${labelFor(feeling)}.`;
+
+/** The feeling a bookmarked week (#week/anxious/3) belongs to, or null. Two feelings can share a week. */
+export function feelingFromHash(hash = window.location.hash): string | null {
+  if (!currentWeekHash(hash)) return null;
+  const { id } = readWeek(hash);
+  return (content.hardTime.feelings.list.find((x) => x.name === id && x.plan) ?? content.hardTime.feelings.list.find((x) => x.plan === id))?.name ?? null;
+}
