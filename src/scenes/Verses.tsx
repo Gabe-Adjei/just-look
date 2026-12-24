@@ -12,8 +12,10 @@
 // Only a real verse, in the WEB's exact words, can be shared. Nothing they
 // type is sent anywhere until they press "Share it".
 //
-// It opens on its question alone, in the middle of the screen; the question
-// fades, and the box and everyone's verses come in its place. The verses are
+// It opens on its question. Someone who hasn't shared a verse yet finds the
+// box right under it, to answer there and then; everyone's verses are below.
+// Someone who already has one sees the question fade, and the page goes on
+// to everyone's verses. The verses are
 // scattered like the stars behind them (lib/scatter.ts), like the answer wall.
 //
 // Each visitor has one verse (lib/key.ts keeps track of which is theirs).
@@ -48,6 +50,9 @@ const PAGE = 18;
 /** How long their verse takes to rise away into the stars once shared; keep in step with .verses-sent (ms). */
 const SEND_OFF_MS = 1800;
 
+/** The question's fade, once they've shared; keep in step with .verses-title in verses.css (ms). */
+const QUESTION_FADE_MS = 1000;
+
 /** How long to wait after they stop typing before searching by words (ms). */
 const SEARCH_DELAY = 350;
 
@@ -69,8 +74,11 @@ export default function Verses({ announce }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const boxRef = useRef<HTMLTextAreaElement>(null);
-  // the question alone first; then, as it fades, the rest comes in its place
-  const showing = useTitleFirst();
+  // the question holds a moment before it fades (only for someone who's already shared)
+  const held = useTitleFirst();
+  // whether we know yet if they've shared one, and whether the question has gone
+  const [known, setKnown] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   useEffect(() => {
     focusQuietly(headingRef.current);
   }, []);
@@ -102,7 +110,11 @@ export default function Verses({ announce }: Props) {
   // their own verse, and everyone else's
   useEffect(() => {
     let current = true;
-    void myPosts().then((posts) => current && setMine(posts?.verse ?? null));
+    void myPosts().then((posts) => {
+      if (!current) return;
+      setMine(posts?.verse ?? null);
+      setKnown(true);
+    });
     void listVerses().then((verses) => {
       if (!current) return;
       // on the dev server with no database, show an empty list rather than an error
@@ -189,20 +201,32 @@ export default function Verses({ announce }: Props) {
   // their own isn't repeated among everyone else's
   const verses = Array.isArray(list) ? list.filter((v) => v.id !== mine?.id) : [];
   // as the page scrolls, near verses move a little faster than far ones
-  useScrollDepth(listRef, showing && verses.length > 0);
+  // no verse of theirs yet (or changing it): the box under the question
+  const asking = !mine || changing;
+  // they have one: the question fades, then gives way to everyone's verses
+  const fading = known && held && !asking && !sentOff;
+  useEffect(() => {
+    if (!fading) return;
+    const timer = window.setTimeout(() => setCollapsed(true), reduced ? 0 : QUESTION_FADE_MS);
+    return () => window.clearTimeout(timer);
+  }, [fading, reduced]);
+  const showOthers = known && (asking ? !sentOff : collapsed);
+  useScrollDepth(listRef, showOthers && verses.length > 0);
 
   return (
     <article className="favorite-verses fade-in-slow">
       <div className="stack verses">
-        {/* alone in the middle of the screen at first, then gone; still the page's heading for screen readers */}
-        <h1 ref={headingRef} tabIndex={-1} className={`title verses-title intro-title ${showing ? 'is-gone' : ''}`}>
-          {c.title}
-        </h1>
+        {/* the question, with the box under it for someone who hasn't shared one yet */}
+        {collapsed ? (
+          <h1 className="visually-hidden">{c.title}</h1>
+        ) : (
+          <section className="verses-ask">
+            <h1 ref={headingRef} tabIndex={-1} className={`title verses-title ${fading ? 'is-gone' : ''}`}>
+              {c.title}
+            </h1>
 
-        {showing && (
-          <div className="verses-body">
-            {/* how to share one; once theirs is shared, it's not needed (their row is at the foot) */}
-            {!(mine && !changing) && !sentOff && <p className="verses-intro fade-in">{c.intro}</p>}
+            {known && asking && !sentOff && <p className="verses-intro fade-in">{c.intro}</p>}
+            {takenDown && asking && <p className="verses-status">{c.takenDown}</p>}
 
             {/* the verse they just shared, rising away into the stars */}
             {sentOff && (
@@ -212,9 +236,7 @@ export default function Verses({ announce }: Props) {
               </figure>
             )}
 
-            {takenDown && <p className="verses-status">{c.takenDown}</p>}
-
-            {showBox && !sentOff && (
+            {known && showBox && !sentOff && (
               <form className="verses-form fade-in" onSubmit={share}>
                 <label className="verses-field">
                   <span className="verses-label">{c.box}</span>
@@ -289,7 +311,11 @@ export default function Verses({ announce }: Props) {
                 )}
               </form>
             )}
+          </section>
+        )}
 
+        {known && (
+          <div className="verses-body">
             {/* how sharing went (once their verse shows above, it says so itself) */}
             {status && status !== 'sending' && status !== 'crisis' && !(shared && mine) && (
               <p className="verses-status" role="status">
@@ -302,31 +328,33 @@ export default function Verses({ announce }: Props) {
               </div>
             )}
 
-            <section className="verses-others" aria-label={c.label}>
-              <p className="verses-label">{c.others}</p>
-              {list === 'loading' && <p className="verses-status">{c.loading}</p>}
-              {list === null && <p className="verses-status">{c.error}</p>}
-              {Array.isArray(list) && list.length === 0 && <p className="verses-status">{c.empty}</p>}
-              {verses.length > 0 && (
-                <ul ref={listRef} className="verses-list scatter">
-                  {verses.slice(0, count).map((v, i) => (
-                    <li
-                      key={v.id}
-                      className={`verses-item scatter-item ${v.verse.length > LONG ? 'is-long' : ''}`}
-                      // each verse arrives a moment after the one before, at its own place and depth
-                      style={{ '--i': i % PAGE, ...placeFor(v.id, v.verse) } as CSSProperties}
-                    >
-                      <span className="scatter-words">
-                        <blockquote className="verses-quote">{v.verse}</blockquote>
-                        <cite className="verses-ref">{v.reference}</cite>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
+            {showOthers && (
+              <section className="verses-others" aria-label={c.label}>
+                <p className="verses-label">{c.others}</p>
+                {list === 'loading' && <p className="verses-status">{c.loading}</p>}
+                {list === null && <p className="verses-status">{c.error}</p>}
+                {Array.isArray(list) && list.length === 0 && <p className="verses-status">{c.empty}</p>}
+                {verses.length > 0 && (
+                  <ul ref={listRef} className="verses-list scatter">
+                    {verses.slice(0, count).map((v, i) => (
+                      <li
+                        key={v.id}
+                        className={`verses-item scatter-item ${v.verse.length > LONG ? 'is-long' : ''}`}
+                        // each verse arrives a moment after the one before, at its own place and depth
+                        style={{ '--i': i % PAGE, ...placeFor(v.id, v.verse) } as CSSProperties}
+                      >
+                        <span className="scatter-words">
+                          <blockquote className="verses-quote">{v.verse}</blockquote>
+                          <cite className="verses-ref">{v.reference}</cite>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
 
-            {verses.length > count && (
+            {showOthers && verses.length > count && (
               <div className="verses-actions">
                 <button type="button" className="quiet-link" onClick={() => setCount((n) => n + PAGE)}>
                   {c.more}
@@ -336,7 +364,7 @@ export default function Verses({ announce }: Props) {
 
             {/* their own verse: not repeated. A small row at the foot, after everyone's verses,
                 says whether it's up, with ways to change it or take it down */}
-            {mine && !changing && !sentOff && (
+            {showOthers && mine && !changing && !sentOff && (
               <div className="verses-mine fade-in">
                 <p className="verses-mine-status">{mine.approved ? c.mineLive : c.mineWaiting}</p>
                 <div className="verses-mine-actions">
@@ -345,6 +373,7 @@ export default function Verses({ announce }: Props) {
                     className="quiet-link verses-share verses-change"
                     onClick={() => {
                       setChanging(true);
+                      setCollapsed(false);
                       setStatus(null);
                     }}
                   >

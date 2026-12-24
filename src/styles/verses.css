@@ -349,3 +349,36 @@
 .verses-body > .verses-others:first-child {
   margin-top: 0;
 }
+
+/*
+ * The question at the top, with the box under it for someone who hasn't
+ * shared a verse yet: it fills most of the first screen, like the journey's
+ * opening question, with everyone's verses below. For someone who has one,
+ * the question fades (.is-gone) and the page moves on to the verses.
+ */
+.verses-ask {
+  width: 100%;
+  min-height: calc(62svh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+.verses-ask .verses-title {
+  margin: 0;
+  font-size: clamp(2.1rem, 8.5vw, 3.25rem);
+  line-height: 1.12;
+  animation: surface 1600ms var(--ease) backwards; /* not "both": a held end would block the fade */
+  transition: opacity 1000ms var(--ease), filter 1000ms var(--ease); /* keep in step with QUESTION_FADE_MS */
+}
+.verses-ask .verses-title.is-gone {
+  opacity: 0;
+  filter: blur(6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .verses-ask .verses-title {
+    animation: none;
+    transition: none;
+  }
+}
