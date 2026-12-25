@@ -15,9 +15,29 @@ const RAYS = Array.from({ length: 9 }, (_, i) => {
   return `M${SUN.x} ${SUN.y} L${p(-w)} L${p(w)}Z`;
 });
 
-const clumpClass = (c: TreeShape['clumps'][number]) => `clump t${c.tone} ${c.layer} ${c.early ? 'early' : ''}`;
-const clumpStyle = (c: TreeShape['clumps'][number]) =>
-  ({ '--d': `${c.delay}ms`, '--dx': `${c.dx}px`, '--dy': `${c.dy}px`, '--r': `${Math.round(c.dx * 0.9)}deg` }) as CSSProperties;
+type Clump = TreeShape['clumps'][number];
+const clumpStyle = (c: { delay: number }) => ({ '--d': `${c.delay}ms` }) as CSSProperties;
+
+/**
+ * One set of leaves in its own SVG. Leaves fall and grow back a whole set at a
+ * time (see tree.css): the GPU fades and moves a set without redrawing its
+ * thousands of leaves, where animating each clump would redraw them all, every frame.
+ */
+function LeafSet({ shape, layer, wave }: { shape: TreeShape; layer: Clump['layer']; wave: Clump['wave'] }) {
+  return (
+    <svg className={`leaf-set wave${wave}`} viewBox="0 0 600 640" focusable="false">
+      {layer === 'back' &&
+        shape.masses
+          .filter((m) => m.wave === wave)
+          .map((m, i) => <path key={`m${i}`} className={`clump mass t${m.tone}`} d={m.d} style={clumpStyle(m)} />)}
+      {shape.clumps
+        .filter((c) => c.layer === layer && c.wave === wave)
+        .map((c, i) => (
+          <path key={i} className={`clump t${c.tone} ${c.layer}`} d={c.d} style={clumpStyle(c)} />
+        ))}
+    </svg>
+  );
+}
 
 /**
  * The tree itself never re-renders; seasons are applied by CSS from the parent.
@@ -51,9 +71,9 @@ const TreeArt = memo(function TreeArt({ shape }: { shape: TreeShape }) {
         </radialGradient>
         <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#5a4636" />
-          <stop offset="0.12" stopColor="#22190f" />
-          <stop offset="0.5" stopColor="#130e0a" />
-          <stop offset="0.86" stopColor="#1d150f" />
+          <stop offset="0.12" stopColor="#2c2117" />
+          <stop offset="0.5" stopColor="#21180f" />
+          <stop offset="0.86" stopColor="#281d14" />
           <stop offset="1" stopColor="#6e5440" />
         </linearGradient>
         <radialGradient id="tree-shadow" cx="0.5" cy="0.5" r="0.5">
@@ -87,49 +107,34 @@ const TreeArt = memo(function TreeArt({ shape }: { shape: TreeShape }) {
 
     </svg>
 
-    <svg className="tree-layer tree-back" viewBox="0 0 600 640" focusable="false">
-      <g className="crown">
-        {/* the dense, shadowed core of each mass, under its leaves */}
-        {shape.masses.map((m, i) => (
-          <path
-            key={`m${i}`}
-            className={`clump mass t${m.tone} ${m.early ? 'early' : ''}`}
-            d={m.d}
-            style={{ '--d': `${m.delay}ms`, '--dx': `${m.dx}px`, '--dy': `${m.dy}px`, '--r': `${Math.round(m.dx * 0.9)}deg` } as CSSProperties}
-          />
-        ))}
-        {shape.clumps
-          .filter((c) => c.layer === 'back')
-          .map((c, i) => (
-            <path key={`b${i}`} className={clumpClass(c)} d={c.d} style={clumpStyle(c)} />
-          ))}
-      </g>
-    </svg>
+    {/* the leaves behind the branches, with the dense shadowed core of each mass under them */}
+    <div className="tree-layer tree-back">
+      <LeafSet shape={shape} layer="back" wave={0} />
+      <LeafSet shape={shape} layer="back" wave={1} />
+      <LeafSet shape={shape} layer="back" wave={2} />
+    </div>
 
     <svg className="tree-layer tree-wood" viewBox="0 0 600 640" focusable="false">
         <g className="branches">
           {/* the root flare sits behind the trunk, so only its spread shows */}
           <path className="roots" d={shape.roots} />
           {shape.branches.map((b, i) => (
-            <path key={i} d={b.d} className={b.depth >= 4 ? 'twig' : b.depth >= 3 ? 'limb-small' : undefined} />
+            <path key={i} d={b.d} className={b.depth === 0 ? 'trunk' : b.depth >= 4 ? 'twig' : undefined} />
           ))}
           <path className="bark-lines" d={shape.bark} />
           <path className="fine-twigs" d={shape.fine} />
         </g>
     </svg>
 
-    <svg className="tree-layer tree-front" viewBox="0 0 600 640" focusable="false">
-      <g className="crown">
-        {shape.clumps
-          .filter((c) => c.layer === 'front')
-          .map((c, i) => (
-            <path key={`f${i}`} className={clumpClass(c)} d={c.d} style={clumpStyle(c)} />
-          ))}
-      </g>
-
+    <div className="tree-layer tree-front">
+      <LeafSet shape={shape} layer="front" wave={0} />
+      <LeafSet shape={shape} layer="front" wave={1} />
+      <LeafSet shape={shape} layer="front" wave={2} />
       {/* bright leaves where the sun shines through */}
-      <path className="glints" d={shape.glints} />
-    </svg>
+      <svg className="leaf-set" viewBox="0 0 600 640" focusable="false">
+        <path className="glints" d={shape.glints} />
+      </svg>
+    </div>
 
     {/* light coming through the leaves; it stays put while they move */}
     <svg className="tree-layer tree-light" viewBox="0 0 600 640" focusable="false">

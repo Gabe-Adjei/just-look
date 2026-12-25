@@ -78,7 +78,7 @@ export default function Tree({ onDone, announce }: Props) {
       d: Number(el.dataset.depth),
     }));
     const sway = SWAY.flatMap((s) => {
-      const el = root.querySelector<SVGElement>(s.sel);
+      const el = root.querySelector<HTMLElement | SVGElement>(s.sel);
       return el ? [{ el, ...s }] : [];
     });
     let raf = 0;

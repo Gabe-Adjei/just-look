@@ -26,9 +26,9 @@ type Props = {
 };
 
 /** Seconds of holding to go from deep night to full morning. */
-const HOLD_SECONDS = 12;
+const HOLD_SECONDS = 5;
 const LINE_DELAY = 900;
-const CONTINUE_DELAY = 2600;
+const CONTINUE_DELAY = 1800;
 /** In quiet mode, the way back appears after a moment, softly. */
 const BACK_DELAY = 2500;
 
@@ -100,13 +100,20 @@ export default function Sunrise({ announce, onDone, quiet = false, onBack }: Pro
     let lastDraw = 0;
     const frozenTime = performance.now() / 1000;
 
+    // the sun gathers speed when held and glides to a stop when let go, rather
+    // than starting and stopping dead (with reduced motion it follows the hold exactly)
+    let speed = 0;
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      const dt = (now - last) / 1000;
+      // (a long pause, like a hidden tab, mustn't jump the sun)
+      const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       const before = progress.current;
-      if (holdingRef.current && before < 1) {
-        progress.current = Math.min(1, before + dt / HOLD_SECONDS);
+      const want = holdingRef.current ? 1 / HOLD_SECONDS : 0;
+      speed = reduced ? want : speed + (want - speed) * (1 - Math.exp(-dt * (want > speed ? 3.5 : 5)));
+      if (speed < 0.0004 && !holdingRef.current) speed = 0;
+      if (speed > 0 && before < 1) {
+        progress.current = Math.min(1, before + dt * speed);
         setPercent(progress.current >= 1 ? 100 : Math.floor(progress.current * 10) * 10);
         if (progress.current >= 1) finish();
       }

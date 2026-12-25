@@ -12,7 +12,7 @@
   background: #0b0b0d;
 
   /* the season's palette; every layer reads from these */
-  --t0: #2f6a2a; --t1: #4a8c32; --t2: #74b03e; --t3: #b2d964;
+  --t0: #1f3d1c; --t1: #355e25; --t2: #578a34; --t3: #9cc15c;
   --sun: #fff6d8;
   --forest-far: #86a98e; --forest-near: #4c7c40;
   --meadow-far: #a3c45c; --meadow-near: #5a8932;
@@ -23,28 +23,29 @@
 }
 
 .tree-scene[data-season='1'] {
-  --t0: #b05a16; --t1: #e0861e; --t2: #f6ae36; --t3: #ffdc72;
+  --t0: #7a3812; --t1: #b45e1a; --t2: #dc8e2a; --t3: #f6c55e;
   --sun: #fff0c0;
   --forest-far: #cfa77c; --forest-near: #b9692a;
   --meadow-far: #e4c866; --meadow-near: #a8822a;
   --mist: rgba(255, 238, 205, 0.38); --particle: #e9a02a; --grass: #9a7420;
 }
 .tree-scene[data-season='2'] {
-  --t0: #7e1d10; --t1: #b02e16; --t2: #d84c20; --t3: #f6863e;
+  --t0: #521a0e; --t1: #862814; --t2: #b4441c; --t3: #e07a38;
   --sun: #ffd9a8;
   --forest-far: #a8786e; --forest-near: #7a3a24;
   --meadow-far: #c29248; --meadow-near: #775024;
   --mist: rgba(255, 215, 190, 0.3); --particle: #c4421e; --grass: #6a4a1c;
 }
 .tree-scene[data-season='3'] {
-  --t0: #6b4628; --t1: #7d5432; --t2: #8f6440; --t3: #a07450;
+  /* the last leaves keep late autumn's colours as they go (see .leaf-set) */
+  --t0: #521a0e; --t1: #862814; --t2: #b4441c; --t3: #e07a38;
   --sun: #f2f5ff;
   --forest-far: #a2adbc; --forest-near: #737f91;
   --meadow-far: #f3f6fa; --meadow-near: #d6dde8;
   --mist: rgba(240, 244, 250, 0.5); --particle: #ffffff; --grass: #c3ccda;
 }
 .tree-scene[data-season='4'] {
-  --t0: #3d7a2c; --t1: #5ea23a; --t2: #8cc850; --t3: #c4e67a;
+  --t0: #2a5422; --t1: #477f2e; --t2: #74aa44; --t3: #b6dc72;
   --sun: #fffbe6;
   --forest-far: #93b89e; --forest-near: #5f9a4a;
   --meadow-far: #b8d872; --meadow-near: #64983c;
@@ -151,38 +152,38 @@
 /* the light behind the tree */
 .sun-stop { stop-color: var(--sun); transition: stop-color 2400ms var(--ease); }
 .sun-glow { transition: opacity 2400ms var(--ease); }
-.rays path { opacity: 0.6; mix-blend-mode: screen; transition: opacity 2400ms var(--ease); }
+.rays path { opacity: 0.32; mix-blend-mode: screen; transition: opacity 2400ms var(--ease); }
 .sun-through { mix-blend-mode: screen; opacity: 0.85; transition: opacity 2400ms var(--ease); }
 .tree-scene[data-season='3'] .rays path { opacity: 0.12; }
 .tree-scene[data-season='3'] .sun-glow { opacity: 0.45; }
 .tree-scene[data-season='3'] .sun-through { opacity: 0.2; }
 
-.branches path { fill: url(#bark); transition: opacity 2400ms var(--ease); }
+/* limbs in one even tone, so their joints don't show as seams; only the trunk is shaded round */
+.branches path { fill: #261c14; transition: opacity 2400ms var(--ease); }
+.branches .trunk { fill: url(#bark); }
 /* in leaf, the small branches are hidden inside the foliage; in winter they all show */
 .branches .twig { opacity: 0; }
-.branches .limb-small { opacity: 0.35; }
-.tree-scene[data-season='3'] .branches .twig,
-.tree-scene[data-season='3'] .branches .limb-small { opacity: 1; }
+.tree-scene[data-season='3'] .branches .twig { opacity: 1; }
 .branches .roots { fill: url(#bark); }
 .branches .fine-twigs {
   fill: none;
-  stroke: #241a12;
-  stroke-width: 0.7;
+  stroke: #261c14;
+  stroke-width: 0.6;
   stroke-linecap: round;
   opacity: 0;
   transition: opacity 1600ms var(--ease);
 }
-.tree-scene[data-season='3'] .branches .fine-twigs { opacity: 0.5; }
+.tree-scene[data-season='3'] .branches .fine-twigs { opacity: 0.85; }
 .branches .bark-lines {
   fill: none;
-  stroke: rgba(0, 0, 0, 0.35);
-  stroke-width: 0.9;
+  stroke: rgba(0, 0, 0, 0.3);
+  stroke-width: 1.1;
   stroke-linecap: round;
 }
 
 .glints {
   fill: var(--sun);
-  opacity: 0.75;
+  opacity: 0.55;
   mix-blend-mode: screen;
   transition: opacity 2000ms var(--ease);
 }
@@ -196,39 +197,54 @@
 .tree-scene[data-season='3'] .tree-cast-shadow { opacity: 0.25; }
 
 /* leaf clumps */
-.clump {
-  transform-box: fill-box;
-  transform-origin: center;
-  --o: 1;
-  transition:
-    fill var(--color-time) var(--ease) var(--d),
-    transform 2800ms cubic-bezier(0.3, 0, 0.6, 1) var(--d),
-    opacity 2400ms var(--ease) var(--d);
-}
+.clump { transition: fill var(--color-time) var(--ease) var(--d); }
+/* falling into winter, or coming back in spring, a set is fading anyway: its colour
+   needn't change on the way (and so the leaves aren't redrawn while the set fades) */
+.tree-scene[data-season='3'] .clump,
+.tree-scene[data-season='4'] .clump { transition: none; }
 .clump.t0 { fill: var(--t0); }
 .clump.t1 { fill: var(--t1); }
 .clump.t2 { fill: var(--t2); }
 .clump.t3 { fill: var(--t3); }
-.clump.back { --o: 0.94; opacity: var(--o); }
+.clump.back { opacity: 0.94; }
 /* each mass's core: solid, in the season's deepest shade, hidden at the edges by leaves */
-.clump.mass { --o: 0.95; }
+.clump.mass { opacity: 0.95; }
 
-/* late autumn: some clumps already letting go; winter: all of them */
-.tree-scene[data-season='2'] .clump.early,
-.tree-scene[data-season='3'] .clump {
-  /* drifting down and turning as they go, not sliding straight */
-  transform: translate(var(--dx), var(--dy)) rotate(var(--r, 0deg)) scale(0.55);
+/* Each set of leaves is its own GPU layer, so it fades and settles without being redrawn. */
+.leaf-set {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 62%;
+  will-change: opacity, translate;
+  /* each wave goes quickly, so mid-way the crown looks thinned, not see-through */
+  transition:
+    opacity 1500ms cubic-bezier(0.45, 0, 0.55, 1) var(--let-go, 0ms),
+    translate 1900ms cubic-bezier(0.45, 0, 0.7, 1) var(--let-go, 0ms);
+}
+/* late autumn: the first wave lets go, a beat after the colour turns */
+.tree-scene[data-season='2'] { --let-go: 700ms; }
+/* winter: the rest, in two waves */
+.tree-scene[data-season='3'] .wave1 { --let-go: 0ms; }
+.tree-scene[data-season='3'] .wave2 { --let-go: 1300ms; }
+.tree-scene[data-season='2'] .leaf-set.wave0,
+.tree-scene[data-season='3'] .leaf-set {
   opacity: 0;
+  translate: 0 1.6%;
 }
 
-/* spring: new leaves unfurl where the old ones were */
-.tree-scene[data-season='4'] .clump {
-  animation: leaf-grow 2000ms var(--ease) var(--d) both;
+/* spring: new leaves fill in, the crown swelling a little as they open */
+.tree-scene[data-season='4'] .leaf-set {
+  animation: crown-grow 3000ms cubic-bezier(0.22, 0.7, 0.3, 1) both;
 }
+.tree-scene[data-season='4'] .leaf-set.wave1 { animation-delay: 450ms; }
+.tree-scene[data-season='4'] .leaf-set.wave2 { animation-delay: 900ms; }
 
-@keyframes leaf-grow {
-  from { transform: scale(0); opacity: 0; }
-  to { transform: scale(1); opacity: var(--o); }
+@keyframes crown-grow {
+  from { opacity: 0; scale: 0.93; }
+  to { opacity: 1; scale: 1; }
 }
 
 /* fallen leaves gather on the grass through autumn, and are gone under the snow */
@@ -370,15 +386,14 @@
   /* no wind, no falling, no particles: leaves simply fade, colors still change */
   .tree-layer,
   .tree-mist,
-  .tree-scene[data-season='4'] .clump {
+  .tree-scene[data-season='4'] .leaf-set {
     animation: none;
   }
-  .clump {
-    transition: fill var(--color-time) var(--ease), opacity 1200ms var(--ease);
-  }
-  .tree-scene[data-season='2'] .clump.early,
-  .tree-scene[data-season='3'] .clump {
-    transform: none;
+  .clump { transition: fill var(--color-time) var(--ease); }
+  .leaf-set { transition: opacity 1200ms var(--ease); }
+  .tree-scene[data-season='2'] .leaf-set.wave0,
+  .tree-scene[data-season='3'] .leaf-set {
+    translate: none;
   }
   .particles { display: none; }
   .tree-bg,

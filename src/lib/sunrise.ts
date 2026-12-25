@@ -211,10 +211,14 @@ export class SunriseScene {
       const pts = new Float32Array(n);
       for (let i = 0; i < n; i++) {
         const x = i * 4 - MARGIN;
-        // ridged noise gives sharper peaks and real-looking spurs
-        const n = fbm(x * s.freq + s.k, s.k, 5);
-        const ridged = 1 - Math.abs(n * 2 - 1);
-        pts[i] = h * (s.base + 0.03 - Math.pow(ridged, 1.4) * s.amp * 1.6);
+        // broad, uneven masses (several summits of different heights, never one
+        // neat cone), roughened by ridged noise into crags, saddles and spurs
+        const broad = fbm(x * s.freq * 1.9 + s.k, s.k, 3);
+        const n = fbm(x * s.freq * 3.2 + s.k * 2, s.k + 5, 4);
+        const crags = 1 - Math.abs(n * 2 - 1);
+        const fine = fbm(x * s.freq * 11 + s.k * 3, s.k + 9, 2);
+        const height = Math.pow(broad, 1.6) * 1.45 + crags * 0.42 + fine * 0.08;
+        pts[i] = h * (s.base + 0.035 - height * s.amp * 1.25);
       }
       let peak = h * WATERLINE;
       for (let i = 0; i < n; i++) peak = Math.min(peak, pts[i]);
@@ -327,24 +331,37 @@ export class SunriseScene {
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, water);
 
+    // the sun and its bloom stay above the water line; the lake shows only their reflection
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, w, water);
+    ctx.clip();
     // Sun disc: a real sun is too bright to show colour in the middle; it
     // reads as a near-white core that warms toward its edge and blooms past it
-    const hot = mix(sunC, hex('#fffdf5'), 0.35 + 0.55 * smooth(0.3, 1, p));
-    const disc = ctx.createRadialGradient(sx, sy, 0, sx, sy, r);
+    // Low, it's a large soft orange disc you can look at; climbing, it shrinks to a
+    // small white-hot point lost in its own glare, with a soft edge, never a clean circle.
+    const high = smooth(0.45, 1, p);
+    const dr = r * (1 - 0.45 * high);
+    const hot = mix(sunC, hex('#fffdf5'), 0.35 + 0.6 * smooth(0.3, 1, p));
+    const disc = ctx.createRadialGradient(sx, sy, 0, sx, sy, dr * 1.12);
     disc.addColorStop(0, rgb(hot));
-    disc.addColorStop(0.7, rgb(mix(hot, sunC, 0.4)));
-    disc.addColorStop(1, rgb(sunC));
+    disc.addColorStop(0.62, rgb(mix(hot, sunC, 0.25 * (1 - high))));
+    disc.addColorStop(0.88, rgb(mix(hot, sunC, 0.5 * (1 - high))));
+    disc.addColorStop(1, rgb(sunC, 0));
     ctx.fillStyle = disc;
     ctx.beginPath();
-    ctx.arc(sx, sy, r, 0, Math.PI * 2);
+    ctx.arc(sx, sy, dr * 1.12, 0, Math.PI * 2);
     ctx.fill();
-    const bloom = ctx.createRadialGradient(sx, sy, r * 0.9, sx, sy, r * 2.6);
-    bloom.addColorStop(0, rgb(mix(sunC, SUN_HIGH, 0.5), 0.55 * smooth(0.1, 0.6, p)));
+    const bloomR = dr * (2.6 + 3.4 * high);
+    const bloom = ctx.createRadialGradient(sx, sy, dr * 0.8, sx, sy, bloomR);
+    bloom.addColorStop(0, rgb(mix(sunC, SUN_HIGH, 0.6 + 0.4 * high), (0.55 + 0.35 * high) * smooth(0.1, 0.6, p)));
+    bloom.addColorStop(0.25, rgb(mix(sunC, SUN_HIGH, 0.5), (0.2 + 0.25 * high) * smooth(0.1, 0.6, p)));
     bloom.addColorStop(1, rgb(sunC, 0));
     ctx.fillStyle = bloom;
     ctx.beginPath();
-    ctx.arc(sx, sy, r * 2.6, 0, Math.PI * 2);
+    ctx.arc(sx, sy, bloomR, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
 
     // Clouds, drifting; lower bands are nearer, so they move further with the camera
     this.tintClouds(p);
@@ -478,7 +495,8 @@ export class SunriseScene {
       const ripple = Math.sin(time * 1.1 + z * 7) * (0.4 + dy * 0.026) + Math.sin(time * 0.6 + z * 2.3) * (0.5 + dy * 0.01);
       if (srcY < mTop) break;
       // row 0 of the flipped copy is the line just above the water
-      ctx.drawImage(mirror, 0, dy * s, mirror.width, strip * s, ripple - 8, water + dy, w + 16, strip);
+      // each strip overlaps the next by a pixel, so no seam of what's beneath shows between them
+      ctx.drawImage(mirror, 0, dy * s, mirror.width, strip * s, ripple - 8, water + dy, w + 16, strip + 1);
       dy += strip;
     }
     // deepen the water, darker toward the shore

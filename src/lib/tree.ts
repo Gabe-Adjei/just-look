@@ -22,13 +22,10 @@ export type Clump = {
   layer: 'back' | 'front';
   /** shade within the season's palette: 0 deep .. 3 brightest (nearest the light) */
   tone: 0 | 1 | 2 | 3;
-  /** stagger for color changes and falling, ms */
+  /** stagger for color changes, ms */
   delay: number;
-  /** how far it drifts and drops as it falls */
-  dx: number;
-  dy: number;
-  /** falls early, already in late autumn */
-  early: boolean;
+  /** when it lets go: 0 already in late autumn, then 1 and 2 as winter comes */
+  wave: 0 | 1 | 2;
 };
 
 /** One billowing mass of foliage: a dark solid core under its leaves. */
@@ -40,9 +37,7 @@ export type Mass = {
   cy: number;
   r: number;
   delay: number;
-  dx: number;
-  dy: number;
-  early: boolean;
+  wave: 0 | 1 | 2;
 };
 
 export type GroundLeaf = { x: number; y: number; r: number; tone: 0 | 1 | 2 | 3; delay: number };
@@ -112,13 +107,17 @@ export function buildTree(seed = 8, upright = 0): TreeShape {
       const r = Math.sqrt(rand()) * R;
       const x = cx + Math.cos(a) * r;
       const y = cy + Math.sin(a) * r * 0.8;
-      const len = 8 + rand() * 7;
-      const ang = rand() * Math.PI * 2;
+      // small against the tree, as real leaves are: the crown reads as texture, not as shapes
+      const len = 4.2 + rand() * 3.8;
+      // hanging leaves point down and out more often than up
+      const ang = rand() < 0.6 ? Math.PI / 2 + (rand() - 0.5) * 2.4 : rand() * Math.PI * 2;
       const ux = Math.cos(ang) * len * 0.5;
       const uy = Math.sin(ang) * len * 0.5;
-      const px = -uy * 0.75;
-      const py = ux * 0.75;
-      d += `M${f(x - ux)} ${f(y - uy)}Q${f(x + px)} ${f(y + py)} ${f(x + ux)} ${f(y + uy)}Q${f(x - px)} ${f(y - py)} ${f(x - ux)} ${f(y - uy)}Z`;
+      const k = 0.55 + rand() * 0.25; // broad or narrow
+      const px = -uy * k;
+      const py = ux * k;
+      // relative coordinates keep thousands of leaves in a short path
+      d += `M${f(x - ux)} ${f(y - uy)}q${f(ux + px)} ${f(uy + py)} ${f(2 * ux)} ${f(2 * uy)}q${f(-ux - px)} ${f(-uy - py)} ${f(-2 * ux)} ${f(-2 * uy)}z`;
     }
     return d;
   };
@@ -134,7 +133,7 @@ export function buildTree(seed = 8, upright = 0): TreeShape {
     }
     const w2 = Math.max(0.8, w * (depth === 0 ? 0.55 : 0.58));
     // older, thicker limbs bend more; nothing in a real tree grows quite straight
-    const bend = (rand() - 0.5) * (depth === 0 ? 0.08 : depth < 3 ? 0.38 : 0.26);
+    const bend = (rand() - 0.5) * (depth === 0 ? 0.16 : depth < 3 ? 0.38 : 0.26);
     branches.push({ d: limbPath(x, y, x2, y2, w, w2, bend), w, depth });
 
     if ((depth >= 1 && depth <= 3) || depth >= MAX_DEPTH - 1) anchors.push({ x: x2, y: y2, depth });
@@ -167,9 +166,7 @@ export function buildTree(seed = 8, upright = 0): TreeShape {
   };
   const falling = (x: number) => ({
     delay: Math.round(rand() * 1100 + Math.abs(x - 300) * 0.8),
-    dx: (rand() - 0.5) * 60,
-    dy: 50 + rand() * 90,
-    early: rand() < 0.25,
+    wave: (rand() < 0.25 ? 0 : rand() < 0.5 ? 1 : 2) as Clump['wave'],
   });
   const clump = (x: number, y: number, R: number, count: number, layer: Clump['layer'], m: { cy: number; r: number }): Clump => ({
     d: clumpPath(x, y, R, count),
@@ -216,25 +213,25 @@ export function buildTree(seed = 8, upright = 0): TreeShape {
   };
 
   // Fill the union of the masses on a jittered grid; a second noise carves gaps.
-  for (let gy = 10; gy <= 500; gy += 24) {
-    for (let gx = 10; gx <= 590; gx += 27) {
-      const x = gx + (rand() - 0.5) * 20;
-      const y = gy + (rand() - 0.5) * 18;
+  for (let gy = 10; gy <= 500; gy += 19) {
+    for (let gx = 10; gx <= 590; gx += 21) {
+      const x = gx + (rand() - 0.5) * 16;
+      const y = gy + (rand() - 0.5) * 14;
       const { m, depthIn } = massAt(x, y);
       if (depthIn < 0) continue;
-      if (noise2(x * 0.018 + 4, y * 0.018) < 0.16) continue; // a gap of sky
+      if (noise2(x * 0.018 + 4, y * 0.018) < 0.13) continue; // a gap of sky
       // thinner low in the middle, where the great limbs leave the trunk
       if (y > 400 && Math.abs(x - 300) < 110 && rand() < 0.75) continue;
       const low = y > m.y + m.r * 0.3;
       const front = !low && rand() < 0.62;
-      clumps.push(clump(x, y, 21 + rand() * 8, front ? 13 : 11, front ? 'front' : 'back', { cy: m.y, r: m.r }));
+      clumps.push(clump(x, y, 18 + rand() * 7, front ? 30 : 24, front ? 'front' : 'back', { cy: m.y, r: m.r }));
     }
   }
   // a few loose sprays at the twig ends, for a ragged outline
   for (const a of anchors) {
     if (a.depth !== MAX_DEPTH || rand() < 0.6) continue;
     if (massAt(a.x, a.y).depthIn > 0.15) continue;
-    clumps.push(clump(a.x, a.y, 14 + rand() * 6, 7, 'front', { cy: a.y + 30, r: 60 }));
+    clumps.push(clump(a.x, a.y, 11 + rand() * 6, 12, 'front', { cy: a.y + 30, r: 60 }));
   }
   // back to front within each layer
   clumps.sort((a, b) => (a.layer === b.layer ? 0 : a.layer === 'back' ? -1 : 1));
@@ -261,19 +258,33 @@ export function buildTree(seed = 8, upright = 0): TreeShape {
       const m = mid(i);
       d += `Q${f(c[0])} ${f(c[1])} ${f(m[0])} ${f(m[1])}`;
     }
-    return `${d}Z`;
+    d += 'Z';
+    // its rim is leaves, pointing outward, so no smooth edge ever shows
+    const rim = Math.round(r * 0.75);
+    for (let i = 0; i < rim; i++) {
+      const a = (i / rim) * Math.PI * 2 + rand() * 0.3;
+      const rr = r * (0.82 + rand() * 0.22);
+      const x = cx + Math.cos(a) * rr;
+      const y = cy + Math.sin(a) * rr * 0.84;
+      const len = 5 + rand() * 3.5;
+      const ang = a + (rand() - 0.5) * 1.2;
+      const ux = Math.cos(ang) * len * 0.5;
+      const uy = Math.sin(ang) * len * 0.5;
+      const px = -uy * 0.65;
+      const py = ux * 0.65;
+      d += `M${f(x - ux)} ${f(y - uy)}q${f(ux + px)} ${f(uy + py)} ${f(2 * ux)} ${f(2 * uy)}q${f(-ux - px)} ${f(-uy - py)} ${f(-2 * ux)} ${f(-2 * uy)}z`;
+    }
+    return d;
   };
   const masses: Mass[] = clumps
-    .filter((c) => c.r > 18)
+    .filter((c) => c.r > 17)
     .map((c) => ({
-      d: blob(c.cx, c.cy, c.r * 0.92),
+      d: blob(c.cx, c.cy, c.r * 0.8),
       cx: c.cx,
       cy: c.cy,
-      r: c.r * 0.92,
+      r: c.r * 0.8,
       delay: c.delay,
-      dx: c.dx,
-      dy: c.dy,
-      early: c.early,
+      wave: c.wave,
       tone: Math.max(0, c.tone - 1) as Clump['tone'],
     }));
 
@@ -304,10 +315,11 @@ export function buildTree(seed = 8, upright = 0): TreeShape {
 
   // Bark: a few long, faint, wavering lines up the trunk.
   let bark = '';
-  for (let i = 0; i < 9; i++) {
-    const x0 = 300 - T * 0.45 + (i / 8) * T * 0.9 + (rand() - 0.5) * 2;
-    const y0 = GROUND_Y - rand() * 10;
-    const h = 40 + rand() * 55;
+  // ridged bark: many broken, wavering furrows, longer near the base
+  for (let i = 0; i < 26; i++) {
+    const x0 = 300 - T * 0.5 + rand() * T;
+    const y0 = GROUND_Y - rand() * 120;
+    const h = 18 + rand() * 46;
     bark += `M${f(x0)} ${f(y0)}C${f(x0 + (rand() - 0.5) * 3)} ${f(y0 - h * 0.35)} ${f(x0 + (rand() - 0.5) * 3)} ${f(y0 - h * 0.7)} ${f(x0 + (rand() - 0.5) * 2)} ${f(y0 - h)}`;
   }
 
@@ -317,13 +329,23 @@ export function buildTree(seed = 8, upright = 0): TreeShape {
   for (const a of anchors) {
     if (a.depth < MAX_DEPTH - 1) continue;
     const out = Math.atan2(a.y - 330, a.x - 300); // roughly away from the crown's heart
-    const n = 2 + Math.floor(rand() * 2);
+    const n = 3 + Math.floor(rand() * 3);
     for (let i = 0; i < n; i++) {
-      const ang = out * 0.6 + (-Math.PI / 2) * 0.4 + (rand() - 0.5) * 1.1;
-      const len = 6 + rand() * 10;
-      const mx = a.x + Math.cos(ang) * len * 0.5 + (rand() - 0.5) * 4;
-      const my = a.y + Math.sin(ang) * len * 0.5 + (rand() - 0.5) * 4;
-      fine += `M${f(a.x)} ${f(a.y)}Q${f(mx)} ${f(my)} ${f(a.x + Math.cos(ang) * len)} ${f(a.y + Math.sin(ang) * len)}`;
+      const ang = out * 0.6 + (-Math.PI / 2) * 0.4 + (rand() - 0.5) * 1.3;
+      const len = 9 + rand() * 14;
+      const ex = a.x + Math.cos(ang) * len;
+      const ey = a.y + Math.sin(ang) * len;
+      const mx = a.x + Math.cos(ang) * len * 0.5 + (rand() - 0.5) * 5;
+      const my = a.y + Math.sin(ang) * len * 0.5 + (rand() - 0.5) * 5;
+      fine += `M${f(a.x)} ${f(a.y)}Q${f(mx)} ${f(my)} ${f(ex)} ${f(ey)}`;
+      // and a smaller fork off it, so the tips end in a fine, uneven haze
+      if (rand() < 0.7) {
+        const b = ang + (rand() < 0.5 ? -1 : 1) * (0.35 + rand() * 0.4);
+        const sx = (a.x + ex) / 2 + (mx - (a.x + ex) / 2) * 0.5;
+        const sy = (a.y + ey) / 2 + (my - (a.y + ey) / 2) * 0.5;
+        const l2 = len * (0.4 + rand() * 0.3);
+        fine += `M${f(sx)} ${f(sy)}L${f(sx + Math.cos(b) * l2)} ${f(sy + Math.sin(b) * l2)}`;
+      }
     }
   }
 
@@ -335,7 +357,7 @@ export function buildTree(seed = 8, upright = 0): TreeShape {
     const x = SUN.x + Math.cos(a) * r * 1.3;
     const y = SUN.y - 30 + Math.sin(a) * r * 0.75;
     if (!insideCrown(x, y) || y > SUN.y + 70) continue;
-    const len = 5 + rand() * 6;
+    const len = 3 + rand() * 3;
     const ang = rand() * Math.PI * 2;
     const ux = Math.cos(ang) * len * 0.5;
     const uy = Math.sin(ang) * len * 0.5;

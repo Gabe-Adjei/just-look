@@ -47,7 +47,7 @@ export const SWAY = [
 ];
 
 /** Lean a layer by `deg`, carrying it a touch sideways as it bends. */
-export const leanLayer = (el: SVGElement, deg: number) => {
+export const leanLayer = (el: HTMLElement | SVGElement, deg: number) => {
   el.style.transform = `rotate(${deg.toFixed(3)}deg) translateX(${(deg * 1.6).toFixed(2)}px)`;
 };
 
