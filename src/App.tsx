@@ -3,14 +3,14 @@
 //   - the cross-fade (the old scene fades out before the new one mounts)
 //   - browser history, so the back button steps back one screen at a time
 //   - bookmarked reading weeks (#week/<plan>/<day>)
-//   - where a visit starts: the journey the first time, Home after that
-//   - the top bar (components/SiteNav)
+//   - where a visit starts: Home or a bookmarked reading
+//   - one shared top bar (SiteNav)
 //   - the live region that announces each scene to screen readers
 //   - which scenes get the quiet starry backdrop
 // Scenes never talk to each other; they call the callbacks App gives them.
 
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import { BRANCH, QUICK, initialState, parentOf, reducer, type Scene, type State } from './state';
+import { BRANCH, JOURNEY, QUICK, initialState, parentOf, reducer, type Scene, type State } from './state';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import Question from './scenes/Question';
 import Pause from './scenes/Pause';
@@ -28,41 +28,26 @@ import FeelingPeople from './scenes/FeelingPeople';
 import Stories from './scenes/Stories';
 import Week from './scenes/Week';
 import Verses from './scenes/Verses';
-import SiteNav from './components/SiteNav';
+import SiteNav, { type Panel } from './components/SiteNav';
+import { usePalette } from './hooks/usePalette';
 import { feelingByName, feelingFromHash, planFor } from './lib/feelings';
-import { dbConfigured, prefetchAnswers, shareAnswer, type ShareResult } from './lib/db';
+import { prefetchAnswers, shareAnswer, type ShareResult } from './lib/db';
 import { forgetAll, saveSunrise } from './memory';
 import Ambient from './components/Ambient';
 import BeforeCreation from './components/BeforeCreation';
 
 /** Screens that are mostly words get the quiet ambient backdrop. */
-const WORD_SCENES: Scene[] = ['pause', 'wall', 'home', 'god-is', 'verses', 'answers', ...QUICK];
+const WORD_SCENES: Scene[] = ['pause', 'wall', 'god-is', 'verses', 'answers', ...QUICK];
 
 /** Word screens that sink back as they leave (depth.css). Not "God is": its sky has fixed parts a transform would move. */
 const SINKS: Scene[] = WORD_SCENES.filter((s) => s !== 'god-is');
-
-/** The verse wall needs the database; on the dev server it shows anyway, to work on. */
-const VERSES_ON = dbConfigured || import.meta.env.DEV;
-
-/**
- * Set on a first visit, so later visits start at Home instead of the journey.
- * Only "yes, they've been here"; nothing about what they did.
- */
-const VISITED = 'just-look:visited';
-function visitedBefore(): boolean {
-  try {
-    return localStorage.getItem(VISITED) === '1';
-  } catch {
-    return false; // storage blocked: treat every visit as the first
-  }
-}
 
 /**
  * Where the visit starts:
  * - a bookmarked reading week (#week/anxious/3) opens that week
  * - in development, ?scene=tree&feeling=lonely (etc.) opens a scene directly
  *   (stripped from the production build)
- * - someone who's been before starts at Home; a first visit takes the journey
+ * - all ordinary visits start on Home. RESTART still opens the original journey.
  */
 function start(init: State): State {
   const week = feelingFromHash();
@@ -73,7 +58,7 @@ function start(init: State): State {
     if (params.has('sun')) saveSunrise(Number(params.get('sun')));
     if (scene) return { ...init, scene, feeling: params.get('feeling') };
   }
-  return visitedBefore() ? { ...init, scene: 'home' } : init;
+  return { ...init, scene: 'home' };
 }
 
 /** Screens that each get their own history entry (and Home, which they come back to). */
@@ -101,9 +86,11 @@ export default function App() {
   if (reduced && shown !== state) setShown(state);
   const leaving = !reduced && shown !== state;
   const [message, setMessage] = useState('');
+  const [panel, setPanel] = useState<Panel | null>(null);
+  const { palette, togglePalette } = usePalette();
+  const immersive = JOURNEY.includes(shown.scene) || shown.scene === 'sit' || shown.scene === 'god-is';
   // their answer on its way to the wall, if they chose to share it
   const [shared, setShared] = useState<ShareResult | 'sending' | null>(null);
-  const journeyRef = useRef<HTMLDivElement>(null);
 
   const quick = QUICK.includes(state.scene) && QUICK.includes(shown.scene);
 
@@ -112,15 +99,6 @@ export default function App() {
     const timer = window.setTimeout(() => setShown(state), quick ? LEAVE_QUICK_MS : LEAVE_MS);
     return () => window.clearTimeout(timer);
   }, [state, leaving, quick]);
-
-  // remember that they've been, so next time starts at Home
-  useEffect(() => {
-    try {
-      localStorage.setItem(VISITED, '1');
-    } catch {
-      // storage blocked: nothing to do
-    }
-  }, []);
 
   // ---- history, so the phone's back button steps back one screen ----
   const replacing = useRef(false); // a "Back" with nowhere earlier to go
@@ -144,6 +122,7 @@ export default function App() {
 
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
+      setPanel(null);
       const entry = e.state?.jl ? (e.state as Entry) : null;
       if (entry) dispatch({ type: 'RESTORE', scene: entry.scene, feeling: entry.feeling });
       else {
@@ -244,7 +223,7 @@ export default function App() {
       );
       break;
     case 'home':
-      scene = <Home onPick={(s) => go(s)} onJourney={restart} />;
+      scene = <Home onJourney={restart} onScripture={() => setPanel('learn')} palette={palette} />;
       break;
     case 'answers':
       // the answer wall on its own, from Home: no Continue, the top bar and back lead on
@@ -316,17 +295,19 @@ export default function App() {
   return (
     <>
       <SiteNav
-        scene={state.scene}
-        onHome={() => go('home')}
+        scene={shown.scene}
+        leaving={leaving}
+        panel={panel}
+        setPanel={setPanel}
+        palette={palette}
+        togglePalette={togglePalette}
         onJourney={restart}
-        onHelp={() => go('hard-time')}
-        onVerses={() => go('verses')}
-        versesOn={VERSES_ON}
+        onPick={go}
       />
-      <main>
+      <main data-palette={immersive ? undefined : palette}>
         {/* The journey: one scene at a time, filling the first screen of the page. */}
-        <div ref={journeyRef} className="journey">
-          <Ambient on={WORD_SCENES.includes(state.scene)} />
+        <div className="journey">
+          {immersive && <Ambient on={WORD_SCENES.includes(state.scene)} />}
           <div
             key={`${shown.scene}-${shown.feeling ?? ''}`}
             className={`scene scene-${shown.scene} ${SINKS.includes(shown.scene) ? 'scene-words' : ''} ${quick ? 'scene-quick' : ''} ${leaving ? 'is-leaving' : ''}`}

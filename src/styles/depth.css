@@ -23,8 +23,6 @@
 /* the lists give their lines a point of view to rise toward */
 .wall-list,
 .verses-list,
-.home-ways,
-.home-wall-list,
 .feeling-options {
   perspective: 900px;
   perspective-origin: 50% 0%;
@@ -40,18 +38,11 @@
   transform-origin: 50% 100%;
 }
 
-/* Home and a feeling's options arrive one after another, the same way */
-.home-ways > li,
-.home-wall-list > li,
+/* A feeling's options arrive one after another. */
 .feeling-options > li {
   animation: rise 1600ms cubic-bezier(0.16, 1, 0.3, 1) both;
   transform-origin: 50% 100%;
 }
-.home-ways > li:nth-child(1) { animation-delay: 350ms; }
-.home-ways > li:nth-child(2) { animation-delay: 470ms; }
-.home-ways > li:nth-child(3) { animation-delay: 590ms; }
-.home-wall-list > li:nth-child(1) { animation-delay: 800ms; }
-.home-wall-list > li:nth-child(2) { animation-delay: 900ms; }
 .feeling-options > li:nth-child(1) { animation-delay: 300ms; }
 .feeling-options > li:nth-child(2) { animation-delay: 420ms; }
 .feeling-options > li:nth-child(3) { animation-delay: 540ms; }
@@ -83,8 +74,6 @@
 @media (prefers-reduced-motion: reduce) {
   .wall-answer,
   .verses-item,
-  .home-ways > li,
-  .home-wall-list > li,
   .feeling-options > li {
     animation: fade-in 1ms both;
   }

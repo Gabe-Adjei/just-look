@@ -1,53 +1,201 @@
-/*
- * Home: the three ways forward, the two walls, and the journey again.
- * The ways reuse the choice options' look (choice.css).
- */
+/* The illustration fills the first screen. Its left half and the fire canvas
+   share one coordinate system so the flames stay anchored during parallax. */
+.scene.scene-home {
+  display: block;
+  padding: 0;
+}
 
 .home {
-  margin-top: 0;
-}
-
-.home-title {
-  margin-bottom: clamp(1.75rem, 5vh, 2.75rem);
-  font-size: clamp(2rem, 8vw, 3rem);
-  text-wrap: balance;
-  outline: none;
-}
-
-.home-ways {
-  gap: clamp(1rem, 3.5vh, 2rem);
-}
-
-/* the walls: quieter than the three ways, under a small label */
-.home-walls {
-  margin-top: clamp(2.25rem, 6vh, 3.25rem);
-  padding-top: clamp(1.5rem, 4vh, 2rem);
-  border-top: 1px solid rgba(232, 228, 220, 0.12);
-  width: min(100%, 22rem);
-}
-.home-label {
-  margin: 0 0 0.5rem;
-  color: var(--ink-quiet);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1rem;
-  letter-spacing: 0;
-}
-.home-wall-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-}
-.quiet-link.home-wall {
-  color: var(--ink-soft);
-  font-style: normal;
-  font-size: 1.2rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--paper);
 }
 
-.quiet-link.home-journey {
-  margin-top: clamp(1.75rem, 5vh, 2.5rem);
-  font-size: 1rem;
+.home-view,
+.home-art,
+.home-art img,
+.home-art canvas,
+.home-sunlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-view {
+  overflow: hidden;
+}
+
+.home-art {
+  transform: translate(var(--pan-x, 0%), var(--pan-y, 0%)) scale(1.02);
+}
+
+.home-art img {
+  width: 100%;
+  height: 100%;
+}
+
+.home-art canvas {
+  width: 50%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+
+.home-sunlight {
+  inset: -12%;
+  background: linear-gradient(145deg,
+    transparent 30%, #6230091a 35%, #fff7d938 39%, transparent 49%,
+    transparent 72%, #71360416 76%, #ffe6a438 80%, transparent 85%);
+  animation: shifting-light 16s ease-in-out infinite alternate;
+}
+
+[data-palette="dark"] .home-sunlight {
+  opacity: 0.18;
+}
+
+@keyframes shifting-light {
+  from { transform: translate(-4%, -3%) rotate(-2deg); }
+  to { transform: translate(4%, 3%) rotate(1deg); }
+}
+
+.home-copy {
+  position: relative;
+  margin: 2.5vw 2vw 0 47.6vw;
+  font-weight: 500;
+}
+
+.home-copy h1 {
+  margin: 0 0 0 -0.9vw;
+  font-size: 6.45vw;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.home-copy p {
+  margin: 1.55vw 0 0;
+  font-size: max(1.15rem, 2.62vw);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 3.1vw;
+  margin-top: 3.25vw;
+  font-size: max(1.125rem, 2.1vw);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.home-actions button {
+  min-height: 2.75rem;
+  border: 0;
+  cursor: pointer;
+  letter-spacing: inherit;
+  transition: background-color 200ms, color 200ms;
+}
+
+.begin-journey {
+  padding: 0.52em 1.28em;
+  background: var(--action);
+  color: var(--paper);
+  border-radius: 0.5em;
+}
+
+.begin-journey:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.open-scripture {
+  background: transparent;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.29em;
+}
+
+.open-scripture:hover {
+  color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+/* Keep the crown and roots in proportion on wide displays. */
+@media (min-aspect-ratio: 11/5) {
+  .home-art {
+    width: 200dvh;
+    left: calc(25% - 50dvh);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 70%, transparent);
+  }
+  .home-copy {
+    margin-left: 45vw;
+    margin-top: 0;
+  }
+  .home-copy h1 { font-size: 12dvh; }
+  .home-copy p { font-size: max(1.15rem, 5dvh); }
+  .home-actions { font-size: max(1.125rem, 4dvh); }
+}
+
+/* In portrait the tree sits above the words. Fade the outer wall into the
+   page on tablets, where more of the illustration's edges are visible. */
+@media (max-aspect-ratio: 11/10), (max-width: 44rem) and (min-height: 32rem) {
+  .home {
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--nav-h) 0 max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .home-view {
+    position: relative;
+    width: 100%;
+    height: clamp(45dvh, 100dvh - var(--nav-h) - min(47vw, 18rem) - 3rem, 58dvh);
+    mask-image: linear-gradient(transparent, black 5%, black 91%, transparent);
+  }
+
+  .home-art {
+    left: 50%;
+    right: auto;
+    translate: -25% 0;
+    aspect-ratio: 1672 / 941;
+    height: 100%;
+    mask-image: linear-gradient(to right, transparent, black 7%, black 43%, transparent 50%);
+  }
+
+  .home-copy {
+    margin: clamp(1rem, 3dvh, 3rem) 3vw 0;
+    text-align: center;
+  }
+
+  .home-copy h1 {
+    margin: 0;
+    font-size: min(11.1vw, 7.9dvh);
+  }
+
+  .home-copy p {
+    margin-top: 0.55em;
+    font-size: clamp(1.1rem, min(5.35vw, 3.8dvh), 2rem);
+    text-wrap: balance;
+  }
+
+  .home-actions {
+    justify-content: center;
+    margin-top: clamp(1.2rem, 3.5dvh, 2.25rem);
+    font-size: clamp(1.025rem, 4.85vw, 1.65rem);
+    column-gap: 5vw;
+  }
+
+  .begin-journey { padding: 0.7em 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-sunlight { animation: none; }
+}
+
+@media (forced-colors: active) {
+  .home-view { visibility: hidden; }
+  .home-actions button { border: 1px solid ButtonText; }
 }

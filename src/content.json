@@ -32,6 +32,7 @@
   "verses": {
     "title": "What's your favorite Bible verse?",
     "intro": "Share the one that's stayed with you. Type the words you remember, or where it's found.",
+    "lookup": "Find a verse by typing the words you remember or where it's found.",
     "box": "Your favorite verse",
     "boxPlaceholder": "John 13:7, or the words you remember",
     "translation": "World English Bible",
@@ -110,21 +111,35 @@
     "submit": "Continue"
   },
   "home": {
-    "title": "Where would you like to go?",
+    "title": "Discover who God is.",
+    "subtitle": "A deeper relationship with God begins here.",
+    "scripture": "Explore Scripture",
+    "journey": "Begin Journey",
     "godIs": "Who the Bible says God is",
     "help": "I'm struggling, with God or with life",
     "sit": "Sit with the sunrise",
-    "wallsLabel": "What other visitors have shared",
-    "answers": "Who they say God is",
-    "verses": "Their favorite verses",
-    "journey": "Take the journey again"
+    "answers": "What others say about God",
+    "verses": "Favorite Bible verses",
+    "stories": "Stories from the Bible",
+    "readings": "Seven-day reading plans",
+    "about": [
+      "Just Look is a quiet place to ask who God is. You can start with a question, explore what the Bible says, or sit with a sunrise for a while.",
+      "Bring your doubts, your curiosity, or whatever you’re carrying today. There’s no right answer you need to give before you begin."
+    ]
   },
   "nav": {
     "label": "Site",
+    "brand": "Just Look",
+    "explore": "Explore",
+    "learn": "Learn",
+    "about": "About",
+    "menu": "Menu",
+    "close": "Close",
+    "light": "Switch to light mode",
+    "dark": "Switch to dark mode",
     "home": "Home",
     "journey": "Journey",
-    "help": "Help",
-    "verses": "Verses"
+    "help": "Help"
   },
   "common": {
     "skip": "Skip",

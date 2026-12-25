@@ -1,0 +1,53 @@
+/* The header always uses the chosen palette. Immersive scenes keep base.css defaults. */
+[data-palette="light"] {
+  color-scheme: light;
+  --paper: #fbe7cc;
+  --bg: #fff5e7;
+  --ink: #392316;
+  --ink-soft: #60422d;
+  --ink-quiet: #765439;
+  --line: #774b294a;
+  --accent: #864010;
+  --action: #402a1b;
+  --wash: #df942822;
+}
+
+[data-palette="dark"] {
+  color-scheme: dark;
+  --paper: #160a05;
+  --bg: #21140d;
+  --ink: #fff0d9;
+  --ink-soft: #edd2ae;
+  --ink-quiet: #c1a589;
+  --line: #e3bb874f;
+  --accent: #ffc06b;
+  --action: #fce2b9;
+  --wash: #e5872020;
+}
+
+[data-palette] {
+  color: var(--ink);
+}
+
+main[data-palette] {
+  background: radial-gradient(ellipse at top left, var(--wash), transparent 65%), var(--bg);
+  min-height: 100dvh;
+}
+
+/* Make the existing reading controls legible on both surfaces. */
+[data-palette] :is(.title, .hard-title) { text-shadow: none; }
+[data-palette] .scatter-words {
+  opacity: calc(0.8 + var(--z) * 0.2);
+  text-shadow: none;
+}
+[data-palette] :is(.feelings, .stories, .story-list > li, .verses-input, .verses-mine,
+  .verses-option, .verses-share, .plan-view, .plan-dot, .plan-nav, .plan-question,
+  .cross-links, .path-story, .feeling-chip, .help-link) {
+  border-color: var(--line);
+}
+[data-palette] :is(.verses-option, .verses-share, .plan-dot:not([aria-current]), .feeling-chip, .help-link):is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  background: var(--wash);
+}
+[data-palette] .verses-input:focus-visible { border-color: var(--ink); }
+[data-palette] .choice-option:hover { color: var(--accent); }

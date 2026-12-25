@@ -156,7 +156,7 @@ export default function Verses({ announce }: Props) {
 
   const share = async (e: FormEvent) => {
     e.preventDefault();
-    if (!chosen || status === 'sending') return;
+    if (!dbConfigured || !chosen || status === 'sending') return;
     setStatus('sending');
     const sent = { words: chosen.words, label: chosen.ref.label };
     const result = await shareVerse(sent.label, sent.words);
@@ -210,7 +210,7 @@ export default function Verses({ announce }: Props) {
     const timer = window.setTimeout(() => setCollapsed(true), reduced ? 0 : QUESTION_FADE_MS);
     return () => window.clearTimeout(timer);
   }, [fading, reduced]);
-  const showOthers = known && (asking ? !sentOff : collapsed);
+  const showOthers = dbConfigured && known && (asking ? !sentOff : collapsed);
   useScrollDepth(listRef, showOthers && verses.length > 0);
 
   return (
@@ -225,7 +225,9 @@ export default function Verses({ announce }: Props) {
               {c.title}
             </h1>
 
-            {known && asking && !sentOff && <p className="verses-intro fade-in">{c.intro}</p>}
+            {known && asking && !sentOff && (
+              <p className="verses-intro fade-in">{dbConfigured ? c.intro : c.lookup}</p>
+            )}
             {takenDown && asking && <p className="verses-status">{c.takenDown}</p>}
 
             {/* the verse they just shared, rising away into the stars */}
@@ -255,7 +257,7 @@ export default function Verses({ announce }: Props) {
                       // phone's keyboard, so the verses it found can be seen.
                       if (e.key === 'Enter' && !e.shiftKey) {
                         e.preventDefault();
-                        if (chosen) e.currentTarget.form?.requestSubmit();
+                        if (dbConfigured && chosen) e.currentTarget.form?.requestSubmit();
                         else e.currentTarget.blur();
                       }
                     }}
@@ -299,9 +301,11 @@ export default function Verses({ announce }: Props) {
 
                 {chosen && (
                   <div className="verses-form-actions">
-                    <button type="submit" className="quiet-link verses-share" disabled={status === 'sending'}>
-                      {status === 'sending' ? c.sending : c.share}
-                    </button>
+                    {dbConfigured && (
+                      <button type="submit" className="quiet-link verses-share" disabled={status === 'sending'}>
+                        {status === 'sending' ? c.sending : c.share}
+                      </button>
+                    )}
                     {!byReference && (
                       <button type="button" className="quiet-link" onClick={() => setPicked(null)}>
                         {c.notThisOne}
