@@ -63,10 +63,12 @@ export function animateFire(canvas: HTMLCanvasElement) {
       const curl = width * Math.cos(wave);
       const tip = left + sway + curl * 0.7;
       const fire = ctx.createLinearGradient(left, base, left, base - h);
+      // brightest low in the tongue and gone at its tip, so it flickers inside the
+      // painted fire instead of showing a hard pale point on top of it
       fire.addColorStop(0, '#ffab1700');
-      fire.addColorStop(0.54, '#ffdd70');
-      fire.addColorStop(1, '#fff8bc80');
-      ctx.globalAlpha = 0.32 + 0.15 * Math.cos(wave);
+      fire.addColorStop(0.42, '#ffdd70');
+      fire.addColorStop(1, '#fff8bc00');
+      ctx.globalAlpha = 0.24 + 0.12 * Math.cos(wave);
       ctx.fillStyle = fire;
       ctx.beginPath();
       ctx.moveTo(left - width, base);

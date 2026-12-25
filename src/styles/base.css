@@ -68,6 +68,9 @@ textarea {
   outline-offset: 6px;
   border-radius: 2px;
 }
+/* Headings take focus on each new screen so screen readers start there; they
+   aren't controls, so they never show a focus ring (Safari drew one as a box). */
+[tabindex='-1']:focus-visible { outline: none; }
 
 .visually-hidden {
   position: absolute !important;

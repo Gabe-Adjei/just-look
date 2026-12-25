@@ -7,6 +7,8 @@
 
 .home {
   position: relative;
+  /* fill the screen edge to edge (scenes centre their content, which shrank it to the words) */
+  width: 100%;
   display: flex;
   align-items: center;
   min-height: 100vh;
@@ -62,7 +64,8 @@
 
 .home-copy {
   position: relative;
-  margin: 2.5vw 2vw 0 47.6vw;
+  /* clear of the notch on an iPhone turned sideways */
+  margin: 2.5vw max(2vw, env(safe-area-inset-right)) 0 47.6vw;
   font-weight: 500;
 }
 
@@ -76,6 +79,7 @@
 
 .home-copy p {
   margin: 1.55vw 0 0;
+  text-wrap: balance;
   font-size: max(1.15rem, 2.62vw);
   line-height: 1.2;
   letter-spacing: -0.025em;
