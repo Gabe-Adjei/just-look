@@ -5,10 +5,10 @@
 // Each screen's "back" goes one step up this map (see parentOf in state.ts).
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import content from '../content';
-import CrisisHelp from '../components/CrisisHelp';
-import ScreenHeading from '../components/ScreenHeading';
-import { respond, type Result } from '../lib/feelings';
+import content from '../../content';
+import CrisisHelp from '../../components/CrisisHelp';
+import ScreenHeading from './ScreenHeading';
+import { respond, type Result } from '../../lib/data/feelings';
 
 type Props = {
   /** They named a feeling we know: open its own screen. */

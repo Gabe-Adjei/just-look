@@ -2,16 +2,16 @@
 // area: opened from a feeling's "A week to work through it" (Feeling.tsx).
 //
 // Where they are lives only in the address, like #week/anxious/3, so a
-// bookmark brings them back to the same day (lib/week.ts). Moving between
+// bookmark brings them back to the same day (lib/data/week.ts). Moving between
 // days replaces the address instead of adding to history, so the back button
 // leaves the week instead of stepping back through its days.
 
 import { useEffect, useRef, useState } from 'react';
-import content from '../content';
-import BackLink from '../components/BackLink';
-import ScreenHeading from '../components/ScreenHeading';
-import { feelingByName, planFor, titleFor } from '../lib/feelings';
-import { readWeek, setHash, weekHash } from '../lib/week';
+import content from '../../content';
+import BackLink from './BackLink';
+import ScreenHeading from './ScreenHeading';
+import { feelingByName, planFor, titleFor } from '../../lib/data/feelings';
+import { readWeek, setHash, weekHash } from '../../lib/data/week';
 
 const c = content.plans;
 

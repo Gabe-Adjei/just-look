@@ -7,7 +7,7 @@
 // scatter.css turns these into position, size, brightness and motion.
 
 import type { CSSProperties } from 'react';
-import { seededRandom } from './random';
+import { seededRandom } from './art/random';
 
 /** Posts longer than this are kept near and given more room, so they stay readable. */
 export const LONG = 120;

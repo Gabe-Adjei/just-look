@@ -3,7 +3,7 @@
  * #week/anxious/3, so a bookmark brings them back to the same day. Nothing is
  * stored anywhere, and the part after # is never sent to a server.
  */
-export const WEEK_HASH = '#week';
+const WEEK_HASH = '#week';
 
 export function weekHash(planId?: string, day?: number) {
   if (!planId) return WEEK_HASH;

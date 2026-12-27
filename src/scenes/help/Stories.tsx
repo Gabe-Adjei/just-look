@@ -4,10 +4,10 @@
 //                   ->  Stories | Plans
 // Each screen's "back" goes one step up this map (see parentOf in state.ts).
 
-import content from '../content';
-import BackLink from '../components/BackLink';
-import ScreenHeading from '../components/ScreenHeading';
-import StoryBody from '../components/StoryBody';
+import content from '../../content';
+import BackLink from './BackLink';
+import ScreenHeading from './ScreenHeading';
+import StoryBody from './StoryBody';
 
 /** Every story, to browse without naming a feeling first. */
 export default function Stories({ onBack }: { onBack: () => void }) {

@@ -7,7 +7,7 @@
 // dashboard. Nothing else is ever sent: no names, no accounts, no tracking.
 //
 // Each visitor has one answer and one verse. The first time they share, their
-// browser keeps a random key (lib/key.ts) so they can change or take down
+// browser keeps a random key (lib/data/key.ts) so they can change or take down
 // their posts later; the database stores only a hash of it (see the bottom of
 // this file and supabase/one-each.sql).
 
@@ -22,7 +22,7 @@ const KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 export const dbConfigured = Boolean(DB_URL && KEY);
 
 /** Longest post of each kind. Keep in step with the checks on the database tables. */
-export const LIMITS = { answer: 1000, reference: 40, verse: 600 } as const;
+const LIMITS = { answer: 1000, reference: 40, verse: 600 } as const;
 
 export type SharedAnswer = { id: number; answer: string; created_at: string };
 export type SharedVerse = { id: number; reference: string; verse: string; created_at: string };
@@ -103,7 +103,7 @@ export function shareAnswer(answer: string): Promise<ShareResult> {
 }
 
 /** The newest approved answers, newest first. */
-export function listAnswers(limit = 100): Promise<SharedAnswer[] | null> {
+function listAnswers(limit = 100): Promise<SharedAnswer[] | null> {
   return list<SharedAnswer>('god_answers', 'id, answer, created_at', limit);
 }
 
@@ -136,7 +136,7 @@ export function takeAnswers(): Promise<SharedAnswer[] | null> {
 // ---------------------------------------------------------------------------
 // One answer and one verse per visitor, which they can change or take down.
 //
-// Their browser keeps a key (lib/key.ts), made the first time they share. The
+// Their browser keeps a key (lib/data/key.ts), made the first time they share. The
 // database functions in supabase/one-each.sql use it to find their posts;
 // they store only a hash of it. Until that SQL has been run, the functions
 // don't exist (Supabase answers PGRST202), and sharing falls back to the

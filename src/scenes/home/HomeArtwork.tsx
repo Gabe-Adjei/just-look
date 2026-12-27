@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
-import day from '../assets/home-day.webp';
-import night from '../assets/home-night.webp';
-import type { Palette } from '../hooks/usePalette';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import { animateFire } from '../lib/homeFire';
+import day from '../../assets/home-day.webp';
+import night from '../../assets/home-night.webp';
+import type { Palette } from '../../hooks/usePalette';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { animateFire } from '../../lib/art/homeFire';
 
 export default function HomeArtwork({ palette }: { palette: Palette }) {
   const canvas = useRef<HTMLCanvasElement>(null);

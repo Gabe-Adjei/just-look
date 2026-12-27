@@ -1,17 +1,17 @@
 // Scene 5: holding (a finger, the mouse, or Space) brings the sun up over the
-// lake; letting go stops it. The picture itself is drawn by lib/sunrise.ts.
+// lake; letting go stops it. The picture itself is drawn by lib/art/sunrise.ts.
 // The same scene, with quiet=true, is "Sit with the sunrise": no words, no
 // skip, just a way back, starting from wherever they last left the sun.
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import content from '../content';
-import SkipButton from '../components/SkipButton';
-import { useIdleHint } from '../hooks/useIdleHint';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import { Camera } from '../lib/camera';
-import { SunriseScene } from '../lib/sunrise';
-import { getSunrise, saveSunrise } from '../memory';
-import { focusQuietly } from '../lib/focus';
+import content from '../../content';
+import SkipButton from '../../components/SkipButton';
+import { useIdleHint } from '../../hooks/useIdleHint';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { Camera } from '../../lib/art/camera';
+import { SunriseScene } from '../../lib/art/sunrise';
+import { getSunrise, saveSunrise } from '../../memory';
+import { focusQuietly } from '../../lib/focus';
 
 type Props = {
   announce: (message: string) => void;

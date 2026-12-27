@@ -25,7 +25,7 @@ export type Scene =
  * The journey: the default path for a first visit, ending at Home. Everything
  * else is reached from Home (or the top bar) with GO.
  */
-export const ORDER: Scene[] = ['question', 'pause', 'wall', 'sky', 'tree', 'sunrise', 'question-again', 'home'];
+const ORDER: Scene[] = ['question', 'pause', 'wall', 'sky', 'tree', 'sunrise', 'question-again', 'home'];
 
 export type State = {
   scene: Scene;

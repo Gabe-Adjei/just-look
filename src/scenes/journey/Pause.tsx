@@ -3,12 +3,12 @@
 // time is also used to prepare the sky and sunrise textures.
 
 import { useEffect, useRef, useState } from 'react';
-import content from '../content';
-import SkipButton from '../components/SkipButton';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import { warmUpSky } from '../lib/skyPainter';
-import { warmUpSunrise } from '../lib/sunrise';
-import { focusQuietly } from '../lib/focus';
+import content from '../../content';
+import SkipButton from '../../components/SkipButton';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { warmUpSky } from '../../lib/art/skyPainter';
+import { warmUpSunrise } from '../../lib/art/sunrise';
+import { focusQuietly } from '../../lib/focus';
 
 type Props = {
   answer: string | null;

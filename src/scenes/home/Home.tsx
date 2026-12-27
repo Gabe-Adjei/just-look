@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
-import HomeArtwork from '../components/HomeArtwork';
-import content from '../content';
-import type { Palette } from '../hooks/usePalette';
-import { focusQuietly } from '../lib/focus';
+import HomeArtwork from './HomeArtwork';
+import content from '../../content';
+import type { Palette } from '../../hooks/usePalette';
+import { focusQuietly } from '../../lib/focus';
 
 type Props = {
   onJourney: () => void;

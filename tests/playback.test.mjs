@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { flightProgress, INTRO_SECONDS } from '../src/lib/creation.ts';
-import { createPlayback } from '../src/lib/creationPlayback.ts';
+import { flightProgress, INTRO_SECONDS } from '../src/lib/art/creation.ts';
+import { createPlayback } from '../src/lib/art/creationPlayback.ts';
 
 // Drive the browser clock and visibility events without real delays or audio.
 // No resize is emitted here. These tests exercise playback, not canvas pixels.

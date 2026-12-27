@@ -2,25 +2,25 @@
 // time forward: green, gold, red, bare, and green again, when a line appears.
 //
 // Pieces:
-//   lib/tree.ts         builds the tree's shape (branches, leaf clumps)
-//   lib/treeScenery.ts  the forest, grass, falling leaves and the wind
-//   components/TreeArt  draws the tree as stacked SVG layers
-//   styles/tree.css     season colours and all the CSS motion
+//   lib/art/tree.ts         builds the tree's shape (branches, leaf clumps)
+//   lib/art/treeScenery.ts  the forest, grass, falling leaves and the wind
+//   TreeArt.tsx             draws the tree as stacked SVG layers
+//   styles/tree.css         season colours and all the CSS motion
 // This file handles input, the seasons, and the one animation loop that
 // moves the camera and sways the tree.
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
-import content from '../content';
-import SkipButton from '../components/SkipButton';
-import TouchGate from '../components/TouchGate';
-import { useIdleHint } from '../hooks/useIdleHint';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import { Camera } from '../lib/camera';
-import TreeArt from '../components/TreeArt';
-import { buildTree } from '../lib/tree';
-import { DEPTH, FOREST_FAR, FOREST_NEAR, GRASS, GRASS_LIT, leanLayer, PARTICLES, SWAY, wind } from '../lib/treeScenery';
-import { useTouchGate } from '../hooks/useTouchGate';
-import { focusQuietly } from '../lib/focus';
+import content from '../../content';
+import SkipButton from '../../components/SkipButton';
+import TouchGate from '../../components/TouchGate';
+import { useIdleHint } from '../../hooks/useIdleHint';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { Camera } from '../../lib/art/camera';
+import TreeArt from './TreeArt';
+import { buildTree } from '../../lib/art/tree';
+import { DEPTH, FOREST_FAR, FOREST_NEAR, GRASS, GRASS_LIT, leanLayer, PARTICLES, SWAY, wind } from '../../lib/art/treeScenery';
+import { useTouchGate } from '../../hooks/useTouchGate';
+import { focusQuietly } from '../../lib/focus';
 
 type Props = {
   onDone: () => void;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkReference, wordsMatch } from '../src/lib/bible/index.ts';
+import { checkReference, wordsMatch } from '../src/lib/data/bible/index.ts';
 
 const label = (input) => {
   const r = checkReference(input);

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { getSavedSky } from '../memory';
-import { SkyPainter, paintSomething } from '../lib/skyPainter';
+import { getSavedSky } from '../../memory';
+import { SkyPainter, paintSomething } from '../../lib/art/skyPainter';
 
 /**
  * The sky the person painted, shown again. If they skipped painting it,

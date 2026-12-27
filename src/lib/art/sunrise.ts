@@ -46,8 +46,8 @@ const RIDGE_FAR = hex('#8c9fc2');
 const RIDGE_NEAR = hex('#26304a');
 
 /** Water line and shore line, as shares of height. Text sits on the shore, always dark. */
-export const WATERLINE = 0.6;
-export const SHORE = 0.78;
+const WATERLINE = 0.6;
+const SHORE = 0.78;
 
 const CLOUD_W = 384;
 /** Clouds live in this band of the sky, from CLOUD_TOP_Y down. */

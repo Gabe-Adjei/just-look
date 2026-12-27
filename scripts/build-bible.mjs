@@ -1,15 +1,15 @@
 // Turns the World English Bible from eBible.org into the files the site uses
-// to check verses and fill in their words (src/lib/bible/).
+// to check verses and fill in their words (src/lib/data/bible/).
 //
 // The WEB is public domain. Never edit the generated files by hand: to update
 // the text, download it again and rerun this.
 //
 //   1. Download https://ebible.org/Scriptures/eng-web_vpl.zip and unzip it.
-//   2. node scripts/build-bible.mjs path/to/eng-web_vpl.txt
+//   2. npm run bible -- path/to/eng-web_vpl.txt
 //
 // Writes:
-//   src/lib/bible/books.json      every book's code, and how many verses each chapter has
-//   src/lib/bible/text/<CODE>.json one file per book: [chapter][verse] -> words
+//   src/lib/data/bible/books.json      every book's code, and how many verses each chapter has
+//   src/lib/data/bible/text/<CODE>.json one file per book: [chapter][verse] -> words
 //                                  ("" where the WEB has no text for that number)
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -43,7 +43,7 @@ for (const line of readFileSync(file, 'utf8').split('\n')) {
   chapters[c][v] = m[4].trim();
 }
 
-const out = new URL('../src/lib/bible/', import.meta.url);
+const out = new URL('../src/lib/data/bible/', import.meta.url);
 mkdirSync(new URL('text/', out), { recursive: true });
 const books = [];
 for (const code of BOOKS) {

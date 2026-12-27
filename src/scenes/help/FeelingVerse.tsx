@@ -6,11 +6,11 @@
 // Each screen's "back" goes one step up this map (see parentOf in state.ts).
 
 import { useState } from 'react';
-import content from '../content';
-import BackLink from '../components/BackLink';
-import CrossLinks from '../components/CrossLinks';
-import ScreenHeading from '../components/ScreenHeading';
-import { feelingByName, peopleFor, planFor, labelFor, versesFor } from '../lib/feelings';
+import content from '../../content';
+import BackLink from './BackLink';
+import CrossLinks from './CrossLinks';
+import ScreenHeading from './ScreenHeading';
+import { feelingByName, peopleFor, planFor, labelFor, versesFor } from '../../lib/data/feelings';
 
 type Props = {
   name: string | null;

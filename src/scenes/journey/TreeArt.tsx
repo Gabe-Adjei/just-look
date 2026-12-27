@@ -1,7 +1,7 @@
 import { memo, type CSSProperties } from 'react';
-import { GROUND_Y, SUN, type TreeShape } from '../lib/tree';
+import { GROUND_Y, SUN, type TreeShape } from '../../lib/art/tree';
 
-// The tree itself, drawn as SVG from a TreeShape (see lib/tree.ts). It never
+// The tree itself, drawn as SVG from a TreeShape (see lib/art/tree.ts). It never
 // re-renders: seasons are applied by CSS from data-season on the Tree scene,
 // and the wind is applied from script to the layers named here (.tree-back,
 // .tree-wood, .tree-front). Styles are in styles/tree.css.

@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { focusQuietly } from '../lib/focus';
+import { focusQuietly } from '../../lib/focus';
 
 const INPUT_DELAY_MS = 1800;
 

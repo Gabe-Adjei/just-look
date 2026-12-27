@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import content from '../content';
 import type { Palette } from '../hooks/usePalette';
-import { dbConfigured } from '../lib/db';
-import { feelingFromHash } from '../lib/feelings';
-import { weekHash } from '../lib/week';
+import { dbConfigured } from '../lib/data/db';
+import { feelingFromHash } from '../lib/data/feelings';
+import { weekHash } from '../lib/data/week';
 import { JOURNEY, type Scene } from '../state';
 
 export type Panel = 'explore' | 'learn' | 'about' | 'menu';

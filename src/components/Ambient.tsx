@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { Camera } from '../lib/camera';
-import { seededRandom } from '../lib/random';
-import { twinkle } from '../lib/twinkle';
+import { Camera } from '../lib/art/camera';
+import { seededRandom } from '../lib/art/random';
+import { twinkle } from '../lib/art/twinkle';
 
 // A very quiet backdrop for the screens that are mostly words: two slow pools
 // of light, a faint glow low down, and stars hung at real distances in a deep

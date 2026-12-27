@@ -1,4 +1,4 @@
-import content from '../content';
+import content from '../../content';
 
 const f = content.hardTime.feelings;
 const stories = content.hardTime.stories;

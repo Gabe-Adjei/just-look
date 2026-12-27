@@ -1,7 +1,7 @@
 ﻿import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { createPlayback } from '../lib/creationPlayback';
-import { currentWeekHash } from '../lib/week';
+import { createPlayback } from '../lib/art/creationPlayback';
+import { currentWeekHash } from '../lib/data/week';
 import soundtrack from '../assets/first-light.wav';
 import content from '../content';
 import SkipButton from './SkipButton';

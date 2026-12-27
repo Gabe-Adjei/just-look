@@ -18,27 +18,27 @@
 // to everyone's verses. The verses are
 // scattered like the stars behind them (lib/scatter.ts), like the answer wall.
 //
-// Each visitor has one verse (lib/key.ts keeps track of which is theirs).
+// Each visitor has one verse (lib/data/key.ts keeps track of which is theirs).
 // When they share it, their verse rises away into the stars, like their
 // answer does on the journey. Once it's gone it isn't repeated: a quiet line
 // in place of the box
 // says whether it's up yet, with ways to change it (back for approval) or take
 // it down.
 //
-// Verses go to the favorite_verses table through lib/db.ts. Without a
+// Verses go to the favorite_verses table through lib/data/db.ts. Without a
 // database Home and the top bar leave it out on the live site; on the dev
 // server it still shows, so it can be worked on.
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
-import content from '../content';
-import CrisisHelp from '../components/CrisisHelp';
-import { dbConfigured, isCrisis, listVerses, myPosts, removeMine, shareVerse, type MyVerse, type SharedVerse, type ShareResult } from '../lib/db';
-import { LONG, placeFor } from '../lib/scatter';
-import { focusQuietly } from '../lib/focus';
-import { useScrollDepth } from '../hooks/useScrollDepth';
-import { useTitleFirst } from '../hooks/useTitleFirst';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import { canSearch, checkReference, findVerses, prepareSearch, wordsFor, type Check, type Found } from '../lib/bible';
+import content from '../../content';
+import CrisisHelp from '../../components/CrisisHelp';
+import { dbConfigured, isCrisis, listVerses, myPosts, removeMine, shareVerse, type MyVerse, type SharedVerse, type ShareResult } from '../../lib/data/db';
+import { LONG, placeFor } from '../../lib/scatter';
+import { focusQuietly } from '../../lib/focus';
+import { useScrollDepth } from '../../hooks/useScrollDepth';
+import { useTitleFirst } from '../../hooks/useTitleFirst';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { canSearch, checkReference, findVerses, prepareSearch, wordsFor, type Check, type Found } from '../../lib/data/bible';
 
 type Props = {
   announce: (message: string) => void;

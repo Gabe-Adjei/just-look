@@ -1,18 +1,18 @@
 // Scene 3: painting the sky. Dragging (or the arrow keys) lays down colour;
 // once enough of the sky is touched and they let go, a line appears. The
-// painting itself is done by lib/skyPainter.ts; this file handles input,
+// painting itself is done by lib/art/skyPainter.ts; this file handles input,
 // timing and the words.
 
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import content from '../content';
-import SkipButton from '../components/SkipButton';
-import TouchGate from '../components/TouchGate';
-import { useIdleHint } from '../hooks/useIdleHint';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import { useTouchGate } from '../hooks/useTouchGate';
-import { focusQuietly } from '../lib/focus';
-import { SkyPainter, paintSomething } from '../lib/skyPainter';
-import { saveSky } from '../memory';
+import content from '../../content';
+import SkipButton from '../../components/SkipButton';
+import TouchGate from '../../components/TouchGate';
+import { useIdleHint } from '../../hooks/useIdleHint';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useTouchGate } from '../../hooks/useTouchGate';
+import { focusQuietly } from '../../lib/focus';
+import { SkyPainter, paintSomething } from '../../lib/art/skyPainter';
+import { saveSky } from '../../memory';
 
 type Props = {
   onDone: () => void;

@@ -2,8 +2,8 @@
 // asked again, with their first answer kept beside it if they gave one.
 
 import { useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
-import content from '../content';
-import { useAnswerField } from '../hooks/useAnswerField';
+import content from '../../content';
+import { useAnswerField } from './useAnswerField';
 
 type Props = {
   /** Their first answer, or null if they weren't sure. */

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { focusQuietly } from '../lib/focus';
+import { focusQuietly } from '../../lib/focus';
 
 /** The screen's title, focused on arrival so keyboards and screen readers start here. */
 export default function ScreenHeading({ children, className = '' }: { children: ReactNode; className?: string }) {

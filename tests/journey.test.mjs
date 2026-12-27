@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import content from '../src/content.json' with { type: 'json' };
 import { initialState, reducer, parentOf } from '../src/state.ts';
-import { currentWeekHash, readWeek, weekHash } from '../src/lib/week.ts';
+import { currentWeekHash, readWeek, weekHash } from '../src/lib/data/week.ts';
 
 test('the journey keeps the first answer, accepts a revision, and clears both on restart', () => {
   let state = reducer(initialState, { type: 'ANSWER', answer: '  Creator  ' });

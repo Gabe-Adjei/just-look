@@ -5,10 +5,10 @@
 //                   ->  Stories | Plans
 // Each screen's "back" goes one step up this map (see parentOf in state.ts).
 
-import content from '../content';
-import BackLink from '../components/BackLink';
-import ScreenHeading from '../components/ScreenHeading';
-import { feelingByName, peopleFor, planFor, titleFor } from '../lib/feelings';
+import content from '../../content';
+import BackLink from './BackLink';
+import ScreenHeading from './ScreenHeading';
+import { feelingByName, peopleFor, planFor, titleFor } from '../../lib/data/feelings';
 
 type Props = {
   name: string | null;

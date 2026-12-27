@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { getSunrise } from '../memory';
-import { Camera } from '../lib/camera';
-import { SunriseScene } from '../lib/sunrise';
-import { useReducedMotion } from '../hooks/useReducedMotion';
+import { getSunrise } from '../../memory';
+import { Camera } from '../../lib/art/camera';
+import { SunriseScene } from '../../lib/art/sunrise';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 type Props = {
   /** When true, the sun finishes rising from wherever they left it. */

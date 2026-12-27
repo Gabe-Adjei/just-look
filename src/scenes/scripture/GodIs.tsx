@@ -4,13 +4,13 @@
 // alongside, and ways to go on.
 
 import { useEffect, useRef, useState } from 'react';
-import content from '../content';
-import SkipButton from '../components/SkipButton';
-import SkyBackdrop from '../components/SkyBackdrop';
-import SunriseBackdrop from '../components/SunriseBackdrop';
-import { useIdleHint } from '../hooks/useIdleHint';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import { focusQuietly } from '../lib/focus';
+import content from '../../content';
+import SkipButton from '../../components/SkipButton';
+import SkyBackdrop from './SkyBackdrop';
+import SunriseBackdrop from './SunriseBackdrop';
+import { useIdleHint } from '../../hooks/useIdleHint';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { focusQuietly } from '../../lib/focus';
 
 type Props = {
   /** What they last said God is, or null. */

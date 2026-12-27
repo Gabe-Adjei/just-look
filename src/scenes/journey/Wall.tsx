@@ -5,7 +5,7 @@
 // It opens on its title alone, in the middle of the screen. The title fades,
 // and the answers rise into the space it leaves.
 //
-// Each visitor has one answer on the wall (lib/key.ts keeps track of which is
+// Each visitor has one answer on the wall (lib/data/key.ts keeps track of which is
 // theirs). Their own isn't repeated here: a quiet line at the foot says
 // whether it's up yet, with a way to take it down. To change it, they tick
 // "Replace my answer on the wall" on the question next time.
@@ -17,12 +17,12 @@
 // the page they're still a list, in order, for screen readers.
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import content from '../content';
-import { focusQuietly } from '../lib/focus';
-import { LONG, placeFor } from '../lib/scatter';
-import { useScrollDepth } from '../hooks/useScrollDepth';
-import { useTitleFirst } from '../hooks/useTitleFirst';
-import { dbConfigured, myPosts, removeMine, takeAnswers, type MyAnswer, type SharedAnswer, type ShareResult } from '../lib/db';
+import content from '../../content';
+import { focusQuietly } from '../../lib/focus';
+import { LONG, placeFor } from '../../lib/scatter';
+import { useScrollDepth } from '../../hooks/useScrollDepth';
+import { useTitleFirst } from '../../hooks/useTitleFirst';
+import { dbConfigured, myPosts, removeMine, takeAnswers, type MyAnswer, type SharedAnswer, type ShareResult } from '../../lib/data/db';
 
 type Props = {
   /** On the journey: carry on. Opened from Home there's nowhere to carry on to, so no Continue. */

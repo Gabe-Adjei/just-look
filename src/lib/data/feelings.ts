@@ -8,7 +8,7 @@
 // message. Keep that order if you change the matcher, and add new crisis
 // phrases to hardTime.feelings.crisis.words in content.json.
 
-import content from '../content';
+import content from '../../content';
 import { currentWeekHash, readWeek } from './week';
 
 const f = content.hardTime.feelings;

@@ -4,11 +4,11 @@
 // they tick the box.
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import content from '../content';
-import CrisisHelp from '../components/CrisisHelp';
-import { useIdleHint } from '../hooks/useIdleHint';
-import { useAnswerField } from '../hooks/useAnswerField';
-import { dbConfigured, isCrisis, myPosts } from '../lib/db';
+import content from '../../content';
+import CrisisHelp from '../../components/CrisisHelp';
+import { useIdleHint } from '../../hooks/useIdleHint';
+import { useAnswerField } from './useAnswerField';
+import { dbConfigured, isCrisis, myPosts } from '../../lib/data/db';
 
 type Props = {
   /** share is true only when they ticked "Add my answer to the wall". */
