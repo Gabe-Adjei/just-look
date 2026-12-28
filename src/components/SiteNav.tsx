@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import content from '../content';
 import type { Palette } from '../hooks/usePalette';
-import { dbConfigured } from '../lib/data/db';
 import { feelingFromHash } from '../lib/data/feelings';
 import { weekHash } from '../lib/data/week';
 import { JOURNEY, type Scene } from '../state';
@@ -84,17 +83,14 @@ export default function SiteNav({ scene, leaving, panel, setPanel, palette, togg
             <button type="button" className="library-close" onClick={() => setPanel(null)} aria-label={nav.close}>×</button>
             <h2 id="library-heading">{panel === 'learn' ? home.scripture : panel === 'about' ? nav.about + ' ' + nav.brand : nav[panel]}</h2>
             {panel === 'menu' && items}
+            {/* Explore is the interactive journey; everything to read and learn from is under Learn */}
             {panel === 'explore' && (
-              <>
-                <button type="button" onClick={journey} disabled={inJourney}>{home.journey}</button>
-                <button type="button" onClick={() => pick('hard-time')}>{home.help}</button>
-                <button type="button" onClick={() => pick('sit')}>{home.sit}</button>
-                {dbConfigured && <button type="button" onClick={() => pick('answers')}>{home.answers}</button>}
-              </>
+              <button type="button" onClick={journey} disabled={inJourney}>{home.journey}</button>
             )}
             {panel === 'learn' && (
               <>
                 <button type="button" onClick={() => pick('god-is')}>{home.godIs}</button>
+                <button type="button" onClick={() => pick('hard-time')}>{home.help}</button>
                 <button type="button" onClick={() => pick('verses')}>{home.verses}</button>
                 <button type="button" onClick={() => pick('stories')}>{home.stories}</button>
                 <details>

@@ -98,12 +98,10 @@
   "sunrise": {
     "label": "A lake before sunrise",
     "instructions": "Press and hold Space to bring up the light. When you let go, it stays where it is.",
-    "quietInstructions": "Press and hold Space to bring up the light, or just stay. Press Escape to go back.",
     "hint": "hold",
     "progressLabel": "Sunrise",
     "line": "It has come up every morning you've been alive.",
-    "continue": "Continue",
-    "back": "Go back"
+    "continue": "Continue"
   },
   "questionAgain": {
     "title": "Who is God?",
@@ -117,13 +115,11 @@
     "journey": "Begin Journey",
     "godIs": "Who the Bible says God is",
     "help": "I'm struggling, with God or with life",
-    "sit": "Sit with the sunrise",
-    "answers": "What others say about God",
     "verses": "Favorite Bible verses",
     "stories": "Stories from the Bible",
     "readings": "Seven-day reading plans",
     "about": [
-      "Just Look is a quiet place to ask who God is. You can start with a question, explore what the Bible says, or sit with a sunrise for a while.",
+      "Just Look is a quiet place to ask who God is. You can start with a question, or explore what the Bible says.",
       "Bring your doubts, your curiosity, or whatever you’re carrying today. There’s no right answer you need to give before you begin."
     ]
   },
@@ -142,7 +138,7 @@
     "help": "Help"
   },
   "common": {
-    "skip": "Skip",
+    "next": "Next",
     "continue": "Continue",
     "done": "Done"
   },

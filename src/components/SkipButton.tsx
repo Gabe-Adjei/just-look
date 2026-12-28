@@ -7,11 +7,19 @@ type Props = {
   ref?: Ref<HTMLButtonElement>;
 };
 
-/** Quiet text button pinned to the bottom corner. Every scene uses it. */
-export default function SkipButton({ onSkip, label = content.common.skip, ref }: Props) {
+/**
+ * Quiet button pinned to the bottom corner: "Next →" unless given another label.
+ * Every journey screen shows one until its own Continue appears, so no one is
+ * ever stuck on a screen they can't work out.
+ */
+export default function SkipButton({ onSkip, label, ref }: Props) {
   return (
     <button ref={ref} type="button" className="skip" onClick={onSkip}>
-      {label}
+      {label ?? (
+        <>
+          {content.common.next} <span aria-hidden="true">→</span>
+        </>
+      )}
     </button>
   );
 }

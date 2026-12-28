@@ -1,7 +1,5 @@
-// Scene 5: holding (a finger, the mouse, or Space) brings the sun up over the
+// Scene 6: holding (a finger, the mouse, or Space) brings the sun up over the
 // lake; letting go stops it. The picture itself is drawn by lib/art/sunrise.ts.
-// The same scene, with quiet=true, is "Sit with the sunrise": no words, no
-// skip, just a way back, starting from wherever they last left the sun.
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import content from '../../content';
@@ -10,36 +8,27 @@ import { useIdleHint } from '../../hooks/useIdleHint';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { Camera } from '../../lib/art/camera';
 import { SunriseScene } from '../../lib/art/sunrise';
-import { getSunrise, saveSunrise } from '../../memory';
+import { saveSunrise } from '../../memory';
 import { focusQuietly } from '../../lib/focus';
 
 type Props = {
   announce: (message: string) => void;
   /** Called when they continue or skip. */
-  onDone?: () => void;
-  /**
-   * "Just sit here" mode: no words at all, no skip, and only a small way back.
-   * It picks up wherever they left the sun.
-   */
-  quiet?: boolean;
-  onBack?: () => void;
+  onDone: () => void;
 };
 
 /** Seconds of holding to go from deep night to full morning. */
 const HOLD_SECONDS = 5;
 const LINE_DELAY = 900;
 const CONTINUE_DELAY = 1800;
-/** In quiet mode, the way back appears after a moment, softly. */
-const BACK_DELAY = 2500;
 
-export default function Sunrise({ announce, onDone, quiet = false, onBack }: Props) {
+export default function Sunrise({ announce, onDone }: Props) {
   const c = content.sunrise;
   const areaRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<SunriseScene | null>(null);
   const camera = useRef(new Camera());
-  const [startAt] = useState(() => (quiet ? getSunrise() : 0));
-  const progress = useRef(startAt);
+  const progress = useRef(0);
   const holdCount = useRef(0); // pointers and keys currently holding
   const holdingRef = useRef(false);
   const timers = useRef<number[]>([]);
@@ -47,10 +36,9 @@ export default function Sunrise({ announce, onDone, quiet = false, onBack }: Pro
   const reduced = useReducedMotion();
 
   const [holding, setHolding] = useState(false);
-  const [percent, setPercent] = useState(Math.round(startAt * 100));
+  const [percent, setPercent] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [showContinue, setShowContinue] = useState(false);
-  const [showBack, setShowBack] = useState(false);
   const full = percent >= 100;
   const idle = useIdleHint(!holding && !revealed && !full);
 
@@ -71,16 +59,16 @@ export default function Sunrise({ announce, onDone, quiet = false, onBack }: Pro
     focusQuietly(area);
 
     const list = timers.current;
-    if (quiet) list.push(window.setTimeout(() => setShowBack(true), BACK_DELAY));
     return () => {
       ro.disconnect();
       list.forEach(window.clearTimeout);
+      // later screens ("God is") show the sun where they left it
       saveSunrise(progress.current);
     };
-  }, [quiet]);
+  }, []);
 
   const finish = () => {
-    if (doneRef.current || quiet) return;
+    if (doneRef.current) return;
     doneRef.current = true;
     timers.current.push(
       window.setTimeout(() => {
@@ -151,10 +139,6 @@ export default function Sunrise({ announce, onDone, quiet = false, onBack }: Pro
 
   const isHoldKey = (e: KeyboardEvent) => e.key === ' ' || e.key === 'Enter';
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (quiet && e.key === 'Escape' && onBack) {
-      onBack();
-      return;
-    }
     if (!isHoldKey(e)) return;
     e.preventDefault();
     if (!e.repeat) press();
@@ -191,7 +175,7 @@ export default function Sunrise({ announce, onDone, quiet = false, onBack }: Pro
       </div>
 
       <p id="sunrise-instructions" className="visually-hidden">
-        {quiet ? c.quietInstructions : c.instructions}
+        {c.instructions}
       </p>
       <div
         className="visually-hidden"
@@ -205,14 +189,14 @@ export default function Sunrise({ announce, onDone, quiet = false, onBack }: Pro
       {idle && !holding && !revealed && !full && (
         <div className="hold-hint" aria-hidden="true">
           <span className="hold-hint-ring" />
-          {!quiet && <span className="hint-text">{c.hint}</span>}
+          <span className="hint-text">{c.hint}</span>
         </div>
       )}
 
       {revealed && (
         <div className="sunrise-words">
           <p className="scene-line fade-in-slow">{c.line}</p>
-          {showContinue && onDone && (
+          {showContinue && (
             <button type="button" className="quiet-link on-color fade-in-slow" onClick={onDone}>
               {c.continue}
             </button>
@@ -220,20 +204,7 @@ export default function Sunrise({ announce, onDone, quiet = false, onBack }: Pro
         </div>
       )}
 
-      {!quiet && !showContinue && onDone && <SkipButton onSkip={onDone} />}
-
-      {quiet && onBack && (
-        <button
-          type="button"
-          className={`back-button ${showBack ? 'is-shown' : ''}`}
-          onClick={onBack}
-          aria-label={c.back}
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-      )}
+      {!showContinue && <SkipButton onSkip={onDone} />}
     </div>
   );
 }

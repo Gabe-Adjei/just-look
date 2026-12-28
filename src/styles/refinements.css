@@ -36,7 +36,6 @@ body {
   .feeling-chip,
   .plan-dot,
   .help-link,
-  .back-button,
   .submit {
     border: 1px solid ButtonText;
   }

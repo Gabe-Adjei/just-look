@@ -28,10 +28,10 @@ src/
     journey/            "Begin Journey", in order
       Question.tsx        1  "Who is God?"
       Pause.tsx           2  their answer, echoed, then stillness
-      Wall.tsx            3  what others have said (also opened on its own)
+      Wall.tsx            3  what others have said
       Sky.tsx             4  paint the sky
       Tree.tsx            5  the tree through the seasons (TreeArt.tsx draws it)
-      Sunrise.tsx         6  hold to bring the sun up (also "Sit with the sunrise")
+      Sunrise.tsx         6  hold to bring the sun up
       QuestionAgain.tsx   7  the question again
       useAnswerField.ts      the answer box shared by both questions
     home/               Home and its burning-tree artwork
@@ -69,7 +69,7 @@ src/
 `state.ts` holds one screen at a time. Every visit starts at Home, except a bookmarked reading week (`#week/...`), which opens that day.
 
 - **Begin Journey** runs a fixed order: Question, Pause, Wall, Sky, Tree, Sunrise, QuestionAgain, then back to Home. Each screen calls `onDone` to move on.
-- **The header** (`components/SiteNav.tsx`) is the same everywhere, including the journey. **Explore** reaches the journey, the hard-time area, "Sit with the sunrise" and the answer wall; **Learn** reaches "God is", the verse wall, the stories and the reading weeks; **About** says what the site is. On a phone they sit behind one menu button.
+- **The header** (`components/SiteNav.tsx`) is the same everywhere, including the journey. **Explore** holds the interactive journey; **Learn** reaches everything else: "God is", the hard-time area, the verse wall, the stories and the reading weeks; **About** says what the site is. On a phone they sit behind one menu button.
 - **Screens never talk to each other.** Each receives callbacks from `App.tsx` (`onDone`, `onBack`, `onFeeling` and so on) and calls them. To change where a button goes, change the callback in `App.tsx`. To change where "back" goes, change `parentOf()` in `state.ts`.
 - **Back button.** Home and every screen reached from it get a browser history entry, so the phone's back button steps back one screen. The journey never adds entries, so back can't land in the middle of a timed scene.
 

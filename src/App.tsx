@@ -32,12 +32,12 @@ import SiteNav, { type Panel } from './components/SiteNav';
 import { usePalette } from './hooks/usePalette';
 import { feelingByName, feelingFromHash, planFor } from './lib/data/feelings';
 import { prefetchAnswers, shareAnswer, type ShareResult } from './lib/data/db';
-import { forgetAll, saveSunrise } from './memory';
+import { forgetAll } from './memory';
 import Ambient from './components/Ambient';
 import BeforeCreation from './components/BeforeCreation';
 
 /** Screens that are mostly words get the quiet ambient backdrop. */
-const WORD_SCENES: Scene[] = ['pause', 'wall', 'god-is', 'verses', 'answers', ...QUICK];
+const WORD_SCENES: Scene[] = ['pause', 'wall', 'god-is', 'verses', ...QUICK];
 
 /** Word screens that sink back as they leave (depth.css). Not "God is": its sky has fixed parts a transform would move. */
 const SINKS: Scene[] = WORD_SCENES.filter((s) => s !== 'god-is');
@@ -55,7 +55,6 @@ function start(init: State): State {
   if (import.meta.env.DEV) {
     const params = new URLSearchParams(window.location.search);
     const scene = params.get('scene') as Scene | null;
-    if (params.has('sun')) saveSunrise(Number(params.get('sun')));
     if (scene) return { ...init, scene, feeling: params.get('feeling') };
   }
   return { ...init, scene: 'home' };
@@ -88,7 +87,7 @@ export default function App() {
   const [message, setMessage] = useState('');
   const [panel, setPanel] = useState<Panel | null>(null);
   const { palette, togglePalette } = usePalette();
-  const immersive = JOURNEY.includes(shown.scene) || shown.scene === 'sit' || shown.scene === 'god-is';
+  const immersive = JOURNEY.includes(shown.scene) || shown.scene === 'god-is';
   // their answer on its way to the wall, if they chose to share it
   const [shared, setShared] = useState<ShareResult | 'sending' | null>(null);
 
@@ -225,18 +224,11 @@ export default function App() {
     case 'home':
       scene = <Home onJourney={restart} onScripture={() => setPanel('learn')} palette={palette} />;
       break;
-    case 'answers':
-      // the answer wall on its own, from Home: no Continue, the top bar and back lead on
-      scene = <Wall announce={announce} shared={shared} />;
-      break;
     case 'verses':
       scene = <Verses announce={announce} />;
       break;
     case 'plans':
       scene = <Week name={shown.feeling} announce={announce} onBack={goBack} />;
-      break;
-    case 'sit':
-      scene = <Sunrise quiet announce={announce} onBack={goBack} />;
       break;
     case 'god-is':
       scene = (

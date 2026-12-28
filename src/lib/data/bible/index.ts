@@ -255,10 +255,14 @@ export function wordsMatch(typed: string, verse: string): boolean {
 // I'm doing now but later you will understand" -> John 13:7.
 //
 // The first search loads every book (about 1.3 MB over the network, once),
-// then compares their meaningful words with every verse's.
+// then compares their meaningful words with every verse's. Typos are
+// forgiven: a word that isn't in the Bible at all ("shephard", "beleive")
+// also matches the Bible's words a letter or two away from it.
 
 type Indexed = { code: string; chapter: number; verse: number; words: string; keys: Set<string> };
 let index: Promise<Indexed[]> | null = null;
+/** Every meaningful word in the Bible, for spotting typos. Filled in with the index. */
+const vocabulary = new Set<string>();
 
 function buildIndex(): Promise<Indexed[]> {
   index ??= (async () => {
@@ -269,7 +273,10 @@ function buildIndex(): Promise<Indexed[]> {
       loaded.set(b.code, Promise.resolve(chapters));
       chapters.forEach((verses, c) =>
         verses.forEach((words, v) => {
-          if (words) all.push({ code: b.code, chapter: c + 1, verse: v + 1, words, keys: keyWords(words, FILLER) });
+          if (!words) return;
+          const keys = keyWords(words, FILLER);
+          for (const k of keys) vocabulary.add(k);
+          all.push({ code: b.code, chapter: c + 1, verse: v + 1, words, keys });
         }),
       );
     }
@@ -290,15 +297,43 @@ export function prepareSearch(): void {
   void buildIndex().catch(() => {});
 }
 
+/** A misspelt word counts for a little less than one spelt right. */
+const TYPO_WEIGHT = 0.8;
+
+/** How many wrong letters to forgive in a word this long: none in short words, where a typo is another word. */
+const slack = (length: number) => (length >= 6 ? 2 : length >= 4 ? 1 : 0);
+
+/**
+ * For each word they typed, the Bible's words it could mean, with how much
+ * each counts. A word the Bible uses means only itself; any other word may
+ * be a typo of a close one.
+ */
+function meanings(mine: Set<string>): Map<string, number>[] {
+  return [...mine].map((w) => {
+    const options = new Map([[w, 1]]);
+    const s = slack(w.length);
+    if (vocabulary.has(w) || s === 0) return options;
+    for (const v of vocabulary) {
+      if (Math.abs(v.length - w.length) <= s && distance(w, v) <= s) options.set(v, TYPO_WEIGHT);
+    }
+    return options;
+  });
+}
+
 /** The verses that best fit the words someone remembers, best first. Needs at least two meaningful words. */
 export async function findVerses(remembered: string, limit = 3): Promise<Found[]> {
   const mine = keyWords(remembered, FILLER);
   if (mine.size < 2) return [];
   const all = await buildIndex();
+  const typed = meanings(mine);
   const scored: { item: Indexed; score: number; tight: number }[] = [];
   for (const item of all) {
     let found = 0;
-    for (const w of mine) if (item.keys.has(w)) found++;
+    for (const options of typed) {
+      let best = 0;
+      for (const [w, weight] of options) if (weight > best && item.keys.has(w)) best = weight;
+      found += best;
+    }
     const score = found / mine.size;
     // most of what they remember must be in the verse
     if (score >= 0.6) scored.push({ item, score, tight: found / item.keys.size });

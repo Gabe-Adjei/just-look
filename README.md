@@ -33,11 +33,9 @@ Add these to the address to open a screen directly. They are stripped from the p
 | `?scene=question` | the first question, with the opening |
 | `?scene=sky&paint` | the sky, already partly painted |
 | `?scene=tree&season=3` | the tree in a given season (0 to 4) |
-| `?scene=sit&sun=0.6` | "Sit with the sunrise", with the sun partly up (0 to 1) |
 | `?scene=god-is&trait=5&reveal` | a "God is" trait (0 to 9), already revealed |
 | `?scene=home` | Home |
 | `?scene=verses` | the verse wall |
-| `?scene=answers` | the answer wall, on its own |
 | `?scene=hard-time` | the hard-time hub |
 | `?scene=feeling&feeling=lonely` | a feeling's three paths |
 | `?scene=feeling-verse&feeling=lonely` | its verses |
@@ -96,7 +94,7 @@ The production build includes a Content Security Policy (see `vite.config.ts`). 
   - Sky: arrow keys to paint, Space for a bloom.
   - Tree: arrows or Space to change the season.
   - Sunrise: hold Space.
-  - Sitting with the sunrise, and the hard-time screens: Escape to go back.
+  - The hard-time screens: Escape to go back.
 - Screen readers get instructions and announcements for each screen, and focus moves to each new screen's heading.
 - `prefers-reduced-motion` turns off the drifting camera, swaying, falling and fades. The pauses keep their length.
 - Text keeps readable contrast over every background. Windows high-contrast mode is supported.

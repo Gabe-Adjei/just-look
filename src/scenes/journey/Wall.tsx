@@ -149,7 +149,7 @@ export default function Wall({ onDone, announce, shared }: Props) {
 
       {/* pinned to the bottom of the screen, so it's in reach however long the wall is */}
       {/* only once the answers are there, so nobody carries on before seeing them */}
-      {onDone && showing && (
+      {onDone && (
       <div className="continue-bar">
         <button type="button" className="quiet-link wall-continue" onClick={onDone}>
           {c.continue} <span aria-hidden="true">→</span>

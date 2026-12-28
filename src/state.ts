@@ -16,10 +16,8 @@ export type Scene =
   | 'feeling-verse'
   | 'feeling-people'
   | 'stories'
-  | 'sit'
   | 'plans'
-  | 'verses'
-  | 'answers';
+  | 'verses';
 
 /**
  * The journey: the default path for a first visit, ending at Home. Everything
@@ -81,14 +79,12 @@ export function reducer(state: State, action: Action): State {
 export const BRANCH: Scene[] = [
   'god-is',
   'hard-time',
-  'sit',
   'feeling',
   'feeling-verse',
   'feeling-people',
   'stories',
   'plans',
   'verses',
-  'answers',
 ];
 
 /** The journey's screens, for the top bar's "Journey". */
