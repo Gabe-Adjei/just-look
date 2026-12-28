@@ -1,5 +1,5 @@
 /* The illustration fills the first screen. Its left half and the fire canvas
-   share one coordinate system so the flames stay anchored during parallax. */
+   share one coordinate system so the flames stay aligned at any screen size. */
 .scene.scene-home {
   display: block;
   padding: 0;
@@ -31,7 +31,7 @@
 }
 
 .home-art {
-  transform: translate(var(--pan-x, 0%), var(--pan-y, 0%)) scale(1.02);
+  transform: scale(1.02);
 }
 
 .home-art img {

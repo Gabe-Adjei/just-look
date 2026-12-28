@@ -13,7 +13,6 @@ const flames = [
 export function animateFire(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const art = canvas.parentElement!;
   const random = seededRandom(51);
   const sparks = Array.from({ length: 46 }, () => ({
     phase: random(), speed: 0.1 + random() * 0.17, size: 0.7 + random() * 1.9,
@@ -28,28 +27,16 @@ export function animateFire(canvas: HTMLCanvasElement) {
   });
   resize.observe(canvas);
 
-  let pointerX = 0, pointerY = 0, x = 0, y = 0;
-  function move(event: PointerEvent) {
-    if (event.pointerType !== 'mouse') return;
-    pointerX = event.clientX / innerWidth - 0.5;
-    pointerY = event.clientY / innerHeight - 0.5;
-  }
-  function center() { pointerX = pointerY = 0; }
-
   let frame = 0, previous = 0;
   function render(now: number) {
     frame = requestAnimationFrame(render);
     if (!ctx || now - previous < 32) return;
     previous = now;
     const t = now / 1000;
-    x += (pointerX - x) * 0.07;
-    y += (pointerY - y) * 0.07;
-    art.style.setProperty('--pan-x', (x * 1.6).toFixed(3) + '%');
-    art.style.setProperty('--pan-y', (y * 1.3).toFixed(3) + '%');
 
     ctx.clearRect(0, 0, 836, 941);
     ctx.globalCompositeOperation = 'lighter';
-    const sway = 9 * Math.sin(t * 1.6) + x * 24;
+    const sway = 9 * Math.sin(t * 1.6);
     const halo = ctx.createRadialGradient(410, 385, 20, 410, 385, 380);
     halo.addColorStop(0, '#ffbd51');
     halo.addColorStop(1, '#ff910000');
@@ -92,13 +79,9 @@ export function animateFire(canvas: HTMLCanvasElement) {
     ctx.shadowBlur = 0;
   }
 
-  window.addEventListener('pointermove', move, { passive: true });
-  document.documentElement.addEventListener('pointerleave', center);
   frame = requestAnimationFrame(render);
   return () => {
     cancelAnimationFrame(frame);
     resize.disconnect();
-    window.removeEventListener('pointermove', move);
-    document.documentElement.removeEventListener('pointerleave', center);
   };
 }
