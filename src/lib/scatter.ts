@@ -12,6 +12,9 @@ import { seededRandom } from './art/random';
 /** Posts longer than this are kept near and given more room, so they stay readable. */
 export const LONG = 120;
 
+/** Where someone's own post sits on a wall: in front, not nudged aside, so it's easy to find. */
+export const NEAREST = { '--z': 1, '--dx': 0, '--dy': 0 } as CSSProperties;
+
 export function placeFor(id: string | number, text: string): CSSProperties {
   let hash = 2166136261;
   for (const ch of String(id)) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619);

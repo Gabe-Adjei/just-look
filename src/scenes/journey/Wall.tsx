@@ -19,7 +19,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import content from '../../content';
 import { focusQuietly } from '../../lib/focus';
-import { LONG, placeFor } from '../../lib/scatter';
+import { LONG, NEAREST, placeFor } from '../../lib/scatter';
 import { useScrollDepth } from '../../hooks/useScrollDepth';
 import { useTitleFirst } from '../../hooks/useTitleFirst';
 import { dbConfigured, myPosts, removeMine, takeAnswers, type MyAnswer, type SharedAnswer, type ShareResult } from '../../lib/data/db';
@@ -93,7 +93,9 @@ export default function Wall({ onDone, announce, shared }: Props) {
 
   const yours = shared === 'sending' || shared === 'shared' ? c.yours : shared ? c.yoursFailed : '';
   // their own isn't repeated among everyone else's
-  const list = Array.isArray(answers) ? answers.filter((a) => a.id !== mine?.id) : [];
+  const others = Array.isArray(answers) ? answers.filter((a) => a.id !== mine?.id) : [];
+  // their own comes first, marked, so they can find it among everyone's
+  const list = mine ? [{ id: mine.id, answer: mine.answer, mine: true }, ...others] : others;
 
   return (
     <div className="stack wall fade-in-slow">
@@ -104,17 +106,19 @@ export default function Wall({ onDone, announce, shared }: Props) {
 
       {showing && answers === 'loading' && <p className="wall-status">{c.loading}</p>}
       {showing && answers === null && <p className="wall-status">{c.error}</p>}
-      {showing && Array.isArray(answers) && answers.length === 0 && <p className="wall-status">{c.empty}</p>}
+      {showing && Array.isArray(answers) && list.length === 0 && <p className="wall-status">{c.empty}</p>}
 
       {showing && list.length > 0 && (
         <ul ref={listRef} className="wall-list scatter" aria-label={c.label}>
           {list.slice(0, count).map((a, i) => (
             <li
               key={a.id}
-              className={`wall-answer scatter-item ${a.answer.length > LONG ? 'is-long' : ''}`}
+              className={`wall-answer scatter-item ${a.answer.length > LONG ? 'is-long' : ''} ${'mine' in a ? 'is-mine' : ''}`}
               // each answer arrives a moment after the one before, at its own place and depth
-              style={{ '--i': i % PAGE, ...placeFor(a.id, a.answer) } as CSSProperties}
+              // (their own sits nearest, so it's easy to find)
+              style={{ '--i': i % PAGE, ...placeFor(a.id, a.answer), ...('mine' in a ? NEAREST : {}) } as CSSProperties}
             >
+              {'mine' in a && <span className="scatter-mine">{mine?.approved ? c.yoursTag : c.yoursWaiting}</span>}
               <span className="scatter-words">{a.answer}</span>
             </li>
           ))}

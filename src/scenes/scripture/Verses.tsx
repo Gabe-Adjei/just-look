@@ -33,7 +33,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEven
 import content from '../../content';
 import CrisisHelp from '../../components/CrisisHelp';
 import { dbConfigured, isCrisis, listVerses, myPosts, removeMine, shareVerse, type MyVerse, type SharedVerse, type ShareResult } from '../../lib/data/db';
-import { LONG, placeFor } from '../../lib/scatter';
+import { LONG, NEAREST, placeFor } from '../../lib/scatter';
 import { focusQuietly } from '../../lib/focus';
 import { useScrollDepth } from '../../hooks/useScrollDepth';
 import { useTitleFirst } from '../../hooks/useTitleFirst';
@@ -199,7 +199,9 @@ export default function Verses({ announce }: Props) {
   // the box shows until they've shared, and again while they change their verse
   const showBox = mine ? changing : !shared;
   // their own isn't repeated among everyone else's
-  const verses = Array.isArray(list) ? list.filter((v) => v.id !== mine?.id) : [];
+  const othersVerses = Array.isArray(list) ? list.filter((v) => v.id !== mine?.id) : [];
+  // their own comes first, marked, so they can find it among everyone's
+  const verses = mine && !changing ? [{ id: mine.id, reference: mine.reference, verse: mine.verse, mine: true }, ...othersVerses] : othersVerses;
   // as the page scrolls, near verses move a little faster than far ones
   // no verse of theirs yet (or changing it): the box under the question
   const asking = !mine || changing;
@@ -337,16 +339,18 @@ export default function Verses({ announce }: Props) {
                 <p className="verses-label">{c.others}</p>
                 {list === 'loading' && <p className="verses-status">{c.loading}</p>}
                 {list === null && <p className="verses-status">{c.error}</p>}
-                {Array.isArray(list) && list.length === 0 && <p className="verses-status">{c.empty}</p>}
+                {Array.isArray(list) && verses.length === 0 && <p className="verses-status">{c.empty}</p>}
                 {verses.length > 0 && (
                   <ul ref={listRef} className="verses-list scatter">
                     {verses.slice(0, count).map((v, i) => (
                       <li
                         key={v.id}
-                        className={`verses-item scatter-item ${v.verse.length > LONG ? 'is-long' : ''}`}
+                        className={`verses-item scatter-item ${v.verse.length > LONG ? 'is-long' : ''} ${'mine' in v ? 'is-mine' : ''}`}
                         // each verse arrives a moment after the one before, at its own place and depth
-                        style={{ '--i': i % PAGE, ...placeFor(v.id, v.verse) } as CSSProperties}
+                        // (their own sits nearest, so it's easy to find)
+                        style={{ '--i': i % PAGE, ...placeFor(v.id, v.verse), ...('mine' in v ? NEAREST : {}) } as CSSProperties}
                       >
+                        {'mine' in v && <span className="scatter-mine">{mine?.approved ? c.yoursTag : c.yoursWaiting}</span>}
                         <span className="scatter-words">
                           <blockquote className="verses-quote">{v.verse}</blockquote>
                           <cite className="verses-ref">{v.reference}</cite>

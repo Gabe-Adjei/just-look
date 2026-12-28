@@ -108,3 +108,22 @@
   max-width: 28ch;
   font-size: 1.1rem;
 }
+
+/* someone's own post, first on the wall: a quiet label above it */
+.scatter-mine {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--ink-quiet);
+}
+/* it has the top row to itself, so nothing beside it is pushed off a narrow screen */
+.scatter .scatter-item.is-mine {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+.scatter .scatter-item.is-mine .scatter-words {
+  max-width: 22ch;
+  margin-inline: auto;
+}

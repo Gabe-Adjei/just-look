@@ -17,7 +17,7 @@
   },
   "wall": {
     "title": "What others have said",
-    "label": "Answers other visitors have shared",
+    "label": "Answers visitors have shared",
     "loading": "Gathering answers…",
     "empty": "No answers on the wall yet.",
     "error": "The wall couldn't be loaded just now.",
@@ -26,6 +26,8 @@
     "yours": "Yours will join them once it's been read.",
     "yoursFailed": "Your answer couldn't be added to the wall just now.",
     "mineLive": "Yours is on the wall.",
+    "yoursTag": "Yours",
+    "yoursWaiting": "Yours · only you can see it until it's been read",
     "takeDown": "Take it down",
     "takenDown": "Yours has been taken down."
   },
@@ -40,6 +42,8 @@
     "notThisOne": "Not this one",
     "mineWaiting": "Your verse will join the others once it's been read.",
     "mineLive": "Your verse is up for everyone to read.",
+    "yoursTag": "Yours",
+    "yoursWaiting": "Yours · only you can see it until it's been read",
     "change": "Change my verse",
     "keep": "Keep this one",
     "takeDown": "Take it down",
@@ -65,7 +69,7 @@
       "error": "It couldn't be shared just now. Try again in a moment."
     },
     "label": "Favorite verses other visitors have shared",
-    "others": "Verses other people have shared",
+    "others": "Verses people have shared",
     "loading": "Gathering verses…",
     "empty": "No one has shared a verse yet.",
     "error": "The verses couldn't be loaded just now.",

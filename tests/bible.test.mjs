@@ -16,6 +16,12 @@ test('references are tidied, abbreviations and common typos understood', () => {
   assert.equal(label('isa 41:10'), 'Isaiah 41:10'); // "isa" is Isaiah, not "1 sa"
   assert.equal(label('Jude 3'), 'Jude 1:3'); // one-chapter books
   assert.equal(label('Revelations 21:4'), 'Revelation 21:4');
+  assert.equal(label('jhon 3:16'), 'John 3:16');
+  assert.equal(label('john chapter 3 verse 16'), 'John 3:16');
+  assert.equal(label('jn 3 vs 16'), 'John 3:16');
+  assert.equal(label('Romans 8;28'), 'Romans 8:28');
+  assert.equal(label('John 3:16.'), 'John 3:16');
+  assert.equal(label('2 ch 7:14'), '2 Chronicles 7:14'); // "ch" here is Chronicles, not "chapter"
 });
 
 test('verses that do not exist are caught', () => {

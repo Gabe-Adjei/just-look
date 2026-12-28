@@ -166,10 +166,24 @@ const MAX_VERSES = 6;
 // "1 John 4:8", "jn 3 16", "Psalm 23:1-3", "Ps. 23.1", "Jude 3"
 const PATTERN = /^\s*((?:[123]|i{1,3}|first|second|third|1st|2nd|3rd)?\s*[a-z][a-z.\s]*?)\s*(\d+)?(?:\s*[:.,\s]\s*(\d+)(?:\s*[-–—]\s*(\d+))?)?\s*$/i;
 
+/**
+ * The ways people write a reference that the pattern doesn't expect:
+ * "john chapter 3 verse 16", "jn 3 vs 16", "Romans 8;28", "John 3:16."
+ */
+function tidyReference(input: string): string {
+  return input
+    .replace(/[’']/g, '')
+    // only after a book's name, so "2 ch 7:14" stays 2 Chronicles
+    .replace(/(?<=[a-z.]\s+)(?:chapter|chap|ch)\.?\s*(?=\d)/gi, '')
+    .replace(/(\d)\s*(?:verses?|vv?|vs)\.?\s*(?=\d)/gi, '$1:')
+    .replace(/;/g, ':')
+    .replace(/[\s.,!?]+$/, '');
+}
+
 /** What a typed reference points to, or why it doesn't point to a real verse. */
 export function checkReference(input: string): Check {
   if (!input.trim()) return { kind: 'empty' };
-  const m = PATTERN.exec(input.replace(/[’']/g, ''));
+  const m = PATTERN.exec(tidyReference(input));
   if (!m) return { kind: 'no-book' };
   const book = findBook(m[1]);
   if (!book) return { kind: 'no-book' };
