@@ -116,8 +116,8 @@ export default function GodIs({ answer, announce, onBack }: Props) {
                 {c.readChapter} {trait.chapter}
                 <span aria-hidden="true"> ↗</span>
               </a>
-              <button type="button" className="quiet-link godis-next" onClick={() => goTo(index + 1)}>
-                {c.next} <span aria-hidden="true">→</span>
+              <button type="button" className="advance-button" onClick={() => goTo(index + 1)}>
+                {c.next}
               </button>
             </div>
           </div>

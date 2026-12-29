@@ -271,7 +271,7 @@ export default function Sky({ onDone, announce }: Props) {
         <div className="sky-words">
           <p className="scene-line fade-in-slow">{c.line}</p>
           {showContinue && (
-            <button type="button" className="quiet-link on-color fade-in-slow" onClick={onDone}>
+            <button type="button" className="advance-button fade-in-slow" onClick={onDone}>
               {c.continue}
             </button>
           )}

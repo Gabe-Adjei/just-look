@@ -1,0 +1,43 @@
+/* Next and Continue sit over the artwork. Keep their contrast as the scene brightens. */
+.scene-sky { --advance-bg: rgb(21 38 62 / 75%); }
+.scene-tree { --advance-bg: rgb(29 44 36 / 75%); }
+.scene-sunrise, .scene-sit { --advance-bg: rgb(58 36 29 / 75%); }
+.scene-plans { --advance-bg: color-mix(in srgb, var(--ink) 8%, var(--bg)); }
+
+.advance-button {
+  min-height: 2.375rem;
+  padding: 0.4rem 1.15rem;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 1.5rem;
+  background: var(--advance-bg, rgb(17 23 39 / 72%));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--ink);
+  font: 500 1.0625rem/1.25 var(--serif);
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.advance-button:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.advance-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* Keep touch targets comfortable on phones. */
+@media (any-pointer: coarse) {
+  .advance-button { min-height: 2.75rem; }
+}
+
+@media (max-width: 26rem) {
+  .plan-steps { flex-wrap: wrap; }
+}
+
+@media (forced-colors: active) {
+  .advance-button { border-color: ButtonText; }
+}

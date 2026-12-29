@@ -58,7 +58,7 @@
   transform: translateX(-50%) scale(calc(0.96 + 0.04 * var(--arrival, 0)));
 }
 
-.creation-controls .skip,
+.creation-controls .creation-sound,
 .scene .creation-replay {
   min-height: 44px;
   padding-inline: 1rem;
@@ -70,7 +70,7 @@
   transition: border-color 200ms, background-color 200ms;
 }
 
-.creation-controls .skip:is(:hover, :focus-visible),
+.creation-controls .creation-sound:is(:hover, :focus-visible),
 .scene .creation-replay:is(:hover, :focus-visible) {
   background: rgb(10 18 31 / 90%);
   border-color: rgb(255 255 255 / 65%);

@@ -25,7 +25,7 @@ import { useTitleFirst } from '../../hooks/useTitleFirst';
 import { dbConfigured, myPosts, removeMine, takeAnswers, type MyAnswer, type SharedAnswer, type ShareResult } from '../../lib/data/db';
 
 type Props = {
-  /** On the journey: carry on. Opened from Home there's nowhere to carry on to, so no Continue. */
+  /** Advance to the sky when the wall is part of the journey. */
   onDone?: () => void;
   announce: (message: string) => void;
   /** How sharing their own answer went, if they chose to share it. */
@@ -151,14 +151,10 @@ export default function Wall({ onDone, announce, shared }: Props) {
         </div>
       )}
 
-      {/* pinned to the bottom of the screen, so it's in reach however long the wall is */}
-      {/* only once the answers are there, so nobody carries on before seeing them */}
-      {onDone && (
-      <div className="continue-bar">
-        <button type="button" className="quiet-link wall-continue" onClick={onDone}>
-          {c.continue} <span aria-hidden="true">→</span>
+      {showing && onDone && (
+        <button type="button" className="advance-button" onClick={onDone}>
+          {content.common.next}
         </button>
-      </div>
       )}
     </div>
   );

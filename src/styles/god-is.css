@@ -183,11 +183,6 @@
   text-underline-offset: 0.25em;
   text-decoration-color: rgba(232, 228, 220, 0.35);
 }
-.quiet-link.godis-next {
-  color: var(--ink);
-  font-style: normal;
-  letter-spacing: 0.04em;
-}
 
 .godis-count {
   position: absolute;

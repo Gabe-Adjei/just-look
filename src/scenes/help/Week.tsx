@@ -125,9 +125,8 @@ export default function Week({ name, announce, onBack }: Props) {
           </button>
         )}
         {!last && (
-          <button type="button" className="quiet-link plan-next" onClick={() => setDay(day + 1)}>
+          <button type="button" className="advance-button plan-next" onClick={() => setDay(day + 1)}>
             {c.next}
-            <span aria-hidden="true"> →</span>
           </button>
         )}
       </div>
