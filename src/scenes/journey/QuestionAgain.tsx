@@ -40,6 +40,8 @@ export default function QuestionAgain({ initial, onSubmit }: Props) {
 
   return (
     <div className="stack">
+      {/* what they've just seen, said plainly, before the question comes back */}
+      <p className="again-lead fade-in-slow">{c.lead}</p>
       <h1 id="again-title" className="title fade-in-slow">
         {c.title}
       </h1>

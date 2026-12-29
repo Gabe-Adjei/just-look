@@ -13,7 +13,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type Keyboard
 import content from '../../content';
 import SkipButton from '../../components/SkipButton';
 import TouchGate from '../../components/TouchGate';
-import { useIdleHint } from '../../hooks/useIdleHint';
+import SceneHint from '../../components/SceneHint';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { Camera } from '../../lib/art/camera';
 import TreeArt from './TreeArt';
@@ -63,7 +63,8 @@ export default function Tree({ onDone, announce }: Props) {
   );
   const [revealed, setRevealed] = useState(false);
   const [showContinue, setShowContinue] = useState(false);
-  const idle = useIdleHint(!revealed);
+  // once they start swiping, the instruction drifts away
+  const [started, setStarted] = useState(false);
   const reduced = useReducedMotion();
   const sceneRef = useRef<HTMLDivElement>(null);
   const camera = useRef(new Camera());
@@ -142,6 +143,7 @@ export default function Tree({ onDone, announce }: Props) {
     // on a touch screen, the first tap wakes the tree; until then the page scrolls
     if (gate.down(e)) return;
     e.currentTarget.setPointerCapture(e.pointerId);
+    setStarted(true);
     start.current = { x: e.clientX, y: e.clientY, t: e.timeStamp };
   };
 
@@ -159,6 +161,7 @@ export default function Tree({ onDone, announce }: Props) {
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', ' ', 'Enter'].includes(e.key)) {
       e.preventDefault();
+      setStarted(true);
       if (!e.repeat) advance();
     }
   };
@@ -249,13 +252,15 @@ export default function Tree({ onDone, announce }: Props) {
         {c.instructions}
       </p>
 
-      <TouchGate gate={gate} prompt={c.start} />
+      <TouchGate gate={gate} />
 
-      {idle && !revealed && !gate.waiting && (
-        <div className="swipe-hint" aria-hidden="true">
-          <span className="swipe-hint-dot" />
-          <span className="hint-text">{c.hint}</span>
-        </div>
+      {!revealed && (
+        <SceneHint
+          text={c.hint}
+          icon={<span className="swipe-hint-dot" />}
+          prompt={gate.waiting ? c.start : undefined}
+          started={started}
+        />
       )}
 
       {revealed && (

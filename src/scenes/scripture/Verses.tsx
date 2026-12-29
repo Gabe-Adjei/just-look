@@ -33,7 +33,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEven
 import content from '../../content';
 import CrisisHelp from '../../components/CrisisHelp';
 import { dbConfigured, isCrisis, listVerses, myPosts, removeMine, shareVerse, type MyVerse, type SharedVerse, type ShareResult } from '../../lib/data/db';
-import { LONG, NEAREST, placeFor } from '../../lib/scatter';
+import { FEW, LONG, NEAREST, placeFor } from '../../lib/scatter';
 import { focusQuietly } from '../../lib/focus';
 import { useScrollDepth } from '../../hooks/useScrollDepth';
 import { useTitleFirst } from '../../hooks/useTitleFirst';
@@ -341,7 +341,7 @@ export default function Verses({ announce }: Props) {
                 {list === null && <p className="verses-status">{c.error}</p>}
                 {Array.isArray(list) && verses.length === 0 && <p className="verses-status">{c.empty}</p>}
                 {verses.length > 0 && (
-                  <ul ref={listRef} className="verses-list scatter">
+                  <ul ref={listRef} className={`verses-list scatter ${verses.length <= FEW ? 'is-few' : ''}`}>
                     {verses.slice(0, count).map((v, i) => (
                       <li
                         key={v.id}

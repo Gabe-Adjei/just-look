@@ -79,15 +79,16 @@
   "sky": {
     "label": "Sky",
     "instructions": "Use the arrow keys to move color across the sky. Hold Shift to move further. Press Space to let more color out.",
-    "hint": "drag",
-    "line": "Most of these colors don't have names.",
+    "hint": "Drag across the sky to paint it",
+    "intro": "God is hard to put into words. So instead, look at what he's made.",
+    "line": "Every evening, God paints the sky again. Never the same way twice.",
     "continue": "Continue",
-    "start": "tap to start painting"
+    "start": "tap to start"
   },
   "tree": {
     "label": "Tree",
     "instructions": "Press the right arrow or Space to move through the seasons.",
-    "hint": "swipe",
+    "hint": "Swipe to turn the seasons",
     "seasons": [
       "Green.",
       "Gold.",
@@ -95,19 +96,20 @@
       "Bare.",
       "Green."
     ],
-    "line": "It does this every year, whether anyone notices or not.",
+    "line": "God didn't have to make the leaves turn gold and red. He made them beautiful anyway.",
     "continue": "Continue",
     "start": "tap to begin"
   },
   "sunrise": {
     "label": "A lake before sunrise",
     "instructions": "Press and hold Space to bring up the light. When you let go, it stays where it is.",
-    "hint": "hold",
+    "hint": "Press and hold to bring up the light",
     "progressLabel": "Sunrise",
-    "line": "It has come up every morning you've been alive.",
+    "line": "God has brought the sun up every morning of your life. Not once has it been late.",
     "continue": "Continue"
   },
   "questionAgain": {
+    "lead": "Maybe there are no words big enough for God. But you've just seen what he's done.",
     "title": "Who is God?",
     "note": "Change it, add to it, or leave it as it is.",
     "submit": "Continue"

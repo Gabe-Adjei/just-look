@@ -19,7 +19,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import content from '../../content';
 import { focusQuietly } from '../../lib/focus';
-import { LONG, NEAREST, placeFor } from '../../lib/scatter';
+import { FEW, LONG, NEAREST, placeFor } from '../../lib/scatter';
 import { useScrollDepth } from '../../hooks/useScrollDepth';
 import { useTitleFirst } from '../../hooks/useTitleFirst';
 import { dbConfigured, myPosts, removeMine, takeAnswers, type MyAnswer, type SharedAnswer, type ShareResult } from '../../lib/data/db';
@@ -109,7 +109,7 @@ export default function Wall({ onDone, announce, shared }: Props) {
       {showing && Array.isArray(answers) && list.length === 0 && <p className="wall-status">{c.empty}</p>}
 
       {showing && list.length > 0 && (
-        <ul ref={listRef} className="wall-list scatter" aria-label={c.label}>
+        <ul ref={listRef} className={`wall-list scatter ${list.length <= FEW ? 'is-few' : ''}`} aria-label={c.label}>
           {list.slice(0, count).map((a, i) => (
             <li
               key={a.id}

@@ -7,36 +7,35 @@
 //   land    - a dark, distant treeline so it reads as sky, not as a canvas
 //   vignette
 //
-// "Never the same twice": each visit gets its own starting hue and seed, and the
-// hue keeps drifting with time, distance dragged and position on screen.
+// A sunset: the sky is already dusky orange low down and indigo up high, and the
+// paint follows it, violet near the top through rose and coral to gold near the
+// hills. "Never the same twice": each visit gets its own seed, and the colours
+// still drift a little with time, distance dragged and position on screen.
 
 import { makeCanvas, makeNoise } from './noise';
 import { twinkle } from './twinkle';
 
 type RGB = [number, number, number];
 /**
- * Colours a real evening sky actually goes through, in the order they sit next
- * to each other: soft, never neon. The painter moves around this loop.
+ * A sunset's colours from the top of the sky down to the hills: soft, never
+ * neon. 0 is high up, 1 is just above the horizon.
  */
-const TWILIGHT: RGB[] = [
-  [214, 112, 128], // dusky rose
-  [236, 140, 108], // coral
-  [242, 182, 104], // amber
-  [246, 206, 160], // peach
-  [196, 160, 206], // lilac
-  [140, 132, 196], // lavender
-  [104, 136, 196], // dusk blue
-  [96, 164, 178], // last-light teal
-  [164, 120, 182], // violet
+const SUNSET: RGB[] = [
+  [122, 96, 178], // violet
+  [168, 104, 178], // orchid
+  [210, 108, 150], // rose
+  [234, 122, 118], // coral
+  [244, 148, 94], // orange
+  [248, 182, 98], // amber
+  [252, 214, 142], // gold
 ];
 const WARM_WHITE: RGB = [255, 244, 228];
-function twilight(u: number): RGB {
-  const n = TWILIGHT.length;
-  const x = (u - Math.floor(u)) * n;
-  const i = Math.floor(x);
+function sunset(u: number): RGB {
+  const x = Math.min(1, Math.max(0, u)) * (SUNSET.length - 1);
+  const i = Math.min(SUNSET.length - 2, Math.floor(x));
   const k = x - i;
-  const a = TWILIGHT[i % n];
-  const b = TWILIGHT[(i + 1) % n];
+  const a = SUNSET[i];
+  const b = SUNSET[i + 1];
   return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 }
 
@@ -109,9 +108,10 @@ export class SkyPainter {
   private tctx = this.tint.getContext('2d')!;
   private brushes: HTMLCanvasElement[];
   private land: Path2D | null = null;
-  private stars: { x: number; y: number; r: number; tw: number }[] = Array.from({ length: 70 }, () => ({
+  // the first few stars of evening, high up where the sky is darkest
+  private stars: { x: number; y: number; r: number; tw: number }[] = Array.from({ length: 34 }, () => ({
     x: Math.random(),
-    y: Math.pow(Math.random(), 1.4) * 0.8,
+    y: Math.pow(Math.random(), 1.6) * 0.42,
     r: 0.4 + Math.random() * 1.1,
     tw: Math.random() * Math.PI * 2,
   }));
@@ -128,7 +128,6 @@ export class SkyPainter {
   private h = 0;
   private travelled = 0;
   private stamps = 0;
-  private readonly hue0 = Math.random() * 360;
   private readonly seed = Math.random() * 100;
   private readonly start = performance.now();
   private readonly noise = makeNoise(Math.floor(Math.random() * 1e6));
@@ -189,13 +188,15 @@ export class SkyPainter {
     this.dirty = true;
   }
 
-  /** A deep dusk with the last ember of light low down. */
+  /** A dusky sunset, kept low in light so the paint glows over it: indigo above, orange and gold at the hills. */
   private paintBase(pw: number, ph: number) {
     const g = this.pctx.createLinearGradient(0, 0, 0, ph);
-    g.addColorStop(0, '#080b1f');
-    g.addColorStop(0.5, '#141536');
-    g.addColorStop(0.8, '#2a2140');
-    g.addColorStop(0.95, '#3b2636');
+    g.addColorStop(0, '#16163a');
+    g.addColorStop(0.35, '#33244f');
+    g.addColorStop(0.6, '#6a3358');
+    g.addColorStop(0.78, '#a8495a');
+    g.addColorStop(0.88, '#d26f4c');
+    g.addColorStop(0.95, '#e99a55');
     this.pctx.fillStyle = g;
     this.pctx.fillRect(0, 0, pw, ph);
   }
@@ -251,22 +252,23 @@ export class SkyPainter {
   }
 
   /**
-   * Where along the twilight palette this mark falls (0..1, wrapping). It still
-   * drifts with time, distance dragged and position, so no two skies match.
+   * Where along the sunset this mark falls (0 high up, 1 at the hills): mostly
+   * by height, as in a real sky, drifting a little with time, distance dragged
+   * and position, so no two skies match.
    */
   private shade(x: number, y: number) {
     const t = (performance.now() - this.start) / 1000;
     const s = this.seed;
-    const u =
-      this.hue0 / 360 + t * 0.018 + this.travelled * 0.00022 + Math.sin(x * 0.004 + s) * 0.1 + Math.cos(y * 0.0035 + s * 2) * 0.08;
-    return u - Math.floor(u);
+    const height = y / (this.h * HORIZON);
+    const drift = Math.sin(t * 0.25 + s) * 0.1 + Math.sin(this.travelled * 0.0012 + s * 3) * 0.1 + Math.sin(x * 0.004 + s) * 0.06;
+    return height * 0.95 + drift;
   }
 
   private stamp(x: number, y: number, r: number, dir: number) {
     const n = this.stamps++;
     // color wanders within a single stroke too
     const wander = this.noise.noise2(this.travelled * 0.004, this.seed);
-    let c = twilight(this.shade(x, y) + (wander - 0.5) * 0.18);
+    let c = sunset(this.shade(x, y) + (wander - 0.5) * 0.18);
     const lift = (this.noise.noise2(this.travelled * 0.01, 7) - 0.5) * 0.16;
     c = c.map((v) => v + (lift > 0 ? (255 - v) * lift : v * lift)) as RGB;
     // Most marks lay color down; every few, a lighter one glows over it,
@@ -372,25 +374,34 @@ export class SkyPainter {
     }
     d.globalAlpha = 1;
 
-    // Warm haze just above the hills.
+    // Warm haze just above the hills, and the glow of the sun just gone down behind them.
     const base = h * HORIZON;
     const haze = d.createLinearGradient(0, base - h * 0.3, 0, base);
-    haze.addColorStop(0, 'rgba(255, 220, 200, 0)');
-    haze.addColorStop(0.6, 'rgba(255, 190, 160, 0.06)');
-    haze.addColorStop(1, 'rgba(255, 170, 130, 0.2)');
+    haze.addColorStop(0, 'rgba(255, 200, 150, 0)');
+    haze.addColorStop(0.6, 'rgba(255, 180, 120, 0.1)');
+    haze.addColorStop(1, 'rgba(255, 170, 100, 0.3)');
     d.fillStyle = haze;
     d.fillRect(0, base - h * 0.3, w, h * 0.3);
+    const sunX = w * (0.35 + (this.seed % 1) * 0.3);
+    const sun = d.createRadialGradient(sunX, base, 0, sunX, base, Math.max(w, h) * 0.45);
+    sun.addColorStop(0, 'rgba(255, 214, 150, 0.45)');
+    sun.addColorStop(0.25, 'rgba(255, 170, 110, 0.18)');
+    sun.addColorStop(1, 'rgba(255, 140, 90, 0)');
+    d.globalCompositeOperation = 'screen';
+    d.fillStyle = sun;
+    d.fillRect(0, 0, w, h);
+    d.globalCompositeOperation = 'source-over';
 
-    // Distant land.
+    // Distant land, a warm dark against the glow.
     if (this.land) {
-      d.fillStyle = '#07070c';
+      d.fillStyle = '#1c0f1c';
       d.fill(this.land);
     }
 
     // Vignette.
     const v = d.createRadialGradient(w / 2, h * 0.45, Math.min(w, h) * 0.3, w / 2, h * 0.5, Math.hypot(w, h) * 0.62);
     v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    v.addColorStop(1, 'rgba(0, 0, 0, 0.42)');
+    v.addColorStop(1, 'rgba(0, 0, 0, 0.32)');
     d.fillStyle = v;
     d.fillRect(0, 0, w, h);
 

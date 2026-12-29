@@ -124,6 +124,7 @@
   inset: 0 auto 0 50%;
   width: 100vw;
   translate: -50% 0;
-  background: linear-gradient(to top, var(--bg) 45%, rgba(11, 11, 13, 0));
+  /* fades out at the bottom too, so when Continue sits mid-screen (a short wall) there's no hard edge */
+  background: linear-gradient(to top, rgba(11, 11, 13, 0), var(--bg) 1.25rem, var(--bg) 45%, rgba(11, 11, 13, 0));
   pointer-events: none;
 }

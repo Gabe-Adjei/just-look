@@ -368,15 +368,6 @@
   background: radial-gradient(closest-side, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.32) 60%, transparent);
   text-shadow: 0 0 14px rgba(255, 255, 255, 0.75);
 }
-.tree-scene .hint-text {
-  color: #1f1c18;
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 2px rgba(255, 255, 255, 0.9);
-}
-.tree-scene .swipe-hint {
-  top: auto;
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  gap: 0.9rem;
-}
 .tree-scene .swipe-hint-dot {
   background: #fff;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.22), 0 0 16px 5px rgba(255, 255, 255, 0.7);
@@ -415,27 +406,16 @@
 }
 
 .tree-words { top: max(6svh, calc(var(--nav-h) + 0.75rem)); }
+/* the line sits in the sky above the leaves: wider and a little smaller, so it stays clear of them */
+.tree-words .scene-line {
+  padding: 1rem 1.25rem;
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+}
 
 .tree-words button,
 .sunrise-words button {
   pointer-events: auto;
 }
-
-/* swipe hint: a light gliding sideways */
-.swipe-hint,
-.hold-hint {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.75rem;
-  pointer-events: none;
-  animation: fade-in var(--fade-slow) var(--ease) both;
-}
-
-.swipe-hint { top: 14svh; }
 
 .swipe-hint-dot {
   width: 0.9rem;

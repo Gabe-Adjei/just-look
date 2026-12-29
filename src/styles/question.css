@@ -240,3 +240,14 @@
 .share-crisis p {
   margin: 0 0 1rem;
 }
+
+/* above "Who is God?" when it's asked again: what the sky, the tree and the sunrise showed */
+.again-lead {
+  max-width: 26rem;
+  margin: 0 0 1.5rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: clamp(1.15rem, 4.2vw, 1.35rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}

@@ -67,20 +67,6 @@ body {
   opacity: 1;
 }
 
-/* idle hint: a small light tracing a slow arc, with a quiet word */
-.sky-hint {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.5rem;
-  transform: translateX(-50%);
-  pointer-events: none;
-  animation: fade-in var(--fade-slow) var(--ease) both;
-}
-
 .sky-hint-dot {
   width: 0.9rem;
   height: 0.9rem;
@@ -97,6 +83,71 @@ body {
   100% { transform: translate(4.5rem, -1rem); opacity: 0; }
 }
 
+/*
+ * The instruction on the sky, the tree and the sunrise (components/SceneHint):
+ * in the middle from the start, readable on any of them, with its little
+ * moving picture above. When they start, it drifts up and away.
+ */
+.scene-hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100% - 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  text-align: center;
+  pointer-events: none; /* a press on it lands on the scene underneath */
+  transform: translate(-50%, -50%);
+  animation: fade-in var(--fade-slow) var(--ease) both;
+}
+/* Leaving is an animation too, not a transition: in Safari a transition here
+   restarts from nothing when the fade-in ends, so the words would blink. */
+.scene-hint.is-leaving {
+  animation: scene-hint-leave 900ms var(--ease) forwards; /* keep in step with LEAVE_MS */
+}
+@keyframes scene-hint-leave {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 3rem));
+    filter: blur(4px);
+  }
+}
+.scene-hint-text {
+  margin: 0;
+  padding: 0.7rem 1.5rem;
+  border-radius: 1.6rem;
+  color: #f3efe7;
+  background: rgba(8, 8, 12, 0.72); /* dark enough to read over leaves or sky, with no blur needed */
+  font-size: 1.15rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+/* "tap to start", on a touch screen: a smaller second line inside the same backing */
+.scene-hint-prompt {
+  display: block;
+  margin-top: 0.3rem;
+  color: rgba(243, 239, 231, 0.88);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-hint,
+  .scene-hint.is-leaving {
+    animation: none;
+  }
+}
+
+/* the "God is" screen's hint */
 .hint-text {
   color: #ece6da;
   font-style: normal !important;
@@ -179,27 +230,6 @@ body {
   .tree-area:not(.is-held) {
     touch-action: pan-y;
   }
-}
-.gate-prompt {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none; /* the tap lands on the scene underneath */
-  animation: fade-in var(--fade-slow) var(--ease) both;
-}
-.gate-prompt-text {
-  display: inline-block;
-  padding: 0.7rem 1.4rem;
-  border-radius: 999px;
-  color: #f3efe7;
-  background: rgba(8, 8, 12, 0.5);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  font-size: 1.05rem;
-  letter-spacing: 0.12em;
-  text-transform: lowercase;
-  white-space: nowrap;
 }
 
 .gate-done {

@@ -12,6 +12,9 @@ import { seededRandom } from './art/random';
 /** Posts longer than this are kept near and given more room, so they stay readable. */
 export const LONG = 120;
 
+/** Up to this many posts, a wall lists them simply: a scatter of two or three looks lopsided, not like stars. */
+export const FEW = 3;
+
 /** Where someone's own post sits on a wall: in front, not nudged aside, so it's easy to find. */
 export const NEAREST = { '--z': 1, '--dx': 0, '--dy': 0 } as CSSProperties;
 

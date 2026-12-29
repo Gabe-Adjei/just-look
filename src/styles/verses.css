@@ -17,6 +17,10 @@
   max-width: 34rem;
   margin: 0 auto;
 }
+/* a long page: start at the top with room under the bar, not pulled up like a centred screen */
+.stack.verses {
+  margin-top: 0;
+}
 
 .verses-title {
   text-wrap: balance;
@@ -121,6 +125,10 @@
 .verses-others {
   width: 100%;
   margin-top: clamp(2.25rem, 6vh, 3.25rem);
+}
+/* the heading above already makes the gap */
+.verses-others .scatter {
+  margin-top: clamp(1.25rem, 3vh, 2rem);
 }
 
 .verses-list {
@@ -359,6 +367,7 @@
 .verses-ask {
   width: 100%;
   min-height: calc(62svh - var(--nav-h));
+  padding-top: clamp(1rem, 5vh, 3rem);
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import content from '../../content';
 import SkipButton from '../../components/SkipButton';
-import { useIdleHint } from '../../hooks/useIdleHint';
+import SceneHint from '../../components/SceneHint';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { Camera } from '../../lib/art/camera';
 import { SunriseScene } from '../../lib/art/sunrise';
@@ -40,7 +40,8 @@ export default function Sunrise({ announce, onDone }: Props) {
   const [revealed, setRevealed] = useState(false);
   const [showContinue, setShowContinue] = useState(false);
   const full = percent >= 100;
-  const idle = useIdleHint(!holding && !revealed && !full);
+  // once they first hold, the instruction drifts away
+  const [started, setStarted] = useState(false);
 
   // Canvas setup and sizing.
   useEffect(() => {
@@ -123,6 +124,7 @@ export default function Sunrise({ announce, onDone }: Props) {
     holdCount.current += 1;
     holdingRef.current = true;
     setHolding(true);
+    setStarted(true);
   };
   const release = () => {
     holdCount.current = Math.max(0, holdCount.current - 1);
@@ -186,12 +188,7 @@ export default function Sunrise({ announce, onDone }: Props) {
         aria-valuenow={percent}
       />
 
-      {idle && !holding && !revealed && !full && (
-        <div className="hold-hint" aria-hidden="true">
-          <span className="hold-hint-ring" />
-          <span className="hint-text">{c.hint}</span>
-        </div>
-      )}
+      {!revealed && <SceneHint text={c.hint} icon={<span className="hold-hint-ring" />} started={started || full} />}
 
       {revealed && (
         <div className="sunrise-words">

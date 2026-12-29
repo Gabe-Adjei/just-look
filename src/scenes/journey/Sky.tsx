@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import content from '../../content';
 import SkipButton from '../../components/SkipButton';
 import TouchGate from '../../components/TouchGate';
-import { useIdleHint } from '../../hooks/useIdleHint';
+import SceneHint from '../../components/SceneHint';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useTouchGate } from '../../hooks/useTouchGate';
 import { focusQuietly } from '../../lib/focus';
@@ -23,6 +23,8 @@ type Props = {
 const COMPLETE_AT = 0.3;
 /** After the last key press, wait this long before calling it finished (ms). */
 const KEY_SETTLE = 900;
+/** How long the opening line stays before the instruction takes its place (ms). */
+const INTRO_MS = 4200;
 /** Delay between the line appearing and "Continue" appearing (ms). */
 const CONTINUE_DELAY = 2600;
 
@@ -43,7 +45,21 @@ export default function Sky({ onDone, announce }: Props) {
   const [cursor, setCursor] = useState<Point>({ x: 0.5, y: 0.45 });
   const [revealed, setRevealed] = useState(false);
   const [showContinue, setShowContinue] = useState(false);
-  const idle = useIdleHint(!revealed);
+  // once they start painting, the instruction drifts away
+  const [started, setStarted] = useState(false);
+  // First a line that says why they're looking at all; then the instruction.
+  // Painting straight away skips both.
+  const [intro, setIntro] = useState(true);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIntro(false), INTRO_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+  const [skipHint, setSkipHint] = useState(false);
+  const begin = () => {
+    if (intro) setSkipHint(true);
+    setIntro(false);
+    setStarted(true);
+  };
   const reduced = useReducedMotion();
   const gate = useTouchGate();
 
@@ -123,6 +139,7 @@ export default function Sky({ onDone, announce }: Props) {
     // on a touch screen, the first tap wakes the sky; until then the page scrolls
     if (gate.down(e)) return;
     e.currentTarget.setPointerCapture(e.pointerId);
+    begin();
     const p = pointFrom(e);
     pointers.current.set(e.pointerId, { ...p, t: e.timeStamp });
     painterRef.current?.stroke(null, p);
@@ -180,6 +197,7 @@ export default function Sky({ onDone, announce }: Props) {
       default: return;
     }
     e.preventDefault();
+    begin();
 
     const w = area.clientWidth;
     const h = area.clientHeight;
@@ -229,13 +247,21 @@ export default function Sky({ onDone, announce }: Props) {
         {c.instructions}
       </p>
 
-      <TouchGate gate={gate} prompt={c.start} />
+      <TouchGate gate={gate} />
 
-      {idle && !revealed && !gate.waiting && (
-        <div className="sky-hint" aria-hidden="true">
-          <span className="sky-hint-dot" />
-          <span className="hint-text">{c.hint}</span>
+      {intro && (
+        <div className="sky-words" aria-hidden="true">
+          <p className="scene-line fade-in-slow">{c.intro}</p>
         </div>
+      )}
+
+      {!revealed && !intro && !skipHint && (
+        <SceneHint
+          text={c.hint}
+          icon={<span className="sky-hint-dot" />}
+          prompt={gate.waiting ? c.start : undefined}
+          started={started}
+        />
       )}
 
       {revealed && (

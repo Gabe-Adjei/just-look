@@ -32,8 +32,6 @@
   height: 100%;
 }
 
-/* hold hint: a ring that slowly fills, like a held breath */
-.hold-hint { top: 79svh; }
 
 .hold-hint-ring {
   width: 3.5rem;

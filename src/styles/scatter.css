@@ -62,8 +62,10 @@
   font-size: calc(1.05rem + var(--z) * 0.85rem);
   line-height: 1.3;
   /* the nudge from its place, plus a little parallax: near ones lead, far ones lag */
+  /* sideways, never more than neighbours have room for: less on a narrow screen */
+  --nudge-x: min(1.75rem, 2.5vw);
   translate:
-    calc(var(--dx) * 1.75rem)
+    calc(var(--dx) * var(--nudge-x))
     calc(var(--dy) * 1.4rem + var(--scroll) * (var(--z) - 0.5) * -0.05px);
 }
 .scatter .scatter-item.is-long {
@@ -91,7 +93,7 @@
     animation: none;
   }
   .scatter .scatter-item {
-    translate: calc(var(--dx) * 1.75rem) calc(var(--dy) * 1.4rem);
+    translate: calc(var(--dx) * var(--nudge-x)) calc(var(--dy) * 1.4rem);
   }
 }
 
@@ -126,4 +128,14 @@
 .scatter .scatter-item.is-mine .scatter-words {
   max-width: 22ch;
   margin-inline: auto;
+}
+
+/* only a few posts: one centred column, all at the same middle depth */
+.scatter.is-few {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+.scatter.is-few .scatter-item:not(.is-mine) {
+  --z: 0.6 !important;
+  translate: none;
 }
