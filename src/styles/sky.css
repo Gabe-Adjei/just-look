@@ -67,20 +67,24 @@ body {
   opacity: 1;
 }
 
+/* A short stroke painting itself across: shows "drag", and can't be mistaken
+   for the sun. */
 .sky-hint-dot {
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 50%;
-  background: rgba(255, 248, 235, 0.9);
-  box-shadow: 0 0 18px 6px rgba(255, 236, 210, 0.35);
-  animation: sky-trace 3.6s var(--ease) infinite;
+  display: block;
+  width: 6rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f5b25e, #d8705a 55%, #9a4b6e);
+  transform-origin: left center;
+  animation: sky-trace 3.2s var(--ease) infinite;
 }
 
 @keyframes sky-trace {
-  0% { transform: translate(-4.5rem, 1rem); opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { transform: translate(4.5rem, -1rem); opacity: 0; }
+  0% { transform: scaleX(0); opacity: 0; }
+  10% { opacity: 1; }
+  55% { transform: scaleX(1); opacity: 1; }
+  85% { transform: scaleX(1); opacity: 0; }
+  100% { transform: scaleX(1); opacity: 0; }
 }
 
 /*

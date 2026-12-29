@@ -107,6 +107,8 @@ export default function Sky({ onDone, announce }: Props) {
         lastFlow = now;
         painter.flow(now);
       }
+      // the strokes fade away slowly, with or without reduced motion
+      painter.fade(now);
       // (the drift marks it dirty each step; a stroke marks it dirty at once)
       if (painter.dirty) painter.render();
     };
@@ -117,6 +119,7 @@ export default function Sky({ onDone, announce }: Props) {
   const reveal = () => {
     if (revealedRef.current) return;
     revealedRef.current = true;
+    painterRef.current?.finish();
     setRevealed(true);
     announce(c.line);
     continueTimer.current = window.setTimeout(() => setShowContinue(true), CONTINUE_DELAY);

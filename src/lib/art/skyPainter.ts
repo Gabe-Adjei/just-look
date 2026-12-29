@@ -1,19 +1,20 @@
 // The painted sky. Plain TypeScript, no React.
 //
 // Layers, back to front:
-//   paint   - a half-resolution canvas the strokes land on; it slowly streams sideways
+//   sky     - a gradient that moves from afternoon to a full sunset as more is painted
+//   paint   - a half-resolution, see-through canvas the strokes land on; it slowly streams sideways
 //   glow    - a tiny copy of the paint, stretched back over it, for soft bloom
 //   haze    - a faint warm band above the horizon
 //   land    - a dark, distant treeline so it reads as sky, not as a canvas
 //   vignette
 //
-// A sunset: the sky is already dusky orange low down and indigo up high, and the
-// paint follows it, violet near the top through rose and coral to gold near the
-// hills. "Never the same twice": each visit gets its own seed, and the colours
+// Painting brings on the sunset: the sky starts as a pale afternoon blue, and
+// every stroke moves it further into evening, through golden hour to
+// a full, bright sunset. The paint follows the sky, violet near the top through rose and
+// coral to gold near the hills. "Never the same twice": each visit gets its own seed, and the colours
 // still drift a little with time, distance dragged and position on screen.
 
 import { makeCanvas, makeNoise } from './noise';
-import { twinkle } from './twinkle';
 
 type RGB = [number, number, number];
 /**
@@ -21,15 +22,39 @@ type RGB = [number, number, number];
  * neon. 0 is high up, 1 is just above the horizon.
  */
 const SUNSET: RGB[] = [
-  [122, 96, 178], // violet
-  [168, 104, 178], // orchid
-  [210, 108, 150], // rose
-  [234, 122, 118], // coral
-  [244, 148, 94], // orange
-  [248, 182, 98], // amber
-  [252, 214, 142], // gold
+  [150, 104, 196], // violet
+  [208, 108, 172], // orchid
+  [246, 108, 128], // rose
+  [255, 124, 88], // coral
+  [255, 148, 56], // orange
+  [255, 178, 60], // amber
+  [255, 212, 104], // gold
 ];
 const WARM_WHITE: RGB = [255, 244, 228];
+/**
+ * The sky behind the paint at four moments of the evening, top to bottom at
+ * SKY_STOPS. Painting moves it from the first to the last.
+ */
+const SKY_STOPS = [0, 0.35, 0.6, 0.78, 0.88, 0.95];
+const EVENING: { at: number; colors: string[] }[] = [
+  { at: 0, colors: ['#3f78bd', '#6a9bd3', '#94bbe0', '#b9d2e8', '#d4e2ec', '#e6ecef'] }, // afternoon
+  { at: 0.4, colors: ['#4a6fb0', '#7e8fc4', '#d2a3b4', '#f7b48e', '#ffc979', '#ffdf96'] }, // golden hour
+  { at: 0.72, colors: ['#4a4a9a', '#8c63a8', '#ea7f8a', '#ff9a5e', '#ffb347', '#ffd36e'] }, // sunset
+  { at: 1, colors: ['#4b3b8e', '#a24e92', '#f2606e', '#ff7a3d', '#ff9a2e', '#ffc04f'] }, // blazing
+];
+const hex = (c: string): RGB => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+const mix = (a: RGB, b: RGB, k: number): RGB => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+const css = (c: RGB) => `rgb(${c[0] | 0} ${c[1] | 0} ${c[2] | 0})`;
+/** The sky's colours at this point in the evening (0 afternoon, 1 a full sunset). */
+function eveningColors(p: number): RGB[] {
+  let i = 0;
+  while (i < EVENING.length - 2 && p > EVENING[i + 1].at) i++;
+  const a = EVENING[i];
+  const b = EVENING[i + 1];
+  const k = smoothstep(0, 1, (p - a.at) / (b.at - a.at));
+  return a.colors.map((c, j) => mix(hex(c), hex(b.colors[j]), k));
+}
+
 function sunset(u: number): RGB {
   const x = Math.min(1, Math.max(0, u)) * (SUNSET.length - 1);
   const i = Math.min(SUNSET.length - 2, Math.floor(x));
@@ -99,7 +124,7 @@ export class SkyPainter {
   private display: HTMLCanvasElement;
   private dctx: CanvasRenderingContext2D;
   private paint = makeCanvas(1, 1);
-  private pctx = this.paint.getContext('2d')!;
+  private pctx = this.paint.getContext('2d', { willReadFrequently: true })!;
   private scratch = makeCanvas(1, 1);
   private sctx = this.scratch.getContext('2d')!;
   private glow = makeCanvas(1, 1);
@@ -108,22 +133,6 @@ export class SkyPainter {
   private tctx = this.tint.getContext('2d')!;
   private brushes: HTMLCanvasElement[];
   private land: Path2D | null = null;
-  // the first few stars of evening, high up where the sky is darkest
-  private stars: { x: number; y: number; r: number; tw: number }[] = Array.from({ length: 34 }, () => ({
-    x: Math.random(),
-    y: Math.pow(Math.random(), 1.6) * 0.42,
-    r: 0.4 + Math.random() * 1.1,
-    tw: Math.random() * Math.PI * 2,
-  }));
-
-  /**
-   * How thickly paint lies across the sky, on a coarse grid, added to as each
-   * mark lands. Stars behind thick paint are hidden. (Reading the canvas back
-   * to find out would stall the GPU and stutter.)
-   */
-  private readonly densCols = 40;
-  private densRows = 64;
-  private dens = new Float32Array(this.densCols * this.densRows);
   private w = 0;
   private h = 0;
   private travelled = 0;
@@ -140,6 +149,20 @@ export class SkyPainter {
 
   /** True when something changed and the display needs drawing again. */
   dirty = true;
+  /**
+   * How much painting takes the sky all the way to a full sunset, in brushwork as long
+   * as the screen's width plus its height. Painting over the same place again
+   * counts too: the more you paint, the deeper the sunset.
+   */
+  sunsetAt = 3;
+  /** Brushwork so far, in CSS pixels dragged (a fresh touch counts a little). */
+  private painted = 0;
+  /** How far into the evening it is, 0 afternoon to 1 a full sunset. It eases after the paint. */
+  private evening = 0;
+  /** The least the evening can be: raised once the line shows (see finish). */
+  private floor = 0;
+  private flowT = 0;
+  private lastRender = performance.now();
 
   constructor(display: HTMLCanvasElement) {
     this.display = display;
@@ -164,11 +187,8 @@ export class SkyPainter {
     this.paint.width = pw;
     this.paint.height = ph;
     if (first) {
-      this.paintBase(pw, ph);
       this.rows = Math.max(8, Math.min(32, Math.round((this.cols * h) / w)));
       this.covered = new Uint8Array(this.cols * this.rows);
-      this.densRows = Math.max(16, Math.min(96, Math.round((this.densCols * h) / w)));
-      this.dens = new Float32Array(this.densCols * this.densRows);
     } else {
       this.pctx.drawImage(this.scratch, 0, 0, pw, ph);
     }
@@ -186,19 +206,6 @@ export class SkyPainter {
     this.h = h;
     this.land = this.makeLand();
     this.dirty = true;
-  }
-
-  /** A dusky sunset, kept low in light so the paint glows over it: indigo above, orange and gold at the hills. */
-  private paintBase(pw: number, ph: number) {
-    const g = this.pctx.createLinearGradient(0, 0, 0, ph);
-    g.addColorStop(0, '#16163a');
-    g.addColorStop(0.35, '#33244f');
-    g.addColorStop(0.6, '#6a3358');
-    g.addColorStop(0.78, '#a8495a');
-    g.addColorStop(0.88, '#d26f4c');
-    g.addColorStop(0.95, '#e99a55');
-    this.pctx.fillStyle = g;
-    this.pctx.fillRect(0, 0, pw, ph);
   }
 
   /** Distant hills with a ragged treeline along the top. */
@@ -234,6 +241,7 @@ export class SkyPainter {
   stroke(from: Point | null, to: Point, speed = 0, bloom = 1) {
     const r = this.brush * (0.85 + Math.min(speed, 2) * 0.3) * bloom;
     if (!from) {
+      this.painted += r;
       for (let i = 0; i < 4; i++) this.stamp(to.x, to.y, r * (0.8 + i * 0.2), Math.random() * Math.PI * 2);
     } else {
       const dx = to.x - from.x;
@@ -245,6 +253,7 @@ export class SkyPainter {
       for (let i = 1; i <= n; i++) {
         const t = i / n;
         this.travelled += dist / n;
+        this.painted += dist / n;
         this.stamp(from.x + dx * t, from.y + dy * t, r, dir);
       }
     }
@@ -269,6 +278,8 @@ export class SkyPainter {
     // color wanders within a single stroke too
     const wander = this.noise.noise2(this.travelled * 0.004, this.seed);
     let c = sunset(this.shade(x, y) + (wander - 0.5) * 0.18);
+    // early in the evening the paint is paler, like afternoon cloud catching the light
+    c = mix(c, WARM_WHITE, (1 - this.evening) * 0.35);
     const lift = (this.noise.noise2(this.travelled * 0.01, 7) - 0.5) * 0.16;
     c = c.map((v) => v + (lift > 0 ? (255 - v) * lift : v * lift)) as RGB;
     // Most marks lay color down; every few, a lighter one glows over it,
@@ -296,46 +307,62 @@ export class SkyPainter {
     p.restore();
 
     this.markCovered(x, y, r * 0.6);
-    this.addPaint(x, y, r * 0.75, glowMark ? 0.1 : 0.17);
   }
 
-  /** Record a mark's paint on the thickness grid: most at its centre, none past its edge. */
-  private addPaint(x: number, y: number, r: number, amount: number) {
-    const cw = this.w / this.densCols;
-    const ch = this.h / this.densRows;
-    const c0 = Math.max(0, Math.floor((x - r) / cw));
-    const c1 = Math.min(this.densCols - 1, Math.floor((x + r) / cw));
-    const r0 = Math.max(0, Math.floor((y - r) / ch));
-    const r1 = Math.min(this.densRows - 1, Math.floor((y + r) / ch));
-    for (let row = r0; row <= r1; row++) {
-      for (let col = c0; col <= c1; col++) {
-        const d = Math.hypot((col + 0.5) * cw - x, (row + 0.5) * ch - y) / r;
-        if (d < 1) this.dens[row * this.densCols + col] += amount * (1 - d * d);
+
+
+  /**
+   * Let the paint sway very slowly, like high cloud: thin bands drift back and
+   * forth a pixel or two, each a little out of step with the next. The sway is
+   * applied as the paint is drawn (see render), so it never builds up.
+   */
+  flow(now: number) {
+    this.flowT = (now - this.start) / 1000;
+    this.dirty = true;
+  }
+
+  private lastFade = 0;
+  private fades = 0;
+
+  /**
+   * Let the strokes fade away slowly, like cloud thinning out: a little every
+   * quarter second, so a stroke is mostly gone after about four seconds. Only
+   * the paint fades; how much of the sky has been touched (coverage) doesn't,
+   * so the evening never goes backwards.
+   */
+  fade(now: number) {
+    if (!this.lastFade) this.lastFade = now;
+    if (now - this.lastFade < 250) return;
+    this.lastFade = now;
+    const p = this.pctx;
+    p.save();
+    p.globalCompositeOperation = 'destination-out';
+    p.fillStyle = 'rgba(0, 0, 0, 0.15)';
+    p.fillRect(0, 0, this.paint.width, this.paint.height);
+    p.restore();
+    // Very thin paint stops fading (each step rounds back to the same value),
+    // leaving a ghost. Every second, clear whatever is nearly gone.
+    if (++this.fades % 4 === 0) {
+      const img = p.getImageData(0, 0, this.paint.width, this.paint.height);
+      const px = img.data;
+      let changed = false;
+      for (let i = 3; i < px.length; i += 4) {
+        if (px[i] > 0 && px[i] < 16) {
+          px[i - 3] = px[i - 2] = px[i - 1] = px[i] = 0;
+          changed = true;
+        }
       }
+      if (changed) p.putImageData(img, 0, 0);
     }
+    this.dirty = true;
   }
 
   /**
-   * Let the paint stream very slowly, like high cloud. Thin bands slide back
-   * and forth by a fraction of a pixel, each a little out of step with the next.
+   * Once they've painted enough: the sky eases on to a full sunset by itself.
+   * Painting more still deepens it, as far as it goes.
    */
-  flow(now: number) {
-    const t = (now - this.start) / 1000;
-    const W = this.paint.width;
-    const H = this.paint.height;
-    const bands = 18;
-    const bh = H / bands;
-    this.sctx.globalCompositeOperation = 'copy';
-    this.sctx.drawImage(this.paint, 0, 0);
-    const p = this.pctx;
-    p.save();
-    p.globalAlpha = 0.5;
-    for (let i = 0; i < bands; i++) {
-      const dx = Math.sin(t * 0.22 + i * 0.5 + this.seed) * 0.45;
-      const dy = Math.sin(t * 0.17 + i * 0.9) * 0.08;
-      p.drawImage(this.scratch, 0, i * bh, W, bh, dx, i * bh + dy, W, bh);
-    }
-    p.restore();
+  finish() {
+    this.floor = 0.62;
     this.dirty = true;
   }
 
@@ -345,12 +372,43 @@ export class SkyPainter {
     const { w, h } = this;
     if (!w || !h) return;
 
+    // The evening eases after the paint, so the sky changes smoothly, not in jumps.
+    const now = performance.now();
+    const byPaint = Math.min(1, this.painted / ((w + h) * this.sunsetAt));
+    const target = Math.max(this.floor, byPaint);
+    // painting moves it briskly; when the line shows, it settles slowly, over a few seconds
+    const rate = byPaint >= this.floor ? 1.2 : 0.45;
+    this.evening += (target - this.evening) * Math.min(1, ((now - this.lastRender) / 1000) * rate);
+    this.lastRender = now;
+    const settled = Math.abs(target - this.evening) < 0.002;
+    if (settled) this.evening = target;
+    const ev = this.evening;
+
     d.globalCompositeOperation = 'source-over';
     d.globalAlpha = 1;
     d.imageSmoothingQuality = 'high';
-    d.drawImage(this.paint, 0, 0, w, h);
+
+    // The sky, at this point in the evening.
+    const colors = eveningColors(ev);
+    const sky = d.createLinearGradient(0, 0, 0, h);
+    SKY_STOPS.forEach((at, i) => sky.addColorStop(at, css(colors[i])));
+    d.fillStyle = sky;
+    d.fillRect(0, 0, w, h);
+
+    // The paint, over the sky like cloud, each band swaying a little out of step.
+    const bands = 18;
+    const pw = this.paint.width;
+    const ph = this.paint.height;
+    for (let i = 0; i < bands; i++) {
+      const y0 = Math.round((i * ph) / bands);
+      const y1 = Math.round(((i + 1) * ph) / bands);
+      const dx = Math.sin(this.flowT * 0.22 + i * 0.5 + this.seed) * 1.5;
+      d.drawImage(this.paint, 0, y0, pw, y1 - y0, dx, (y0 * h) / ph, w, ((y1 - y0) * h) / ph);
+    }
 
     // Bloom: a tiny copy stretched over the top, screened in.
+    // (cleared first: the paint fades, so last frame's copy mustn't linger)
+    this.gctx.clearRect(0, 0, this.glow.width, this.glow.height);
     this.gctx.drawImage(this.paint, 0, 0, this.glow.width, this.glow.height);
     d.globalCompositeOperation = 'screen';
     d.globalAlpha = 0.3;
@@ -358,54 +416,30 @@ export class SkyPainter {
     d.globalAlpha = 1;
     d.globalCompositeOperation = 'source-over';
 
-    // Stars sit behind the paint: thick, bright colour hides them, as cloud
-    // does, and they show in the dark gaps (see the thickness grid above).
-    const t = (performance.now() - this.start) / 1000;
-    d.fillStyle = '#fff8ec';
-    for (let i = 0; i < this.stars.length; i++) {
-      const st = this.stars[i];
-      const thick = this.dens[Math.min(this.densRows - 1, Math.floor(st.y * this.densRows)) * this.densCols + Math.min(this.densCols - 1, Math.floor(st.x * this.densCols))];
-      const a = 0.6 * twinkle(t, st.tw) * (1 - smoothstep(0.35, 1.1, thick));
-      if (a < 0.02) continue;
-      d.globalAlpha = a;
-      d.beginPath();
-      d.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
-      d.fill();
-    }
-    d.globalAlpha = 1;
-
-    // Warm haze just above the hills, and the glow of the sun just gone down behind them.
+    // Warm haze just above the hills, stronger as the evening goes on.
     const base = h * HORIZON;
     const haze = d.createLinearGradient(0, base - h * 0.3, 0, base);
     haze.addColorStop(0, 'rgba(255, 200, 150, 0)');
-    haze.addColorStop(0.6, 'rgba(255, 180, 120, 0.1)');
-    haze.addColorStop(1, 'rgba(255, 170, 100, 0.3)');
+    haze.addColorStop(0.6, `rgba(255, 180, 120, ${0.04 + 0.06 * ev})`);
+    haze.addColorStop(1, `rgba(255, 176, 90, ${0.1 + 0.25 * ev})`);
     d.fillStyle = haze;
     d.fillRect(0, base - h * 0.3, w, h * 0.3);
-    const sunX = w * (0.35 + (this.seed % 1) * 0.3);
-    const sun = d.createRadialGradient(sunX, base, 0, sunX, base, Math.max(w, h) * 0.45);
-    sun.addColorStop(0, 'rgba(255, 214, 150, 0.45)');
-    sun.addColorStop(0.25, 'rgba(255, 170, 110, 0.18)');
-    sun.addColorStop(1, 'rgba(255, 140, 90, 0)');
-    d.globalCompositeOperation = 'screen';
-    d.fillStyle = sun;
-    d.fillRect(0, 0, w, h);
-    d.globalCompositeOperation = 'source-over';
 
-    // Distant land, a warm dark against the glow.
+    // Distant land, darkening from afternoon blue-grey to a warm dark against the glow.
     if (this.land) {
-      d.fillStyle = '#1c0f1c';
+      d.fillStyle = css(mix(hex('#2a3644'), hex('#2a1320'), ev));
       d.fill(this.land);
     }
 
     // Vignette.
     const v = d.createRadialGradient(w / 2, h * 0.45, Math.min(w, h) * 0.3, w / 2, h * 0.5, Math.hypot(w, h) * 0.62);
     v.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    v.addColorStop(1, 'rgba(0, 0, 0, 0.32)');
+    v.addColorStop(1, `rgba(0, 0, 0, ${0.12 + 0.04 * ev})`);
     d.fillStyle = v;
     d.fillRect(0, 0, w, h);
 
-    this.dirty = false;
+    // keep drawing until the evening has caught up with the paint
+    this.dirty = !settled;
   }
 
   private markCovered(x: number, y: number, r: number) {
