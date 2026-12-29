@@ -2,6 +2,7 @@
 //
 // Layers, back to front:
 //   sky     - a gradient that moves from afternoon to a full sunset as more is painted
+//   clouds  - a few soft clouds drifting by, lit from below as the sun goes down
 //   paint   - a half-resolution, see-through canvas the strokes land on; it slowly streams sideways
 //   glow    - a tiny copy of the paint, stretched back over it, for soft bloom
 //   haze    - a faint warm band above the horizon
@@ -14,6 +15,7 @@
 // coral to gold near the hills. "Never the same twice": each visit gets its own seed, and the colours
 // still drift a little with time, distance dragged and position on screen.
 
+import { Clouds } from './clouds';
 import { makeCanvas, makeNoise } from './noise';
 
 type RGB = [number, number, number];
@@ -163,6 +165,7 @@ export class SkyPainter {
   private floor = 0;
   private flowT = 0;
   private lastRender = performance.now();
+  private clouds = new Clouds(this.seed);
 
   constructor(display: HTMLCanvasElement) {
     this.display = display;
@@ -205,6 +208,7 @@ export class SkyPainter {
     this.w = w;
     this.h = h;
     this.land = this.makeLand();
+    this.clouds.resize(w, h);
     this.dirty = true;
   }
 
@@ -394,6 +398,9 @@ export class SkyPainter {
     SKY_STOPS.forEach((at, i) => sky.addColorStop(at, css(colors[i])));
     d.fillStyle = sky;
     d.fillRect(0, 0, w, h);
+
+    // Clouds, drifting slowly (they stay still with reduced motion: flowT doesn't move).
+    this.clouds.draw(d, this.flowT, ev);
 
     // The paint, over the sky like cloud, each band swaying a little out of step.
     const bands = 18;
