@@ -409,7 +409,7 @@
 /* the line sits in the sky above the leaves: wider and a little smaller, so it stays clear of them */
 .tree-words .scene-line {
   padding: 1rem 1.25rem;
-  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  font-size: clamp(1.4rem, min(6vw, 6svh), 2.6rem);
 }
 
 .tree-words button,

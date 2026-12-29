@@ -180,9 +180,10 @@ body {
 
 .scene-line {
   margin: 0;
-  padding: 2.5rem 2.75rem;
+  padding: clamp(1rem, 4svh, 2.5rem) clamp(1.25rem, 5vw, 2.75rem);
   color: #fbf8f2;
-  font-size: clamp(1.9rem, 7.5vw, 3rem);
+  /* smaller on short screens too (a phone on its side), not only on narrow ones */
+  font-size: clamp(1.5rem, min(7.5vw, 7svh), 3rem);
   line-height: 1.2;
   /* a soft shade behind the words keeps them readable on any color */
   background: radial-gradient(closest-side, rgba(8, 8, 12, 0.62), rgba(8, 8, 12, 0.35) 60%, transparent);
