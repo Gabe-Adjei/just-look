@@ -260,9 +260,9 @@ export default function Sky({ onDone, announce }: Props) {
 
       {!revealed && !intro && !skipHint && (
         <SceneHint
-          text={c.hint}
-          icon={<span className="sky-hint-dot" />}
-          prompt={gate.waiting ? c.start : undefined}
+          // on a phone, nothing works until that first tap, so ask only for it
+          text={gate.waiting ? c.start : c.hint}
+          icon={gate.waiting ? undefined : <span className="sky-hint-dot" />}
           started={started}
         />
       )}

@@ -10,6 +10,7 @@ import SkyBackdrop from './SkyBackdrop';
 import SunriseBackdrop from './SunriseBackdrop';
 import { useIdleHint } from '../../hooks/useIdleHint';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useCoarsePointer } from '../../hooks/useTouchGate';
 import { focusQuietly } from '../../lib/focus';
 
 type Props = {
@@ -26,6 +27,7 @@ export default function GodIs({ answer, announce, onBack }: Props) {
   const c = content.godIs;
   const traits = c.traits;
   const reduced = useReducedMotion();
+  const coarse = useCoarsePointer();
 
   // ?trait=5&reveal opens a given trait, in development only
   const dev = import.meta.env.DEV ? new URLSearchParams(window.location.search) : null;
@@ -146,7 +148,7 @@ export default function GodIs({ answer, announce, onBack }: Props) {
 
       {idle && trait && !revealed && (
         <div className="godis-hint" aria-hidden="true">
-          <span className="hint-text">{c.hint}</span>
+          <span className="hint-text">{coarse ? c.hint : c.hintMouse}</span>
         </div>
       )}
 

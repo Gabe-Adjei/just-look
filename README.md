@@ -89,7 +89,7 @@ The production build includes a Content Security Policy (see `vite.config.ts`). 
 
 ## Accessibility
 
-- On a touch screen the page scrolls, so the sky and the tree wait for a tap before they take the finger ("tap to start painting", "tap to begin"), and a "Done" button lets the page scroll again. The sunrise needs only a still finger, so a moving finger scrolls past it. Mouse, keyboard and a laptop's touchscreen work straight away.
+- On a touch screen the page scrolls, so the sky and the tree wait for a tap before they take the finger (the instruction says only "Tap to start" until then, then shows the gesture), and a "Done" button lets the page scroll again. The sunrise needs only a still finger, so a moving finger scrolls past it. Mouse, keyboard and a laptop's touchscreen work straight away.
 - Every interaction has a keyboard equivalent:
   - Sky: arrow keys to paint, Space for a bloom.
   - Tree: arrows or Space to change the season.

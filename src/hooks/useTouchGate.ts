@@ -7,6 +7,21 @@ const TAP_MOVE = 12;
 const TAP_MS = 500;
 
 /**
+ * True on a touch-first device (a phone or tablet), false with a mouse or
+ * trackpad. Instructions use it to say "tap" or "click".
+ */
+export function useCoarsePointer() {
+  const [coarse, setCoarse] = useState(() => window.matchMedia(COARSE).matches);
+  useEffect(() => {
+    const mql = window.matchMedia(COARSE);
+    const onChange = () => setCoarse(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+  return coarse;
+}
+
+/**
  * The page scrolls, and on a touch screen dragging a finger is also how you
  * scroll. So a full-screen scene that wants the finger (painting the sky,
  * swiping the tree) lets the page scroll until it is tapped. After that tap it
@@ -16,16 +31,9 @@ const TAP_MS = 500;
  */
 export function useTouchGate() {
   const reduced = useReducedMotion();
-  const [coarse, setCoarse] = useState(() => window.matchMedia(COARSE).matches);
+  const coarse = useCoarsePointer();
   const [active, setActive] = useState(false);
   const tap = useRef<{ x: number; y: number; t: number } | null>(null);
-
-  useEffect(() => {
-    const mql = window.matchMedia(COARSE);
-    const onChange = () => setCoarse(mql.matches);
-    mql.addEventListener('change', onChange);
-    return () => mql.removeEventListener('change', onChange);
-  }, []);
 
   /**
    * A touch the scene shouldn't act on yet: it may be the start of a scroll, or
@@ -37,7 +45,9 @@ export function useTouchGate() {
   return {
     /** The scene is taking the finger now. */
     active,
-    /** On a touch screen and not yet tapped: show the "tap to start" prompt. */
+    /** A touch-first device: say "tap", not "click". */
+    coarse,
+    /** On a touch screen and not yet tapped: the instruction says "Tap to start". */
     waiting: coarse && !active,
     /** Call first in onPointerDown. True means: leave this touch to the page. */
     down(e: PointerEvent) {

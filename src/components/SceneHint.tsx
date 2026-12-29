@@ -6,8 +6,6 @@ type Props = {
   text: string;
   /** A small moving picture of the gesture, above the words. */
   icon?: ReactNode;
-  /** On a touch screen before the scene is woken: "tap to begin", under the words. */
-  prompt?: string;
   /** True once they've started doing it: the words drift up and away, and don't come back. */
   started: boolean;
 };
@@ -20,7 +18,7 @@ const LEAVE_MS = 900;
  * the start. It doesn't catch the finger: a press on it lands on the scene.
  * Screen readers get the scene's own instructions instead, so it's hidden from them.
  */
-export default function SceneHint({ text, icon, prompt, started }: Props) {
+export default function SceneHint({ text, icon, started }: Props) {
   const reduced = useReducedMotion();
   const [gone, setGone] = useState(false);
 
@@ -36,7 +34,6 @@ export default function SceneHint({ text, icon, prompt, started }: Props) {
       {icon}
       <p className="scene-hint-text">
         {text}
-        {prompt && <span className="scene-hint-prompt">{prompt}</span>}
       </p>
     </div>
   );

@@ -82,12 +82,13 @@
     "intro": "God is hard to put into words. So instead, look at what he's made.",
     "line": "Every evening, God paints the sky again. Never the same way twice.",
     "continue": "Continue",
-    "start": "tap to start"
+    "start": "Tap to start"
   },
   "tree": {
     "label": "Tree",
     "instructions": "Press the right arrow or Space to move through the seasons.",
-    "hint": "Swipe to turn the seasons",
+    "hint": "Tap or swipe to turn the seasons",
+    "hintMouse": "Click to turn the seasons",
     "seasons": [
       "Green.",
       "Gold.",
@@ -97,7 +98,7 @@
     ],
     "line": "God didn't have to make the leaves turn gold and red. He made them beautiful anyway.",
     "continue": "Continue",
-    "start": "tap to begin"
+    "start": "Tap to start"
   },
   "sunrise": {
     "label": "A lake before sunrise",
@@ -153,6 +154,7 @@
     "of": "of",
     "reveal": "Show the verse",
     "hint": "tap",
+    "hintMouse": "click",
     "readChapter": "Read all of",
     "translation": "World English Bible",
     "next": "Next",

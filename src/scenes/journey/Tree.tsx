@@ -256,9 +256,9 @@ export default function Tree({ onDone, announce }: Props) {
 
       {!revealed && (
         <SceneHint
-          text={c.hint}
-          icon={<span className="swipe-hint-dot" />}
-          prompt={gate.waiting ? c.start : undefined}
+          // on a phone, nothing works until that first tap, so ask only for it
+          text={gate.waiting ? c.start : gate.coarse ? c.hint : c.hintMouse}
+          icon={gate.waiting ? undefined : <span className="swipe-hint-dot" />}
           started={started}
         />
       )}

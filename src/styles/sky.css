@@ -136,14 +136,6 @@ body {
   letter-spacing: 0.02em;
 }
 /* "tap to start", on a touch screen: a smaller second line inside the same backing */
-.scene-hint-prompt {
-  display: block;
-  margin-top: 0.3rem;
-  color: rgba(243, 239, 231, 0.88);
-  font-size: 0.9rem;
-  letter-spacing: 0.12em;
-  text-transform: lowercase;
-}
 @media (prefers-reduced-motion: reduce) {
   .scene-hint,
   .scene-hint.is-leaving {
