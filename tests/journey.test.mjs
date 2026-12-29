@@ -13,7 +13,8 @@ test('the journey keeps the first answer, accepts a revision, and clears both on
   assert.equal(state.scene, 'question-again');
   assert.equal(state.answer, 'Creator');
   state = reducer(state, { type: 'REVISE', answer: 'Love' });
-  assert.equal(state.scene, 'home');
+  assert.equal(state.scene, 'god-is');
+  assert.equal(state.fromJourney, true);
   assert.equal(state.revised, 'Love');
   assert.deepEqual(reducer(state, { type: 'RESTART' }), initialState);
 });

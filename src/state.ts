@@ -20,8 +20,9 @@ export type Scene =
   | 'verses';
 
 /**
- * The journey: the default path for a first visit, ending at Home. Everything
- * else is reached from Home (or the top bar) with GO.
+ * The journey: the default path for a first visit. After they're asked again,
+ * it goes on to who the Bible says God is (REVISE), then Home. Everything else
+ * is reached from Home (or the top bar) with GO.
  */
 const ORDER: Scene[] = ['question', 'pause', 'wall', 'sky', 'tree', 'sunrise', 'question-again', 'home'];
 
@@ -33,6 +34,8 @@ export type State = {
   revised: string | null;
   /** The feeling they picked on the hard-time page, if any. */
   feeling: string | null;
+  /** They reached "God is" at the end of the journey (it opens with a line that ties the two together). */
+  fromJourney: boolean;
 };
 
 export type Action =
@@ -43,7 +46,7 @@ export type Action =
   | { type: 'RESTORE'; scene: Scene; feeling: string | null }
   | { type: 'RESTART' };
 
-export const initialState: State = { scene: 'question', answer: null, revised: null, feeling: null };
+export const initialState: State = { scene: 'question', answer: null, revised: null, feeling: null, fromJourney: false };
 
 const clean = (text: string | null) => {
   const t = text?.trim() ?? '';
@@ -55,7 +58,7 @@ export function reducer(state: State, action: Action): State {
     case 'ANSWER':
       return { ...state, scene: 'pause', answer: clean(action.answer) };
     case 'REVISE':
-      return { ...state, scene: 'home', revised: clean(action.answer) };
+      return { ...state, scene: 'god-is', revised: clean(action.answer), fromJourney: true };
     case 'NEXT': {
       const i = ORDER.indexOf(state.scene);
       // Late events from a timed scene must never restart a branch.
@@ -67,9 +70,10 @@ export function reducer(state: State, action: Action): State {
         ...state,
         scene: action.scene,
         feeling: action.feeling === undefined ? state.feeling : action.feeling,
+        fromJourney: false,
       };
     case 'RESTORE':
-      return { ...state, scene: action.scene, feeling: action.feeling };
+      return { ...state, scene: action.scene, feeling: action.feeling, fromJourney: false };
     case 'RESTART':
       return initialState;
   }

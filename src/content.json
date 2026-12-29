@@ -151,6 +151,11 @@
   "godIs": {
     "intro": "God is",
     "label": "Who the Bible says God is",
+    "fromJourney": {
+      "lead": "You've seen what God has made.",
+      "line": "Now here's who the Bible says he is.",
+      "begin": "Show me"
+    },
     "of": "of",
     "reveal": "Show the verse",
     "hint": "tap",

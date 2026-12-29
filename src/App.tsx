@@ -234,6 +234,7 @@ export default function App() {
       scene = (
         <GodIs
           answer={shown.revised ?? shown.answer}
+          fromJourney={shown.fromJourney}
           announce={announce}
           onBack={() => go('home')}
         />
